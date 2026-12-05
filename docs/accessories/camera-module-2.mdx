@@ -5,13 +5,13 @@ title_meta: 树莓派摄像头模块 2 规格、变体与硬件特性
 description: 树莓派摄像头模块 2（Camera Module 2）基于索尼 IMX219 传感器，800 万像素、可调焦、最长曝光 11.76 秒，提供标准版与 NoIR 版。
 keywords: [摄像头模块2, Camera Module 2, IMX219, NoIR, 800万像素, 树莓派摄像头]
 last_update:
-  date: 2026-11-07
+  date: 2026-12-05
 ---
 import Normal from "../_normal.mdx";
 
 # 摄像头模块 2
 
-这款 800 万像素摄像头采用索尼 IMX219 传感器，分辨率为 3280 × 2464 像素。具备可调焦功能，最长曝光时间可达 11.76 秒。
+这款 800 万像素摄像头的分辨率为 3280 × 2464 像素。具备可调焦功能，最长曝光时间可达 11.76 秒。
 
 ## 变体
 
@@ -21,5 +21,43 @@ import Normal from "../_normal.mdx";
 * [**无红外版**](https://www.raspberrypi.com/products/pi-noir-camera-v2/)。此版本未配备红外滤光片，可同时捕捉可见光与红外光。
 
 有关本摄像头的详细硬件特性与功能说明，请参阅[硬件规格](./camera.mdx#hardware-specification)。
+
+## 传感器变更 {#sensor-change}
+
+2026 年 11 月之前生产的摄像头模块 2 使用索尼 IMX219 传感器。自 2026 年 11 月起生产的摄像头模块使用索尼 IMX355 传感器。
+
+IMX355 传感器与 IMX219 具有相同的 800 万像素分辨率，但采用了改进的调校算法，色彩还原更佳。
+
+### 识别传感器
+
+装有 IMX355 传感器的摄像头模块 2 会在丝印上印有 `IMX355`。您也可以通过终端确定摄像头模块使用的传感器：
+
+1. 打开终端。
+2. 运行以下命令：
+
+```sh
+rpicam-hello --list-cameras
+```
+
+终端会返回已连接摄像头的列表，包括传感器类型。例如：
+
+```sh
+Available cameras
+-----------------
+0 : imx355 [3280x2464 10-bit RGGB]
+```
+
+### 更新 Linux 驱动程序
+
+如果使用搭载 IMX355 传感器的新型摄像头模块 2 时遇到任何问题，请在终端中执行完整更新：
+
+1. 打开终端。
+2. 运行以下命令：
+
+```sh
+sudo apt update
+sudo apt full-upgrade
+sudo reboot
+```
 
 <Normal />

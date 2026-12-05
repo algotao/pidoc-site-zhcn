@@ -4,7 +4,7 @@ draft: false
 description: 树莓派智能显示模块（Smart Display Module）是计算模块 5（CM5）的转接板，可将 CM5 直接装入兼容 Intel SDM 规范的数字标牌显示器，无需外部线缆或外部电源。本文详细介绍其规格参数、接口引脚定义、CM5 与散热片、天线、M.2 设备的完整组装步骤，以及在装机状态下通过 Raspberry Pi Imager 烧录 CM5 的方法。
 keywords: [树莓派智能显示模块, Smart Display Module, SDM, 计算模块5, CM5, Intel SDM 规范, 数字标牌, M.2 M key, 外置天线, HDMI 输出, rpiboot]
 last_update:
-  date: 2026-10-11
+  date: 2026-12-05
 ---
 import Normal from "../_normal.mdx";
 
@@ -165,12 +165,12 @@ Intel SDM 边缘连接器将以下接口或信号从 CM5 传输到宿主显示�
 
 6. （可选）安装 M.2 M key 设备。如果您想安装 M.2 NVMe 硬盘或 AI 加速器，在安装散热片之前进行会更方便。
    1. 用手取下硬盘固定螺丝。
-   2. 将 M.2 设备插入 M.2 边缘连接器，以略微向上的角度将硬盘滑入插槽。请勿用力将硬盘压入插槽；应轻轻滑入。
-   3. 将硬盘固定螺丝的卡扣推入 M.2 硬盘末端的卡槽。
+   2. 将 M.2 设备插入 M.2 边缘连接器，以略微向上的角度将设备滑入插槽。请勿用力将设备压入插槽；应轻轻滑入。
+   3. 将设备固定螺丝的卡扣推入 M.2 设备末端的卡槽。
    4. 将 M.2 设备压平贴住电路板，并用手顺时针拧入硬盘固定螺丝，直到感觉牢固。请勿过度拧紧螺丝。
 
 7. （可选）如果您的 CM5 带有板载 Wi-Fi，可以连接外置天线。如果您想为设备安装天线，请在安装散热片之前完成。
-   1. 拆下智能显示模块内侧天线端口上的橡胶塞。
+   1. 拆下智能显示模块外侧天线端口上的橡胶塞。
 
    <img src="/img/accessories/smart-display-module/sdm-assembly-w-antenna-step-11.png" alt="标出天线位置的 SDM" width="80%" />
 
@@ -223,7 +223,7 @@ Intel SDM 边缘连接器将以下接口或信号从 CM5 传输到宿主显示�
 执行以下步骤：
 
 1. 在电脑上启动 Raspberry Pi Imager。
-2. 配置 Raspberry Pi Imager，使其能够使用 `rpiboot` 检测 CM5，并将其视为大容量存储设备。
+2. 配置 Raspberry Pi Imager，使其能够在 USB 启动模式下检测 CM5，并通过 USB 直接向其写入数据。更多信息请参阅[写入计算模块或 USB 启动设备](../computers/imager.mdx#enable-rpiboot)。
    1. 打开 **Debug Options**：
       * 在 Windows 或 Linux 上，按 **Ctrl + Alt + S**。
       * 在 macOS 上，按 **Cmd + Option + S**。
@@ -233,8 +233,8 @@ Intel SDM 边缘连接器将以下接口或信号从 CM5 传输到宿主显示�
 3. 确保宿主显示器已完全断开电源。
 4. 使用 USB-C 线缆将电脑连接到智能显示模块上标有 **SERVICE** 的 USB-C 接口。
 5. 将启动模式开关从 **NORMAL** 拨到 **USB**。
-6. 开启宿主显示器电源。CM5 在 Raspberry Pi Imager 中显示为一个大容量存储设备。
-7. 在电脑上使用 Raspberry Pi Imager 为 CM5 安装操作系统。安装完成后，电脑会弹出该大容量存储设备。
+6. 开启宿主显示器电源。CM5 会显示在 Raspberry Pi Imager 中。
+7. 在电脑上使用 Raspberry Pi Imager 为 CM5 安装操作系统。
 8. 从智能显示模块上拔下线缆。
 9. 关闭显示器电源。
 10. 将启动模式开关从 **USB** 拨回 **NORMAL**。

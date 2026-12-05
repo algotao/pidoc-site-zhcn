@@ -6,7 +6,7 @@ draft: false
 description: "树莓派计算模块 5 编程夹具 (Compute Module 5 Programming Jig) 是一次为一台 CM5 完成配置 (Provisioning) 的系统，可直接为计算模块写入操作系统与安全配置，无需额外 IO 板。夹具内置安全启动配置工具 (rpi-sb-provisioner)，自动完成安全启动、全盘加密与系统安装。本文涵盖规格参数、接口说明、夹具设置、CM5 烧录与取出、制造数据库、弹簧针更换、LED 指示灯行为、故障排除与安全警告。"
 keywords: [CM5 编程夹具, 计算模块 5, CM5, 树莓派配件, 安全启动配置工具, rpi-sb-provisioner, 安全启动, 全盘加密, 弹簧针, pogo pin, 批量烧录, Raspberry Pi Imager, RPIBOOT, Magic-Wormhole, 制造数据库, LED 指示灯]
 last_update: 
-  date: 2026-10-11
+  date: 2026-12-05
 ---
 import Normal from "../_normal.mdx";
 import Tabs from '@theme/Tabs';
@@ -111,7 +111,7 @@ CM5 应紧密贴合在模块槽内，且 CM5 上的 Raspberry Pi 标志朝上，
 
 ### 步骤 1：配置 Raspberry Pi Imager {#setup-step-configure-imager}
 
-您必须先将 Raspberry Pi Imager 配置为使用计算模块 5 编程夹具清单文件，并启用 RPIBOOT 支持。
+您必须先将 Raspberry Pi Imager 配置为使用计算模块 5 编程夹具清单文件，并启用 RPIBOOT 支持。有关这些设置的更多信息，请参阅[使用自定义镜像仓库](../computers/imager.mdx#custom-repositories)和[写入计算模块或 USB 启动设备](../computers/imager.mdx#enable-rpiboot)。
 
 #### 配置清单文件
 
@@ -157,7 +157,7 @@ CM5 应紧密贴合在模块槽内，且 CM5 上的 Raspberry Pi 标志朝上，
 
 1. 为夹具接通电源。
 
-   夹具启动进入 USB 大容量存储模式。您的计算机会将夹具的内部存储识别为一个可移动驱动器。
+   夹具启动进入 RPIBOOT 模式。Imager 可以检测到夹具，并通过 USB 向其内部存储写入数据。
 
 1. 在计算机上打开 Raspberry Pi Imager。
 

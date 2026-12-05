@@ -5,7 +5,7 @@ title_meta: 树莓派系统软件配置工具详解
 description: 全面掌握树莓派系统配置！本文详细介绍如何使用raspi-config工具进行系统设置，包括网络、音频、显示、接口、性能、本地化和高级选项。通过config.txt文件，您可以自定义启动参数、优化性能、调整显示设置，并管理设备树。本文还涵盖了系统安全性、网络配置、用户管理等实用技巧，助您高效定制和优化树莓派系统。
 keywords: [树莓派系统配置, raspi-config, config.txt, 网络设置, 音频配置, 显示选项, 接口选项, 性能优化, 本地化设置, 用户管理, 系统安全性, 网络代理, 启动顺序, 设备树]
 last_update:
-  date: 2026-10-11
+  date: 2026-12-05
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -13,7 +13,7 @@ import Normal from "../_normal.mdx";
 
 # 系统配置
 
-Raspberry Pi 的关键设置会在使用 Raspberry Pi Imager 进行初始化配置的过程中完成，具体方法详见 [使用 Imager 安装](./getting-started.mdx#使用-imager-安装)。安装完成后，您可以更改现有设置并配置其他选项；根据您的使用场景和技术水平，可通过多种方式进行操作，具体方法详见 [配置方法](#配置方法)。
+Raspberry Pi 的关键设置会在使用 Raspberry Pi Imager 进行初始化配置的过程中完成，具体方法详见[自定义操作系统](./imager.mdx#os-customisation)。安装完成后，您可以更改现有设置并配置其他选项；根据您的使用场景和技术水平，可通过多种方式进行操作，具体方法详见 [配置方法](#配置方法)。
 
 ## 配置方法
 配置树莓派设置有多种方法。虽然每种方法使用的界面不同，但它们通常都是通过修改 `/boot/firmware/config.txt` 及其他相关配置文件来实现的。主要有三种配置方法：
@@ -676,7 +676,7 @@ Wi-Fi 连接需要 Raspberry Pi 具备内置无线连接功能，或插入无线
 
 重要提示：选择正确的 Wi-Fi 监管区域至关重要，因为它决定了可用信道、发射功率和整体网络性能；错误的设置可能导致法律问题、增加干扰、降低容量以及连接质量下降。
 
-通常，当您使用 Imager 将操作系统安装到启动介质时，会设置 WLAN 国家/地区，但您也可以稍后通过桌面图形界面或终端（通过 `raspi-config` 文本界面及 `nmcli` 命令）进行设置或更改。
+通常，当您使用 [Raspberry Pi Imager](./imager.mdx#customisation-localisation) 将操作系统安装到启动介质时，会设置 WLAN 国家/地区，但您也可以稍后通过桌面图形界面或终端（通过 `raspi-config` 文本界面及 `nmcli` 命令）进行设置或更改。
 
 
 <Tabs>
@@ -1185,8 +1185,8 @@ Beta 访问允许您使用仍在测试中的较新预发布软件包和引导加
 * [检查权限](#检查权限)：从命令行检查用户所属的组。
 * [删除用户](#删除用户)：从命令行将用户从树莓派中删除。
 * [更改密码](#更改密码)：从桌面、TUI 或命令行更改用户密码。
-* [启动时要求输入密码](#启动时要求输入密码)：从桌面或 TUI 关闭自动登录功能。
-* [关闭超级用户命令的密码验证](#关闭超级用户命令的密码验证)：从桌面或 TUI 进行设置。
+* [启动时要求输入密码](#auto-login)：从桌面或 TUI 关闭自动登录功能。
+* [关闭超级用户命令的密码验证](#disable-sudo-password)：从桌面或 TUI 进行设置。
 
 ### 快速参考
 
@@ -1320,7 +1320,15 @@ sudo deluser --remove-home <username>
 </TabItem>
 </Tabs>
 
-### 启动时要求输入密码
+### 启动时要求输入密码 {#auto-login}
+默认情况下，带桌面的 Raspberry Pi OS 启动后会自动登录桌面。Raspberry Pi OS Lite 不会自动登录。
+
+:::caution[注意]
+自动登录开启期间，任何能够物理接触树莓派的人都可以使用您的用户账户，而无需输入密码，包括您的文件、浏览器中保存的密码以及已登录的账户。如果同时关闭了[超级用户命令的密码验证](#disable-sudo-password)，他们还将完全控制您的树莓派。
+
+如果其他人可能接触到您的树莓派，例如共享办公室、教室或公共场所，请关闭自动登录。
+:::
+
 您可以通过关闭 **自动登录** 功能，要求用户在启动树莓派时输入密码。
 
 当您关闭自动登录时，可以选择是否分别为登录 **控制台** 和登录 **桌面** 要求输入密码。
@@ -1348,9 +1356,19 @@ sudo deluser --remove-home <username>
 </TabItem>
 </Tabs>
 
-### 关闭超级用户命令的密码验证
+### 关闭超级用户命令的密码验证 {#disable-sudo-password}
 
-在树莓派中，在命令前添加 `sudo` 可在超级用户（管理员）权限下运行该命令。默认情况下，树莓派操作系统在执行 `sudo` 命令时会要求您输入密码。这可防止未经授权的用户在您的设备上运行 `sudo` 命令。
+在 Raspberry Pi OS 中，在命令前添加 `sudo` 可在超级用户（管理员）权限下运行该命令。默认情况下，Raspberry Pi OS 在执行 `sudo` 命令时会要求您输入密码。这可防止未经授权的用户和软件在您的设备上运行 `sudo` 命令。正确输入密码后，Raspberry Pi OS 在五分钟内不会再次要求输入。
+
+:::warning[警告]
+如果超级用户命令不需要密码，任何能够以您的用户身份运行命令的人或程序都可以完全控制您的树莓派，这包括恶意软件以及使用您已登录会话的人。如果同时开启了[自动登录](#auto-login)，任何能够物理接触树莓派的人都可以完全控制它。
+
+我们强烈建议保持密码要求开启。
+:::
+
+:::note
+6.2 版本（2026 年 4 月）之前的 Raspberry Pi OS 安装不要求 `sudo` 命令输入密码，更新系统也不会改变这一点。要启用密码要求，请按以下步骤操作并打开 **管理员密码**。
+:::
 
 您可以在安装完成后通过桌面环境或交互式 `raspi-config` TUI 覆盖此设置。
 
@@ -1473,7 +1491,7 @@ rpi-connect off
 * [spi](#启用或禁用-spi)：用于与外设（如小型显示屏）进行高速通信。您可以在桌面环境中通过交互式 `raspi-config` TUI 完成此操作。
 * [ic2](#启用或禁用-i2c)：用于与传感器、RTC 模块及部分 HAT 等低速设备通信。您可以在桌面环境中操作，也可通过交互式 `raspi-config` TUI 进行设置。
 * [one-wire](#启用或禁用1-wire接口)：用于与温度传感器和 LED 等设备进行简单通信。您可以在桌面环境中操作，也可通过交互式 `raspi-config` TUI 进行设置。
-* [serial-port](#启用或禁用串行端口)：用于与其他设备进行 UART 通信。您可以在桌面环境中操作，也可以通过交互式 `raspi-config` TUI 进行设置。
+* [serial-port](#serial-port)：用于与其他设备进行 UART 通信。您可以在桌面环境中操作，也可以通过交互式 `raspi-config` TUI 进行设置。
 * [uarts](#uarts)：用于多种用途，例如选择用于通信的 UART 以及调整串行设置。其中大部分操作需要使用命令行。
 
 ### 启用或禁用 SPI
@@ -1551,7 +1569,7 @@ rpi-connect off
 </Tabs>
 
 
-### 启用或禁用串行端口
+### 启用或禁用串行端口 {#serial-port}
 启用串行端口后，树莓派即可通过 UART（通用异步收发器）与其他设备（如微控制器）进行通信。共有两项独立的串行设置，分别控制以下功能：
 
 * **串口硬件**。启用用于通信的 UART 引脚（TX/RX）。
@@ -1695,6 +1713,31 @@ enable_uart=1
 | Mini UART | 0 |
 | PL011（`UART0` 或 `UART10`） | 1 |
 
+#### 更改主 UART {#change-primary-uart}
+主 UART 是分配给 Linux 控制台并暴露为 `/dev/serial0` 设备节点的串行接口。不同型号的默认主 UART 不同。更多信息请参阅[主 UART 和辅助 UART](#主uart和辅助uart)。
+
+您可能希望更改主 UART，例如将串行控制台移到 40 针 GPIO 排针上，或腾出一个 UART 供自己使用。更改方式取决于您使用的树莓派设备：
+
+* **树莓派 Zero W、Zero 2 W、3 和 4。** 在这些型号上，功能更强的 PL011 `UART0` 默认连接到蓝牙控制器，因此 mini UART 是 GPIO 14 和 15 上的主 UART。要让 `UART0` 成为主 UART，可以执行以下操作之一：
+  * 禁用蓝牙。更多信息请参阅[禁用蓝牙并将 UART0 设为主 UART](#disable-bt-primary)。
+  * 将蓝牙移至 mini UART 以保持其可用。更多信息请参阅[将蓝牙切换到使用 mini UART](#miniuart-bt-primary)。
+* **树莓派 5、500、500+ 和 Compute Module 5。** 主 UART 默认是专用调试排针 (`UART10`)，因此串行控制台开箱即用时不会出现在 40 针 GPIO 排针上。要将控制台输出路由到 GPIO 14 和 15 上的 `UART0`，请在 `config.txt` 中添加以下内容：
+
+```sh
+enable_uart=1
+```
+
+  当专用调试排针未连接线缆时，这会将控制台路由到 GPIO 14 和 15。
+
+  有关此设置的固件行为，请参阅[主 UART 和辅助 UART](#主uart和辅助uart)。
+* **所有其它型号。** `UART0` 已经是 GPIO 14 和 15 上的主 UART，无需更改。
+
+更改主 UART 后，请根据您的使用场景[启用或禁用串行控制台](#serial-port)。重启树莓派以使更改生效。
+
+:::note
+如果您刚切换到树莓派 5，而串行控制台不再出现在 40 针 GPIO 排针上，这是预期行为：主 UART 现在已改为专用调试排针。按照本节所述，在 `config.txt` 中添加 `enable_uart=1`，即可将控制台重新路由到 GPIO 14 和 15。
+:::
+
 #### 禁用 Linux 串行控制台
 默认情况下，主 UART 分配给了 Linux 控制台。如果您希望用主 UART 连接其他串行设备，必须在保持 UART 启用的同时禁用控制台。您可以通过桌面或交互式 `raspi-config` TUI 进行此操作：
 
@@ -1755,7 +1798,7 @@ enable_uart=1
 * [`disable-bt`](https://github.com/raspberrypi/linux/blob/rpi-6.12.y/arch/arm/boot/dts/overlays/disable-bt-overlay.dts)
 * [`miniuart-bt`](https://github.com/raspberrypi/linux/blob/rpi-6.12.y/arch/arm/boot/dts/overlays/miniuart-bt-overlay.dts)
 
-##### 禁用蓝牙并将 UART0 设为主 UART
+##### 禁用蓝牙并将 UART0 设为主 UART {#disable-bt-primary}
 要禁用蓝牙调制解调器初始化服务并将第一个 PL011（UART0）设为主 UART：
 
 1. 禁用蓝牙调制解调器服务：
@@ -1779,7 +1822,7 @@ enable_uart=1
 4. 保存文件（**Ctrl+O**）并退出（**Ctrl+X**）。
 5. 重启树莓派以使更改生效。
 
-##### 将蓝牙切换到使用 mini UART，并将 UART0 设为主 UART
+##### 将蓝牙切换到使用 mini UART，并将 UART0 设为主 UART {#miniuart-bt-primary}
 
 要保留蓝牙功能但将其重新分配到 mini UART，同时将第一个 PL011（UART0）设为主 UART：
 
@@ -2120,7 +2163,7 @@ sudo reboot
 本节还介绍了内核命令行，它是在启动过程中向 Linux 内核传递底层指令的主要机制。引导加载程序通过 `config.txt` 初始化硬件，而内核命令行则通过 `cmdline.txt` 定义操作系统接管后的行为。相关操作请参见 [配置内核命令行](#配置内核命令行)。
 
 :::note[注意]
-如果您在寻找自动登录相关信息，请参阅 [启动时要求输入密码](#启动时要求输入密码)。
+如果您在寻找自动登录相关信息，请参阅 [启动时要求输入密码](#auto-login)。
 :::
 
 ### 启动到控制台或桌面 {#console-or-desktop}
@@ -2504,7 +2547,7 @@ bootloader，由 SoC 在启动时加载。它执行一些非常基本的设置�
 
 ### ssh或ssh.txt
 
-如果存在该文件，则在启动时启用 SSH。否则 SSH 默认为禁用。文件内容并不重要。即使是空文件也能启用 SSH。
+如果存在该文件，则在启动时启用 SSH。除非您已在 [Raspberry Pi Imager](./imager.mdx#customisation-remote-access) 中启用了 SSH，否则 SSH 默认为禁用。文件内容并不重要。即使是空文件也能启用 SSH。
 
 ### 设备树blob文件(*.dtb)
 

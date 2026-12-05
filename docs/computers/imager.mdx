@@ -1,0 +1,657 @@
+---
+sidebar_position: 18
+draft: false
+title_meta: 树莓派 Imager 完整指南 — 安装、烧录、系统自定义、网络安装与命令行
+description: Raspberry Pi Imager 完整参考。涵盖安装、写入镜像、操作系统自定义、应用选项、自定义镜像仓库、调试选项、命令行、网络安装、遥测与故障排除。
+keywords: [Raspberry Pi Imager, 树莓派映像工具, 烧录镜像, 操作系统自定义, 网络安装, RPIBOOT, 自定义仓库, 安全启动, 命令行, 遥测]
+last_update:
+  date: 2026-12-05
+---
+import Normal from "../_normal.mdx";
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Raspberry Pi Imager
+
+## 关于 Raspberry Pi Imager {#about-imager}
+
+Raspberry Pi Imager 是在启动介质（例如 microSD 卡、USB 驱动器或 NVMe 驱动器）上安装操作系统的推荐工具。它会下载操作系统镜像、写入存储设备，然后校验镜像是否正确写入。
+
+对于支持自定义的操作系统，Imager 还可以在首次启动前预先配置树莓派，包括主机名、本地化、用户凭据、Wi-Fi 网络、Raspberry Pi Connect 和 SSH。更多信息请参阅[自定义操作系统](#os-customisation)。
+
+Imager 可在 Windows、macOS、Linux 和 Raspberry Pi OS 上运行。它也可以作为 *网络安装* 的一部分直接在树莓派上运行（无需任何操作系统）：这是引导加载程序的一项功能，通过以太网下载 Imager，让您无需另一台计算机即可安装操作系统。更多信息请参阅[通过网络安装](#network-install)。
+
+默认情况下，Imager 会从树莓派维护的在线列表中列出适用于您树莓派型号的操作系统。您也可以写入计算机上存储的镜像文件，或配置 Imager 使用自己的镜像列表。更多信息请参阅[写入计算机上的镜像文件](#write-custom-image)和[使用自定义镜像仓库](#custom-repositories)。
+
+:::tip
+如果您是第一次设置树莓派，请按照[将操作系统安装到启动介质](./getting-started.mdx#将操作系统安装到启动介质上)中的基本步骤操作。本页是 Imager 的完整参考。
+:::
+
+Imager 的源代码可在 GitHub 上的 [rpi-imager 仓库](https://github.com/raspberrypi/rpi-imager)中获取。
+
+## 安装 Imager {#install-imager}
+
+在用于写入启动介质的计算机上安装 Imager。
+
+<Tabs>
+<TabItem value="windows" label="Windows">
+
+1. 从[树莓派软件页面](https://www.raspberrypi.com/software/)下载 Windows 安装程序。
+2. 运行安装程序并按提示操作。
+3. 从 **开始** 菜单或桌面快捷方式启动 *Raspberry Pi Imager*。
+
+</TabItem>
+<TabItem value="macos" label="macOS">
+
+1. 从[树莓派软件页面](https://www.raspberrypi.com/software/)下载 macOS 磁盘映像 (`.dmg`)。
+2. 打开磁盘映像，将 *Raspberry Pi Imager* 拖入 **应用程序** 文件夹。
+3. 从 **应用程序** 文件夹启动 *Raspberry Pi Imager*。
+
+</TabItem>
+<TabItem value="rpios" label="Raspberry Pi OS">
+
+1. 从 Raspberry Pi OS 软件包仓库安装 Imager：
+
+```sh
+sudo apt update
+sudo apt install rpi-imager
+```
+
+2. 从 **附件** 菜单启动 *Raspberry Pi Imager*。如有提示，请输入密码。
+
+</TabItem>
+<TabItem value="linux" label="其它 Linux 发行版">
+
+1. 从[树莓派软件页面](https://www.raspberrypi.com/software/)下载 AppImage。
+2. 将 AppImage 设为可执行文件，将 `<version>` 替换为文件名中的版本号：
+
+```sh
+chmod +x imager_<version>_amd64.AppImage
+```
+
+3. 以 root 身份运行 AppImage：
+
+```sh
+sudo ./imager_<version>_amd64.AppImage
+```
+
+</TabItem>
+</Tabs>
+
+:::note
+在没有桌面的 Raspberry Pi OS Lite 上，可以改用 `sudo apt install rpi-imager-cli` 安装 `rpi-imager-cli` 软件包。该软件包没有图形界面，也不能与 `rpi-imager` 软件包同时安装。相关说明请参阅[从命令行写入镜像](#command-line-cli)。
+:::
+
+Imager 启动时会检查更新。如果有更新版本，Imager 会提示您下载。
+
+要查看当前运行的 Imager 版本，请选择 **App Options**。版本号显示在 *App Options* 对话框底部。
+
+## 写入镜像 {#write-an-image}
+
+Imager 会引导您依次完成多个选项卡：**设备**、**操作系统**、**存储**、**自定义**（针对支持自定义的操作系统）和 **写入**。
+
+要将操作系统镜像写入存储设备：
+
+1. 启动 Imager。相关说明请参阅[安装 Imager](#install-imager)。
+2. 在 **设备** 选项卡中，选择您的树莓派型号，然后选择 **下一步**。
+
+   Imager 会根据您的选择过滤 **操作系统** 列表，只显示与您树莓派型号兼容的操作系统。
+
+   <img src="/img/computers/imager/imager/device-tab.png" alt="Imager 中的设备选项卡，列出了从树莓派 5 到树莓派 1 的型号，当前选中树莓派 5。" width="80%" />
+
+3. 在 **操作系统** 选项卡中，选择一个操作系统，然后选择 **下一步**。
+
+   您所用树莓派型号的推荐操作系统位于列表顶部。有些条目是分类，选择分类可查看其中的操作系统。要安装计算机上存储的镜像文件，请选择 **使用自定义**。更多信息请参阅[写入计算机上的镜像文件](#write-custom-image)。
+
+   <img src="/img/computers/imager/imager/os-tab.png" alt="Imager 中的操作系统选项卡，列出了多个操作系统，顶部选中了推荐的 64 位 Raspberry Pi OS。" width="80%" />
+
+4. 将存储设备连接到计算机。例如，使用外置或内置 SD 卡读卡器插入 microSD 卡。
+5. 在 **存储** 选项卡中，选择存储设备，然后选择 **下一步**。
+
+   如果计算机上连接了多个存储设备，请务必选择正确的设备。通常可以通过容量来识别。如果不确定，请断开其它设备，直到确定要写入的设备。
+
+   <img src="/img/computers/imager/imager/storage-tab.png" alt="Imager 中的存储选项卡，选中了 SD 卡读卡器，并勾选了排除系统驱动器。" width="80%" />
+
+   :::warning
+   我们强烈建议保持 *排除系统驱动器* 选项勾选。这会隐藏计算机正在使用的驱动器（包括运行系统的驱动器），防止您意外擦除数据并导致计算机无法使用。
+   :::
+
+6. 如果您选择的操作系统支持自定义，将显示 **自定义** 选项卡。请按[自定义操作系统](#os-customisation)中的说明配置树莓派，或选择 *跳过自定义*。
+7. 在 **写入** 选项卡中，检查所选设置的 *摘要*，然后选择 **写入**。
+
+   <img src="/img/computers/imager/imager/write.png" alt="Imager 中的写入选项卡，显示所选设备、操作系统和存储设备的摘要，以及要应用的自定义设置列表。" width="80%" />
+
+8. Imager 会警告您即将擦除存储设备上的所有数据。要继续，请选择 **我已了解，擦除并写入**。如果计算机请求允许 Imager 写入存储设备，请授予权限。
+
+   <img src="/img/computers/imager/imager/are-you-sure.png" alt="Imager 中的对话框，警告写入会永久擦除存储设备上的所有数据，带有取消和确认按钮。" width="80%" />
+
+9. 等待 Imager 写入镜像并进行校验。每个阶段可能需要几分钟，具体取决于镜像大小和存储设备速度。
+
+   我们建议让校验完成，因为它会检查存储设备上的镜像是否与原始镜像一致。如果要跳过，请选择 *跳过校验*。
+
+10. 当 **完成** 选项卡出现时，选择 **完成**。
+
+如果您在[应用选项](#app-options)中开启了 *写入完成后弹出存储介质*，Imager 会自动弹出存储设备。否则，请在移除前使用计算机的文件管理器安全地弹出。
+
+### 写入计算机上的镜像文件 {#write-custom-image}
+
+您可以使用 Imager 写入自己下载的操作系统镜像，例如从 [Raspberry Pi OS 下载页面](https://www.raspberrypi.com/software/operating-systems/)或 [Ubuntu](https://ubuntu.com/download/raspberry-pi) 等第三方供应商处下载。
+
+1. 在 **操作系统** 选项卡中，滚动到列表底部，选择 **使用自定义**。
+2. 浏览并选择计算机上的镜像文件。Imager 接受未压缩镜像（`.img` 和 `.wic`）以及压缩镜像（`.zip`、`.gz`、`.xz` 和 `.zst`）。
+3. 按照[写入镜像](#write-an-image)中从 **存储** 选项卡开始的步骤继续。
+
+除非镜像声明支持自定义，否则 Imager 无法对其进行自定义。如果您写入计算机上的镜像，Imager 可能不会显示 **自定义** 选项卡。要自定义已下载的镜像，请创建一个描述它的本地清单。相关说明请参阅 rpi-imager 仓库中的[生成本地清单文件](https://github.com/raspberrypi/rpi-imager/tree/main/doc/local_json)。
+
+### 擦除存储设备 {#erase-storage}
+
+要擦除存储设备并将其格式化为单个 FAT32 分区，请在 **操作系统** 选项卡底部选择 **擦除**，然后按照[写入镜像](#write-an-image)中从 **存储** 选项卡开始的步骤继续。
+
+### 写入实用工具镜像 {#utility-images}
+
+**操作系统** 选项卡中还包含不安装操作系统的实用工具镜像。例如，*其它实用工具镜像 > 引导加载程序* 下的引导加载程序镜像可恢复或重新配置树莓派的引导加载程序。相关说明请参阅[重新刷写引导加载程序](./raspberry-pi.mdx#bootloader_reflash)。
+
+## 通过网络安装 {#network-install}
+
+使用 *网络安装* 时，您的树莓派会从互联网下载 Raspberry Pi Imager 并运行它，因此无需另一台计算机或 SD 卡读卡器即可安装操作系统。
+
+网络安装可将操作系统写入连接到树莓派的任何兼容存储设备，包括 SD 卡、USB 驱动器和 SSD。
+
+您也可以使用网络安装在无需另一台计算机的情况下，重新安装树莓派 500+ 内置 SSD 上的 Raspberry Pi OS，例如从 Bookworm 升级到 Trixie。相关说明请参阅[升级到新版 Raspberry Pi OS](#network-install-new-version)。
+
+:::warning
+网络安装会擦除所写入存储设备上的所有数据。开始前请备份要保留的文件。
+:::
+
+### 先决条件
+
+要使用网络安装，您需要：
+
+* 以下树莓派型号之一：树莓派 4B 或更新型号，或树莓派 400 键盘计算机或更新型号。
+* 支持网络安装的引导加载程序。如果您的树莓派运行旧版引导加载程序，请先更新。相关说明请参阅*配置*页面中的[更新引导加载程序](./configuration.mdx#update-bootloader-version)。
+* 连接到树莓派的显示器。
+* 连接到树莓派的键盘。键盘计算机使用其内置键盘。鼠标可选，但推荐。
+* 通过以太网线缆连接的有线互联网。网络安装不支持 Wi-Fi。
+* 用于安装操作系统的存储设备（例如 SD 卡、USB 驱动器或 SSD），并已连接到树莓派。该设备可以是空白的，也可以已有您想替换的操作系统。
+
+### 启动网络安装 {#network-install-launch}
+
+要启动网络安装，请执行以下操作：
+
+1. 为树莓派接通电源，并连接显示器、鼠标和以太网线缆。如果您的树莓派不是键盘计算机，还要连接键盘。
+2. 按住 **Shift** 键，然后打开树莓派电源。持续按住 **Shift** 直到网络安装启动。
+
+   引导加载程序屏幕会提示您按住 **Shift**。按住足够长时间后，网络安装会启动。
+
+   <img src="/img/computers/imager/network-install-1.png" alt="引导加载程序屏幕，提示按住 Shift 键以启动网络安装。" width="80%" />
+
+3. 等待网络安装连接互联网。如果未连接，请检查以太网线缆是否同时连接到树莓派和路由器。
+
+   <img src="/img/computers/imager/network-install-2.png" alt="网络安装屏幕，等待网络连接并提示插入以太网线缆。" width="80%" />
+
+4. 等待网络安装下载 Raspberry Pi Imager。如果下载失败，请关闭树莓派电源后重新开始。
+
+   <img src="/img/computers/imager/network-install-3.png" alt="网络安装屏幕，显示安装程序下载进度。" width="80%" />
+
+5. 下载完成后，Imager 会在树莓派上启动。请按照[写入镜像](#write-an-image)中的说明，从 **设备** 选项卡开始操作。
+
+   在 **存储** 选项卡中，选择要安装操作系统的存储设备。
+
+6. 当 **完成** 选项卡出现时，选择 **重启**。树莓派会重新启动并进入新操作系统。
+
+有关网络安装配置的更多信息，请参阅 [HTTP 启动](./raspberry-pi.mdx#http启动)。
+
+### 升级到新版 Raspberry Pi OS {#network-install-new-version}
+
+更新软件会让树莓派保持在同一 Raspberry Pi OS 主版本上。
+
+要升级到新的主版本（例如从 Bookworm 到 Trixie），请重新安装 Raspberry Pi OS。对于预装 Bookworm 且使用内置 SSD 的树莓派 500+，请使用网络安装完成此操作。
+
+1. 检查当前运行的 Raspberry Pi OS 版本。打开终端窗口并运行以下命令：
+
+```sh
+grep VERSION_CODENAME /etc/os-release
+```
+
+如果输出为 `VERSION_CODENAME=bookworm`，说明您运行的是 Bookworm；如果输出为 `VERSION_CODENAME=trixie`，说明已经是 Trixie，无需重新安装。
+
+2. 将要保留的文件（例如主文件夹中的文件）备份到 USB 驱动器或另一台计算机。重新安装会擦除存储设备上的所有内容，包括您安装的软件。
+3. 启动网络安装。相关说明请参阅[启动网络安装](#network-install-launch)。Imager 启动后：
+   * 在 **操作系统** 选项卡中，选择 Raspberry Pi OS。您所用树莓派型号的推荐版本位于列表顶部。
+   * 在 **存储** 选项卡中，选择树莓派用于启动的存储设备。在树莓派 500+ 上，这是内置 SSD。
+4. 树莓派启动到新操作系统后，将备份的文件复制回来，并重新安装所需软件。
+
+## 自定义操作系统 {#os-customisation}
+
+Raspberry Pi OS 和部分第三方操作系统支持自定义。
+
+自定义可让您使用 Imager 配置树莓派的操作系统，使其首次启动时即可使用。这对于[无显示器设置](./getting-started.mdx#无显示器设置)至关重要，因为树莓派需要在您连接它之前就具备网络和远程访问设置。
+
+如果您选择的操作系统支持自定义，选择存储设备后会打开 **自定义** 选项卡。您可以预先配置：
+
+* 主机名
+* 首都城市、时区和键盘布局
+* 用户名和密码
+* Wi-Fi 凭据
+* SSH
+* 安全启动签名（针对支持该功能的操作系统）
+* Raspberry Pi Connect
+
+要跳过自定义，请选择 *跳过自定义*。如果跳过，Raspberry Pi OS 会在首次启动时通过[配置向导](./getting-started.mdx#配置向导)询问相同的信息。
+
+Imager 会保存您的自定义设置，并在下次写入镜像时自动填入，因此您无需再次输入。要移除已保存的设置，请参阅[应用选项](#app-options)。
+
+要自定义操作系统，请按照以下各子选项卡的说明操作，然后选择 **下一步**。
+
+### 主机名 {#customisation-hostname}
+
+在 **主机名** 子选项卡中，为您的树莓派输入名称。主机名可以包含字母、数字和连字符，不能包含其它字符。
+
+其它设备能否通过此主机名找到您的树莓派取决于操作系统。Raspberry Pi OS 会通过 [mDNS](https://en.wikipedia.org/wiki/Multicast_DNS) 向网络广播主机名，并在请求 IP 地址时将其发送给路由器。当您将树莓派连接到网络时，网络上的其它设备可以使用 `<hostname>.local` 与树莓派通信；如果您的路由器支持，也可以使用 `<hostname>.lan`。
+
+<img src="/img/computers/imager/imager/hostname-subtab.png" alt="Imager 中的主机名子选项卡，带有输入主机名字段。" width="80%" />
+
+### 本地化 {#customisation-localisation}
+
+在 **本地化** 子选项卡中，选择您的首都城市。要查找城市，请打开列表并输入名称的前几个字母；Imager 会随输入过滤列表。
+
+Imager 会给出该城市建议的时区和键盘布局。您可以彼此独立地更改这些设置。
+
+您的选择还会设置 Wi-Fi 监管域，监管域始终与所选首都城市对应。有关监管域的更多信息，请参阅[设置 WLAN 国家/地区](./configuration.mdx#启用无线网络设置-wlan-国家地区)。
+
+<img src="/img/computers/imager/imager/localisation-subtab.png" alt="Imager 中的本地化子选项卡，带有选择首都城市、时区和键盘布局的列表。" width="80%" />
+
+### 用户 {#customisation-user}
+
+在 **用户** 子选项卡中，输入树莓派管理员用户的用户名和密码。
+
+用户名必须为小写，可以包含字母、数字、下划线和连字符，不能包含其它字符。
+
+<img src="/img/computers/imager/imager/user-subtab.png" alt="Imager 中的用户子选项卡，带有用户名、密码和确认密码字段。" width="80%" />
+
+:::important
+请选择一个您能记住的强密码。运行超级用户命令（`sudo` 命令）以及关闭自动登录后登录时都需要它。建议参考英国国家网络安全中心的[三个随机词指南](https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/three-random-words)。
+:::
+
+* 对于无显示器设置，这些就是您通过网络连接到树莓派所用的凭据。
+* 默认情况下，带桌面的 Raspberry Pi OS 启动后会自动登录桌面，因此此时无需输入这些凭据。如果其他人可能接触到您的树莓派，请关闭自动登录。相关说明请参阅[启动时要求输入密码](./configuration.mdx#auto-login)。
+* 运行超级用户命令时，Raspberry Pi OS 会要求输入此处设置的密码。我们不建议关闭此要求。更多信息请参阅*配置*页面中的[关闭超级用户命令的密码验证](./configuration.mdx#disable-sudo-password)。
+
+### Wi-Fi {#customisation-wifi}
+
+在 **Wi-Fi** 子选项卡中，选择连接 *加密网络* 还是 *开放网络*。
+
+如果您在 macOS 上运行 Imager，它可能会先询问是否从 macOS 钥匙串预填 Wi-Fi 密码。如果选择使用钥匙串，请输入 Mac 上管理员账户的用户名和密码。
+
+首次使用时，Imager 通常会预填您当前连接的 Wi-Fi 网络的 SSID（名称）和密码。如果没有预填信息，或想更改它，请输入无线网络的 SSID。
+
+对于加密网络，请输入并确认网络密码。
+
+如果您的网络不广播 SSID，请选择 **隐藏 SSID**，以便操作系统能够找到它。
+
+如果您要设置未连接以太网的无显示器树莓派，请务必现在设置 Wi-Fi 连接，因为树莓派需要在启动瞬间就知道如何联网。
+
+<img src="/img/computers/imager/imager/wifi-subtab.png" alt="Imager 中的 Wi-Fi 子选项卡，带有选择加密或开放网络的按钮、SSID 和密码字段以及隐藏 SSID 复选框。" width="80%" />
+
+### 远程访问 {#customisation-remote-access}
+
+在 **远程访问** 子选项卡中，配置 SSH。
+
+<img src="/img/computers/imager/imager/ssh-subtab.png" alt="Imager 中的远程访问子选项卡，带有启用 SSH 开关以及密码或公钥认证选项。" width="80%" />
+
+要通过您的网络远程使用树莓派，请开启 **启用 SSH**。
+
+如果您计划运行无显示器树莓派，请配置 [Raspberry Pi Connect](#customisation-connect)、开启 SSH，或两者都做。我们推荐新用户使用 Raspberry Pi Connect。
+
+如果启用 SSH，请选择以下一种身份验证方式：
+
+* **使用密码身份验证**：使用您在 **用户** 子选项卡中输入的用户名和密码，通过网络登录树莓派。
+* **使用公钥认证**：使用基于 SSH 密钥的身份验证。如果您的计算机上已有 SSH 公钥，Imager 会用它预填密钥列表。要添加密钥，请执行以下操作之一：
+  * 将公钥粘贴到密钥字段，或选择 **浏览** 选择公钥文件，然后选择 **添加**。
+  * 选择 **从 GitHub 导入**，输入 GitHub 用户名，然后选择 **添加**，添加该 GitHub 账户发布的 SSH 公钥。
+
+有关 SSH 密钥的更多信息，请参阅 [SSH](./remote-access.mdx#使用-ssh-访问远程终端)。
+
+### 安全启动 {#customisation-secure-boot}
+
+Imager 可以用您的私钥为操作系统的启动分区签名，用于树莓派安全启动。
+
+开启安全启动签名时，Imager 会在启动分区上创建 `boot.img` 和 `boot.sig` 文件。
+
+当您选择的操作系统声明支持安全启动时，才会显示 **安全启动** 子选项卡。要对任何操作系统显示该子选项卡，请使用 `--enable-secure-boot` 选项启动 Imager（请参阅[命令行选项](#command-line)），或在[调试选项](#debug-options)中开启 *强制安全启动可用*。
+
+<img src="/img/computers/imager/imager/secure-boot-customise.png" alt="Imager 中的安全启动子选项卡，带有启用安全启动开关和私钥选择选项。" width="80%" />
+
+要为启动分区签名：
+
+1. 在 **安全启动** 子选项卡中，选择 PEM 格式的 RSA 2048 位私钥。如果您已在[应用选项](#app-options)中设置了密钥，Imager 会使用它。
+2. 开启 **启用安全启动签名**。Imager 会显示与您的私钥对应的公钥指纹。
+
+:::warning
+启用安全启动的树莓派不会启动未使用匹配密钥签名的镜像。请妥善保管私钥，并在写入镜像前确认使用了正确的密钥。
+:::
+
+有关安全启动的更多信息，请参阅 `usbboot` 仓库中的[安全启动文档](https://github.com/raspberrypi/usbboot/blob/master/secure-boot-recovery/README.md)。
+
+### Raspberry Pi Connect {#customisation-connect}
+
+某些操作系统还会显示 **Raspberry Pi Connect** 子选项卡。
+
+要将设备关联到您的 [Raspberry Pi Connect](../services/connect.mdx) 账户，请完成以下步骤：
+
+1. 开启 **启用 Raspberry Pi Connect**。
+
+   <img src="/img/computers/imager/imager/connect-subtab.png" alt="Imager 中的 Raspberry Pi Connect 子选项卡，带有启用开关。" width="60%" />
+
+2. 选择 **打开 Raspberry Pi Connect**。这会在默认浏览器中打开 Raspberry Pi Connect 网页。
+
+   <img src="/img/computers/imager/imager/os-customisation-site.png" alt="Raspberry Pi Connect 登录页面，提示使用 Raspberry Pi ID 登录。" width="60%" />
+
+3. 登录您的 Raspberry Pi ID 账户；如果您还没有账户，请注册。
+4. 在 **新建授权密钥** 页面中，创建您的授权密钥。这是一次性临时令牌。个人授权密钥在创建后六小时过期，组织授权密钥在创建后 1 到 90 天之间过期（默认为 1 天）。
+
+   <img src="/img/computers/imager/imager/connect-auth-key.png" alt="Raspberry Pi Connect 中的新建授权密钥页面，带有创建授权密钥并启动 Imager 的按钮。" width="60%" />
+
+   如果您属于一个或多个组织，请选择要与该密钥关联的组织或账户，然后选择 **创建授权密钥并启动 Raspberry Pi Imager**。
+
+5. 浏览器可能会询问是否允许该网站打开 Raspberry Pi Imager。请确认允许。
+   * Imager 会打开 **Raspberry Pi Connect** 子选项卡，显示一条消息确认已从浏览器收到认证令牌，并显示包含该令牌的字段。
+   * 如果令牌未自动复制，您可以手动将其复制到 Imager 中。打开 Raspberry Pi Connect 网页上的 **遇到问题？** 部分，复制令牌，然后粘贴到 Imager 的令牌字段中。
+
+写入镜像后，请在授权密钥过期前启动树莓派并连接互联网。
+
+如果您为 Raspberry Pi Connect 组织配置设备，可以在[应用选项](#app-options)中开启 *Raspberry Pi Connect 组织版*。
+
+在此模式下，**Raspberry Pi Connect** 子选项卡会要求输入组织 API 密钥而不是授权密钥。Imager 使用该 API 密钥创建一次性授权密钥并将其写入镜像。您的树莓派会在首次启动时加入组织。如果您通过 USB 写入计算模块或其它设备（请参阅[写入计算模块或 USB 启动设备](#enable-rpiboot)），Imager 会直接将设备注册到您的组织。更多信息请参阅 [Raspberry Pi Connect 组织版](../services/connect-for-organisations.mdx)。
+
+### 接口与功能 {#customisation-interfaces}
+
+某些设备与操作系统组合会显示 **接口与功能** 选项卡。在该选项卡上，您可以启用：
+
+* 使用某些外设（例如传感器、显示器、网络控制器或嵌入式系统）所需的硬件接口：I2C、SPI、1-Wire 和串口。
+* USB 小工具模式。更多信息请参阅 [Raspberry Pi USB Gadget](https://github.com/raspberrypi/rpi-usb-gadget?tab=readme-ov-file)。
+
+要在自定义列表中为某个操作系统显示该子选项卡，请参阅[显示接口与功能子选项卡](#custom-repository-interfaces)。
+
+<img src="/img/computers/imager/imager/os-customisation-interfaces.png" alt="Imager 中的接口与功能子选项卡，带有 I2C、SPI、1-Wire 和 USB 小工具模式开关以及串口列表。" width="80%" />
+
+## 应用选项 {#app-options}
+
+应用选项控制 Imager 的行为，适用于您写入的每一个镜像。
+
+要更改它们，请选择 Imager 左下角的 **App Options**，修改所需选项，然后选择 **保存**。
+
+*应用选项对话框*
+
+<img src="/img/computers/imager/imager/app-options.png" alt="Imager 中的应用选项对话框，每个选项都有开关或按钮。" width="60%" />
+
+**写入完成后播放声音**：写入完成后播放提示音。
+
+**写入完成后弹出介质**：写入成功后自动弹出存储设备。
+
+**禁用警告**：跳过 Imager 写入镜像前的确认提示。除非您经常写入镜像且确信选择了正确的存储设备，否则不要开启。如果选择了系统驱动器，Imager 仍会要求您输入驱动器名称才会写入。
+
+**内容存储库**：更改 Imager 获取操作系统和设备列表的位置。更多信息请参阅[使用自定义镜像仓库](#custom-repositories)。
+
+**安全启动 RSA 密钥**：设置 Imager 用于为启动分区签名的 PEM 格式 RSA 2048 位私钥。更多信息请参阅[安全启动](#customisation-secure-boot)。
+
+**Raspberry Pi Connect 组织版**：更改 *Raspberry Pi Connect* 自定义子选项卡，使其将您写入的每台设备注册到 Raspberry Pi Connect 组织。更多信息请参阅 [Raspberry Pi Connect](#customisation-connect)。
+
+**已保存的自定义设置**：选择 **清除** 可移除所有已保存的自定义设置，例如主机名、Wi-Fi 凭据和用户凭据。
+
+**启用匿名统计（遥测）**：向树莓派发送匿名使用统计。更多信息请参阅[遥测](#telemetry)。
+
+*App Options* 对话框还会显示您正在运行的 Imager 版本。
+
+## 使用自定义镜像仓库 {#custom-repositories}
+
+默认情况下，Imager 会从树莓派下载其操作系统和设备列表。
+
+树莓派会对某些产品使用自定义列表，例如[计算模块 5 编程夹具](../accessories/cm5-programming-jig.mdx)。
+
+您也可以将 Imager 配置为使用您自己的镜像列表，或用于配置特定产品。自定义列表是遵循 [Imager OS 列表架构](https://github.com/raspberrypi/rpi-imager/blob/main/doc/json-schema/os-list-schema.json) 的 JSON（JavaScript 对象表示法）文件，有时称为清单。您可以将该文件托管在 Web 服务器上，或存储在运行 Imager 的计算机上。
+
+有关创建和验证列表的指导，请参阅[使用 Raspberry Pi Imager JSON 架构](https://github.com/raspberrypi/rpi-imager/blob/main/doc/schema-notes.md)。
+
+要使用自定义列表，请执行以下操作之一：
+
+<Tabs>
+<TabItem value="app-options" label="应用选项">
+
+1. 选择 Imager 左下角的 **App Options**。
+2. 在 **内容存储库** 旁边选择 **编辑**。
+3. 选择以下方式之一：
+   * **使用自定义文件**：浏览计算机上的 JSON 文件。
+   * **使用自定义 URL**：输入 JSON 文件的 URL。
+4. 选择 **应用并重启**。Imager 会重置设备和操作系统选择，并返回 **设备** 选项卡。
+
+要恢复默认列表，请重复这些步骤并选择 **Raspberry Pi（默认）**。
+
+</TabItem>
+<TabItem value="link" label="链接">
+
+在 Web 浏览器中打开 `rpi-imager://` 链接。该链接会使用已配置的仓库打开 Imager：
+
+```
+rpi-imager://open?repo=<url>
+```
+
+将 `<url>` 替换为您的 JSON 文件 URL。
+
+</TabItem>
+<TabItem value="cli" label="命令行">
+
+使用 `--repo` 选项启动 Imager，后跟 URL 或 JSON 文件路径。例如：
+
+```sh
+rpi-imager --repo https://example.com/my-os-list.json
+```
+
+为方便日常使用，可以创建一个使用此选项启动 Imager 的快捷方式。更多命令行选项请参阅[命令行选项](#command-line)。
+
+</TabItem>
+<TabItem value="manifest" label="清单文件">
+
+打开扩展名为 `.rpi-imager-manifest` 的清单文件。文件会在 Imager 中打开。
+
+</TabItem>
+</Tabs>
+
+要设置网络安装使用的仓库，请参阅 [`IMAGER_REPO_URL`](./raspberry-pi.mdx#IMAGER_REPO_URL)。
+
+### 显示接口与功能子选项卡 {#custom-repository-interfaces}
+
+对于自定义列表中支持该子选项卡的操作系统，会显示 **接口与功能** 自定义子选项卡。有关该子选项卡的更多信息，请参阅[接口与功能](#customisation-interfaces)。
+
+要在自定义列表中为某个操作系统显示该子选项卡：
+
+1. 在操作系统条目中，将 `init_format` 设为 `cloudinit-rpi`。
+2. 在操作系统条目中，添加 `capabilities` 数组，列出该操作系统支持的接口和功能。
+3. 在 `imager` 对象的 `devices` 数组中，为每个设备条目添加 `capabilities` 数组，列出该设备支持的接口和功能。
+
+子选项卡中可用的能力包括 `i2c`、`spi`、`onewire`、`serial` 和 `usb_otg`（USB 小工具模式）。只有当操作系统条目和设备条目都列出某项能力时，Imager 才会在子选项卡中显示该选项。如果两个条目没有共同的能力，Imager 不会显示该子选项卡。
+
+:::note
+能力可能会随 Imager 版本变化。有关当前能力列表以及操作系统和设备字段的完整列表，请参阅 [Imager OS 列表架构](https://github.com/raspberrypi/rpi-imager/blob/main/doc/json-schema/os-list-schema.json)。
+:::
+
+以下示例显示了树莓派 5 的 I2C、SPI 和 USB 小工具模式选项，其它必填字段已省略：
+
+```json
+{
+  "imager": {
+    "devices": [
+      {
+        "name": "Raspberry Pi 5",
+        "capabilities": ["i2c", "spi", "onewire", "serial", "usb_otg"]
+      }
+    ]
+  },
+  "os_list": [
+    {
+      "name": "My OS",
+      "init_format": "cloudinit-rpi",
+      "capabilities": ["i2c", "spi", "usb_otg"]
+    }
+  ]
+}
+```
+
+## 调试选项 {#debug-options}
+
+调试选项是用于故障排除、测试和配置的高级设置。
+
+更改调试选项可能会影响写入性能和数据完整性，因此除非必要，请不要更改。
+
+要打开 **Debug Options**，在 Windows 或 Linux 上按 *Ctrl+Alt+S*，在 macOS 上按 *Cmd+Option+S*。修改后选择 **应用**。
+
+以下是最常用的选项。
+
+### 写入计算模块或 USB 启动设备（RPIBOOT） {#enable-rpiboot}
+
+要将镜像直接写入计算模块或以 USB 启动模式启动的其它设备，Imager 必须能够使用 `rpiboot` 检测该设备。然后 Imager 会通过 USB 使用 fastboot 协议写入设备。要开启此功能：
+
+1. 打开 **Debug Options**。
+2. 转到 **Advanced Features**。
+3. 开启 **Enable Rpiboot/Fastboot Support**。
+4. 选择 **Apply**。
+
+Imager 会保存此设置，并在每次启动时生效。
+
+当您连接处于 USB 启动模式的设备时，它会在 **设备** 选项卡中显示为 *Connected via USB*。更多信息请参阅[烧录镜像到计算模块](./compute-module.mdx#flash-compute-module-emmc)。
+
+### 其它选项
+
+**强制仅通过 IPv4 下载**：通过 IPv4 而不是 IPv6 下载。如果网络上的 IPv6 路由故障导致下载失败，请开启此选项。
+
+**伪卡模式（跳过设备末尾检查）**：跳过存储设备末尾的操作。除非 SD 卡报告的容量大于实际容量，否则不要使用。镜像必须小于卡的实际容量。
+
+**强制安全启动可用**：为每个操作系统显示 **安全启动** 自定义子选项卡。这等同于 `--enable-secure-boot` 命令行选项。更多信息请参阅[安全启动](#customisation-secure-boot)。
+
+**直接 I/O、异步 I/O 和周期性同步选项**：控制 Imager 将数据写入存储设备的方式。除非您正在诊断写入性能问题，或树莓派工程人员要求您更改，否则不要更改。
+
+**详细性能日志**：记录每次写入的详细时序信息，帮助诊断性能问题。
+
+## 命令行选项 {#command-line}
+
+您可以从命令行启动 Imager，并使用选项更改图形界面的行为。
+
+您也可以在命令行模式下运行 Imager，此时写入镜像不会打开图形界面。这对于脚本编写和批量配置设备很有用。
+
+在 Raspberry Pi OS 上，命令为 `rpi-imager`。如果安装了 `rpi-imager-cli` 软件包，命令为 `rpi-imager-cli`，它无需 `--cli` 选项即以命令行模式运行。在其它 Linux 发行版上，请改为运行 AppImage。
+
+要查看所有可用选项，请运行：
+
+```sh
+rpi-imager --help
+```
+
+### 图形界面选项 {#command-line-gui}
+
+| 选项 | 说明 |
+| -- | -- |
+| `--repo <url-or-file>` | 使用来自 URL 或本地 JSON 文件的自定义操作系统列表。更多信息请参阅[使用自定义镜像仓库](#custom-repositories)。 |
+| `--disable-telemetry` | 关闭匿名遥测并保存此设置。更多信息请参阅[遥测](#telemetry)。 |
+| `--enable-telemetry` | 清除已保存的遥测设置并恢复默认值。 |
+| `--enable-secure-boot` | 为每个操作系统显示 **安全启动** 自定义子选项卡。更多信息请参阅[安全启动](#customisation-secure-boot)。 |
+| `--enable-language-selection` | Imager 启动时显示语言选择步骤。 |
+| `--qm <file>` | 使用自定义 Qt 翻译 (`.qm`) 文件。 |
+| `--debug` | 将调试信息打印到控制台。 |
+| `--log-file <path>` | 将日志输出写入文件。 |
+| `--version` | 打印 Imager 版本。 |
+
+### 从命令行写入镜像 {#command-line-cli}
+
+要写入镜像而不打开图形界面，请使用 `--cli` 选项。命令行模式在 Linux 和 macOS 上需要 root 权限，在 Windows 上需要管理员权限。
+
+```sh
+sudo rpi-imager --cli [options] <image> <device>
+```
+
+* `<image>` 是要写入的镜像路径或 URL。
+* `<device>` 是要写入的存储设备，例如 `/dev/mmcblk0` 或 `/dev/sdb`。
+
+:::warning
+命令行模式在擦除存储设备前不会要求确认。运行命令前请检查 `<device>` 是否正确。
+:::
+
+命令行模式支持以下选项：
+
+| 选项 | 说明 |
+| -- | -- |
+| `--sha256 <hash>` | 写入前检查镜像是否与预期的 SHA-256 哈希匹配。 |
+| `--disable-verify` | 写入后跳过校验。 |
+| `--disable-eject` | 校验后不弹出存储设备。 |
+| `--first-run-script <file>` | 向镜像添加 `firstrun.sh` 脚本。 |
+| `--cloudinit-userdata <file>` | 向镜像添加 cloud-init `user-data` 文件。 |
+| `--cloudinit-networkconfig <file>` | 向镜像添加 cloud-init `network-config` 文件。 |
+| `--secure-boot-key <key-file>` | 使用 PEM 格式的 RSA 2048 位私钥为启动分区签名。更多信息请参阅[安全启动](#customisation-secure-boot)。 |
+| `--cache-file <file>` | 使用自定义缓存文件。需要 `--sha256`。 |
+| `--enable-writing-system-drives` | 允许 Imager 写入系统驱动器。默认情况下，命令行模式拒绝写入系统驱动器。除非确定目标设备正确，否则不要使用此选项。 |
+| `--quiet` | 仅输出错误，抑制其它控制台输出。 |
+| `--debug` | 将调试信息打印到控制台。 |
+| `--log-file <path>` | 将日志输出写入文件。 |
+
+例如，要写入镜像并检查其哈希：
+
+```sh
+sudo rpi-imager --cli --sha256 <hash> raspios.img.xz /dev/sdb
+```
+
+要写入镜像并为启动分区签名以启用安全启动：
+
+```sh
+sudo rpi-imager --cli --secure-boot-key ~/secure-boot-key.pem raspios.img.xz /dev/sdb
+```
+
+## 遥测 {#telemetry}
+
+默认情况下，Imager 会收集匿名使用统计（遥测）。树莓派使用这些统计来了解人们使用哪些操作系统和 Imager 版本，并据此安排 Imager 的开发优先级。
+
+写入镜像时，Imager 会发送以下信息：
+
+* 您所选操作系统的 URL、类别和名称
+* Imager 版本
+* Imager 是运行在台式计算机上还是作为网络安装的一部分运行
+* 计算机操作系统的版本、架构和区域设置
+* 作为网络安装的一部分运行时，树莓派的修订版本
+
+树莓派将这些数据存储为聚合计数，不会将任何个人数据与它们关联。要查看聚合数据，请访问 [rpi-imager-stats.raspberrypi.com](https://rpi-imager-stats.raspberrypi.com)。有关数据存储方式的更多信息，请参阅 [Imager README](https://github.com/raspberrypi/rpi-imager#anonymous-metrics-telemetry)。
+
+### 关闭遥测 {#telemetry-opt-out}
+
+要关闭遥测，请执行以下操作之一：
+
+* 选择 **App Options**，关闭 **启用匿名统计（遥测）**，然后选择 **保存**。
+* 使用 `--disable-telemetry` 选项启动 Imager。Imager 会保存此设置供以后启动使用。
+
+## 故障排除 {#imager-troubleshooting}
+
+### Imager 不显示我的存储设备 {#troubleshooting-no-storage}
+
+* 检查存储设备是否已连接，以及计算机是否识别它。
+* 如果 **存储** 选项卡显示所有设备都被过滤器隐藏，该设备可能是计算机视为系统驱动器的设备。除非确定已识别正确的设备，否则不要清除 *排除系统驱动器*。
+* 如果设备是只读的，请检查 SD 卡或适配器上是否有写保护开关。
+* 如果 Imager 在列出存储设备时报告权限问题，请以管理员权限运行 Imager。在 Linux 上，以 root 身份运行 Imager。
+
+### Imager 无法下载操作系统列表 {#troubleshooting-os-list}
+
+如果 Imager 无法下载设备列表或操作系统列表，请检查互联网连接，然后选择 **重试**。
+
+您仍然可以通过在 **操作系统** 选项卡中选择 **使用自定义** 来写入计算机上存储的镜像文件。更多信息请参阅[写入计算机上的镜像文件](#write-custom-image)。
+
+如果在 IPv6 路由故障的网络上下载失败，请在[调试选项](#debug-options)中开启 *强制仅通过 IPv4 下载*。
+
+### 校验失败 {#troubleshooting-verify}
+
+如果校验失败，说明存储设备上的镜像与原始镜像不一致。请尝试以下方法：
+
+* 重新写入镜像。
+* 换一个读卡器或 USB 接口。
+* 换一个存储设备。反复校验失败的设备可能已损坏，也可能是虚标容量的伪卡。
+
+### 写入镜像后树莓派无法启动 {#troubleshooting-boot}
+
+请确认您在 **设备** 选项卡中选择了正确的树莓派型号，并让校验完成。更多故障排除步骤请参阅*入门*页面中的[故障排除](./getting-started.mdx#故障排除)。
+
+<Normal />

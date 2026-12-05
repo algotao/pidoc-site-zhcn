@@ -5,7 +5,7 @@ title_meta: 树莓派摄像头模块 3 规格、变体与传感器组件
 description: 树莓派摄像头模块 3（Camera Module 3）基于索尼 IMX708 传感器，1200 万像素、电动自动对焦，提供标准/广角与 NoIR 共四种版本，另可单独购买传感器组件。
 keywords: [摄像头模块3, Camera Module 3, IMX708, 自动对焦, NoIR, 广角, 传感器组件, 树莓派摄像头]
 last_update:
-  date: 2026-11-07
+  date: 2026-12-05
 ---
 import Normal from "../_normal.mdx";
 
@@ -34,40 +34,65 @@ import Normal from "../_normal.mdx";
 
 有关该摄像头硬件特性与功能的详细信息，请参阅[硬件规格](./camera.mdx#hardware-specification)。
 
-:::tip
-[现有证据](https://github.com/raspberrypi/libcamera/issues/43)表明摄像头模块3可能在CSI时钟频率谐波频率下产生射频干扰。该射频干扰频率范围可能干扰GPS L1频段（1575 MHz）。详情及建议的解决方法请参阅[Github讨论帖](https://github.com/raspberrypi/libcamera/issues/43)。
+:::note
+有[一些证据](https://github.com/raspberrypi/libcamera/issues/43)表明，摄像头模块 3 和独立的摄像头模块 3 传感器组件可能会在摄像头串行接口 (CSI) 时钟频率的谐波处产生射频干扰 (RFI)。该射频干扰的频率范围可能干扰 GPS L1 频段（1575 MHz）。详情及建议的解决方法请参阅 [GitHub 讨论帖](https://github.com/raspberrypi/libcamera/issues/43)。
+:::
+
+## 自动对焦 {#camera-module-3-autofocus}
+
+摄像头模块 3 使用音圈电机 (VCM) 移动镜头并调整对焦。树莓派摄像头软件会在两种自动对焦方式之间自动切换：
+
+* **相位检测自动对焦 (PDAF)** 更快、更可靠，但仅适用于可见光。
+* **对比度检测自动对焦 (CDAF)** 同时适用于可见光和红外光，但比 PDAF 更慢、可靠性更低。
+
+:::note
+使用 NoIR 版本配合红外照明时，自动对焦依赖 CDAF，因此比可见光下更慢、可靠性更低。在低对比度或高图像噪声等特别困难的情况下，可见光下的自动对焦也可能出现同样的表现。
 :::
 
 ## 透射特性
 
 摄像头模块3中的IMX708传感器具有以下光谱灵敏度特性。
 
-<img src="/img/accessories/camera/cm3-filter.png" alt="摄像头模块3透射曲线图" width="65%" />
+<img src="/img/accessories/camera/cm3-filter.png" alt="摄像头模块 3 透射曲线图" width="65%" />
 
-## 摄像头模块 3 传感器组件
+## 摄像头模块 3 传感器组件 {#camera-module-3-sensor-assembly}
 
-树莓派摄像头模块 3 传感器组件内置与摄像头模块 3 AF（自动对焦）相同的传感器和自动对焦功能，可让你把摄像头模块 3 的特性集成到更多样的外形规格中。
+[摄像头模块 3 传感器组件](https://www.raspberrypi.com/products/camera-module-3-sensor-assembly/)包含与摄像头模块 3 相同的传感器和自动对焦功能，但不带承载摄像头辅助元件的电路板。您可以用它把摄像头模块 3 的成像能力集成到小于 25 × 24 mm 摄像头模块 3 电路板的产品中。
 
-它以低成本为更小的设备增加成像能力，降低制造复杂度并缩短上市时间。
+传感器组件提供与摄像头模块 3 相同的四种版本：标准常规视场角、标准广角、NoIR 常规视场角和 NoIR 广角。视场角和[自动对焦](#camera-module-3-autofocus)表现与对应的摄像头模块 3 版本相同。
 
-**规格**
+摄像头模块 3 传感器组件具有以下规格：
 
 * 索尼 IMX708 传感器
 * 分辨率：1200 万像素
 * 传感器尺寸：对角线 7.4 mm
-* 像素尺寸：1.4 μm × 1.4 μm
+* 像素尺寸：1.4 µm × 1.4 µm
 * 水平 × 垂直：4608 × 2592 像素
-* 标准版集成红外截止滤光片；NoIR 版不配备
-* 相位检测自动对焦
+* 集成红外截止滤光片（仅标准版）
+* 音圈电机 (VCM)，用于控制镜头
+* 相位检测自动对焦（仅可见光）
+* 对比度检测自动对焦（可见光和红外光）
 * 工作温度：0°C 至 50°C
 * 板载 EEPROM，用于存储摄像头数据
 
-**文档**
+### 连接传感器组件
+
+传感器组件不能直接连接到树莓派设备。它需要一个载板来提供摄像头模块 3 上的辅助电路（主要是电源）。传感器组件柔性印刷电路 (FPC) 背面的小型连接器插入载板上的配套插座，然后载板再连接到树莓派设备的摄像头接口。
+
+要设计载板，请使用下方[文档](#camera-module-3-sensor-assembly-documents)中列出的参考原理图和物料清单 (BOM)。BOM 中包含连接传感器组件的插座料号。各版本的尺寸、对焦范围和焦距请参阅[树莓派摄像头模块 3 传感器组件产品简介](https://pip.raspberrypi.com/documents/RP-009789-MM)。
+
+### 软件
+
+传感器组件使用与摄像头模块 3 相同的软件，包括自动对焦支持。有关设置和使用方法，请参阅[摄像头使用文档](./camera.mdx)。
+
+计算模块不支持摄像头自动检测。如果您的载板连接到计算模块，请关闭自动检测，并自行在 `/boot/firmware/config.txt` 中添加 `imx708` 覆盖。相关说明请参阅[计算模块摄像头文档](../computers/compute-module.mdx#连接摄像头模块)。
+
+### 文档 {#camera-module-3-sensor-assembly-documents}
 
 * [树莓派摄像头模块 3 传感器组件产品简介](https://pip.raspberrypi.com/documents/RP-009789-MM-1-sensor-assembly-product-brief.pdf)
 * [树莓派摄像头模块 3 参考原理图](https://pip.raspberrypi.com/documents/RP-008969-SD)
 
-**停产说明**
+### 停产说明
 
 树莓派摄像头模块 3 传感器组件至少将持续生产到 2030 年 1 月。
 

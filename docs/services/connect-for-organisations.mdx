@@ -4,7 +4,7 @@ draft: false
 description: Connect for Organisations 是树莓派官方提供的企业级远程设备管理解决方案。支持多用户共享设备访问、屏幕共享、远程 Shell、设备转移、设备标记、双因素认证、审计日志、管理API、设备身份、远程更新等功能。
 keywords: [Raspberry Pi Connect, Connect for Organisations, 远程管理, 设备管理, 企业版, 组织版, 团队协作, 双因素认证, 审计日志, 管理API, 设备身份, 批量配置]
 last_update: 
-  date: 2026-10-11
+  date: 2026-12-05
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -16,9 +16,34 @@ import Normal from "../_normal.mdx";
 
 **组织版 Connect** 支持多名用户共享设备访问权限。使用 [Raspberry Pi Connect](./connect.mdx) 实现。
 
-组织中的设备支持 Connect 的所有功能，包括[屏幕共享](./connect.mdx#屏幕共享界面)、[远程 Shell](./connect.mdx#远程shell) 访问和[远程更新](./connect.mdx#远程更新你的设备)。
+组织中的设备支持 Connect 的所有功能，包括[屏幕共享](./connect.mdx#screen-sharing)、[远程 Shell](./connect.mdx#remote-shell) 访问和[远程更新](./connect.mdx#远程更新你的设备)。组织版 Connect 还提供：
 
-创建首个组织即可自动开始为期四周的免费试用。
+* **基于角色的共享访问。** 以成员或管理员身份邀请用户。有关更多信息，请参阅[管理用户](#manage-users)。
+* **设备标记和搜索。** 按标签、型号、内存或操作系统组织和查找设备。有关更多信息，请参阅[标记设备](#tag-devices)和[搜索和筛选设备](#search-filter-devices)。
+* **工件库和自行托管工件。** 多次部署同一更新，并自行托管工件以免其过期。有关更多信息，请参阅[部署远程更新](#部署远程更新)。
+* **审计日志。** 查看组织中过去 90 天的活动。有关更多信息，请参阅[查看审计日志](#audit-log)。
+* **双因素认证要求。** 要求所有成员使用双因素认证。有关更多信息，请参阅[要求双因素认证](#require-2fa)。
+* **设备配置。** 无需在每台设备上登录即可关联设备，可使用授权密钥或设备身份，并可一次性配置多台设备。有关更多信息，请参阅[配置设备](#provision-devices)。
+* **管理 API。** 自动管理设备、授权密钥、设备身份和更新。有关更多信息，请参阅[管理API](#organisations-management-api)。
+
+创建首个组织即可自动开始为期四周的免费试用。试用期结束后，组织将按月计费。有关更多信息，请参阅[设置订阅服务](#设置订阅服务)。
+
+### 角色 {#organisation-roles}
+
+组织中的每位用户都具有以下角色之一：
+
+* **成员**：可使用屏幕共享和远程 Shell 访问组织内所有设备，但无法部署远程更新或对组织进行任何修改。
+* **管理员**：可访问组织内所有设备、部署远程更新并修改组织设置。管理员还会收到涉及敏感操作的组织级通知邮件，例如新增设备或新的管理 API 访问令牌。
+
+### 账户切换 {#switch-accounts}
+
+如果您属于某个组织，Connect 网站一次只显示一个账户：您的个人账户或您的某个组织。
+
+要切换账户，请选择导航菜单右上角的**账户切换图标**（两个相对的箭头），然后选择所需的账户。
+
+<img src="/img/services/connect-for-organisations/account-switcher-with-organisation.png" alt="Raspberry Pi Connect 界面，显示账户切换下拉菜单，可在个人账户和组织 Connect 账户之间切换。" width="100%" />
+
+除非另有说明，本指南中的流程假设您已登录 https://connect.raspberrypi.com 并切换到您的组织。
 
 ## 创建组织
 
@@ -166,6 +191,10 @@ import Normal from "../_normal.mdx";
 
 每台设备最多支持 10 个标签。标签名称不得超过 30 个字符，且只能包含小写字母、数字、连字符和下划线。
 
+:::tip
+要在设备关联时自动应用标签，请在用于关联设备的授权密钥或设备身份上设置标签。您可以在[创建授权密钥](#create-an-auth-key)时设置标签和设备名称，也可以通过管理 API 为[授权密钥](#创建授权密钥)和[设备身份](#device-identities)设置。
+:::
+
 ## 搜索和筛选设备 {#search-filter-devices}
 
 设备列表顶部的搜索栏让您可以结合自由文本搜索和结构化筛选查找设备。
@@ -182,7 +211,7 @@ import Normal from "../_normal.mdx";
 | `tag:` | 按标签筛选（例如 `tag:kiosk`、`tag:production`） |
 
 :::note
-`model:`、`memory:` 和 `os:` 限定符仅能查找运行 Connect 客户端 2.9.0 及更高版本的设备。要更新设备上的 Connect，请参阅 [更新](./connect.mdx#更新)。
+`model:`、`memory:` 和 `os:` 限定符仅能查找运行 Connect 客户端 2.9.0 及更高版本的设备。要更新设备上的 Connect，请参阅 [更新](./connect.mdx#update-over-remote-shell)。
 :::
 
 您可以在一次查询中组合多个筛选和自由文本。例如，`model:5 tag:production dashboard` 可查找名称中带有 "dashboard"、标签为 `production` 的树莓派 5 设备。
@@ -203,22 +232,26 @@ import Normal from "../_normal.mdx";
 
 您可以使用 Raspberry Pi Connect 的[远程更新](./connect.mdx#远程更新你的设备)功能向组织中的设备推送更新。向组织设备部署的方式与[向个人设备部署](./connect.mdx#部署更新工件)大致相同，但有以下区别：
 
-* 组织会维护一个[工件库](#管理工件库)，您可以多次部署其中的工件。
-* 除了上传工件，您还可以[自行托管工件](#托管更新工件)，这样工件在您等待设备上线期间不会过期。
-* 您可以使用[管理 API](#管理api) 管理工件和部署。
+* 组织会维护一个[工件库](#artefact-library)，您可以多次部署其中的工件。
+* 除了上传工件，您还可以[自行托管工件](#host-the-update-artefact)，这样工件在您等待设备上线期间不会过期。
+* 您可以使用[管理 API](#organisations-management-api) 管理工件和部署。
 
 :::note
 仅管理员可以部署远程更新并管理更新工件。
 :::
 
-首先，请按[脚本工件](./connect.mdx#脚本工件)或 [A/B 启动更新](./connect.mdx#a-b-启动更新)中所述构建更新工件。
+要部署更新：
 
-然后选择将其提供给 Raspberry Pi Connect 的方式：
+1. 按[脚本工件](./connect.mdx#脚本工件)或 [A/B 启动更新](./connect.mdx#remoteupdate-ab)中所述构建更新工件。
+2. 选择将工件提供给 Connect 的方式：
 
-* **上传工件**：Connect 会为您托管该文件。上传大小限制为 2 GB，并在上传两小时后过期。设备若未在此时间内接收部署，将无法收到该工件。
-* **自行托管工件**：您将文件托管在接收设备可以下载的位置，并提供其位置，具体说明见[托管更新工件](#托管更新工件)。自行托管的工件不会过期，因此对于可能离线超过两小时的设备，或者需要在一段时间内向多台设备部署同一工件的情况，请选择此方式。
+   * **上传工件**：Connect 会为您托管该文件。上传大小限制为 2 GB，并在上传两小时后过期。设备若未在此时间内接收部署，将无法收到该工件。
+   * **自行托管工件**：您将文件托管在接收设备可以下载的位置，并提供其位置，具体说明见[托管更新工件](#host-the-update-artefact)。自行托管的工件不会过期，因此对于可能离线超过两小时的设备，或者需要在一段时间内向多台设备部署同一工件的情况，请选择此方式。
 
-### 托管更新工件 {#托管更新工件}
+3. （可选）在部署前[将工件添加到库中](#artefact-library)。
+4. [部署工件](#部署工件)。
+
+### 托管更新工件 {#host-the-update-artefact}
 
 当您自行托管工件时，Raspberry Pi Connect 不会存储该文件。相反，您向 Connect 提供其位置，Connect 会将该位置传递给接收设备，以便设备直接下载文件。
 
@@ -234,42 +267,52 @@ import Normal from "../_normal.mdx";
 * 端口：`8080`
 * 路径：`/path/to/app.update.tar.zst`
 
-您还需要工件的 SHA-256 校验和，Connect 会将其传递给设备，以便设备检查工件在传输过程中是否损坏或被篡改。`otamaker` 在构建脚本工件时会输出校验和；否则，请使用 `sha256sum` 计算。
+您还需要工件的校验和，设备会用它们来检查工件。有关更多信息，请参阅 [清单校验和与整个工件校验和](./connect.mdx#artefact-checksums)。
 
-记下 URI 和校验和；部署工件时这两者都需要。
+`otamaker` 在构建工件时会输出校验和，`rpi-image-gen` 会将校验和写入工件旁边的文件中。记下 URI 和校验和；部署工件时您需要它们。
 
 #### 示例：从树莓派提供工件
 
-以下示例从与接收设备位于同一网络的树莓派主机上提供更新工件。
+以下示例从与接收设备位于同一网络的树莓派主机上提供使用 `rpi-image-gen` 构建的 A/B 更新工件。
 
-1. 在主机上运行 HTTP 服务器，相应更改工件目录：
+1. 在主机树莓派上启动 HTTP 服务器，将目录替换为包含工件的目录：
 
-   ```sh
-   python -m http.server 8080 --directory ./work/image-myapp
+   ```console
+   $ python -m http.server 8080 --directory ./work/deploy-1.0.0
    ```
 
-2. 计算更新文件的 SHA-256 校验和，然后记下该校验和：
+2. 显示 `rpi-image-gen` 写入工件旁边文件中的清单校验和与整个工件校验和，然后记下它们：
 
-   ```sh
-   sha256sum ./work/image-myapp/myapp-update.tar.zst
+   ```console
+   $ cat ./work/deploy-1.0.0/ota-myapp-1.0.0.tar.zst.manifest.sha256sum
+   $ cat ./work/deploy-1.0.0/ota-myapp-1.0.0.tar.zst.sha256sum
    ```
+
+   对于使用 `otamaker` 构建的工件，请改用 `otamaker` 输出的校验和。
 
 3. 查找主机在本地网络上的 IP 地址，然后记下该 IP 地址。您需要用它来构建工件的 URI：
 
-   ```sh
-   hostname -I
+   ```console
+   $ hostname -I
    ```
 
-### 管理工件库 {#管理工件库}
+### 管理工件库 {#artefact-library}
 
 组织会维护一个工件库，列在 **远程更新** 选项卡下。您在部署时创建的工件也会添加到该库中。
 
 要预先将工件添加到库中，请前往 **远程更新** 选项卡，选择 **新建**，然后选择以下方式之一：
 
 * **上传工件**：输入名称并选择文件，具体说明见[上传工件](./connect.mdx#部署更新工件)，然后选择 **Upload artefact**。
-* **自行托管工件**：输入名称、URI 和 SHA-256 校验和，然后选择 **Save artefact**。
+* **自行托管工件**：输入下文列出的详细信息，然后选择 **Save artefact**。
 
-<img src="/img/services/connect-for-organisations/create-deployment-artefact.png" alt="自行托管工件界面，显示必填字段：名称、URI 和 SHA-256 校验和" width="100%" />
+自行托管工件时，请输入以下内容：
+
+1. 工件的**名称**。名称不必唯一。
+2. 工件的 **URI**。
+3. 工件的清单校验和，填写在**清单 SHA-256 校验和**中。
+4. 如果您的任何设备运行早于 2.0.0 版本的 `rpi-connect-ota`，请选择**允许部署到旧设备**，然后在 **SHA-256 校验和**中输入工件的整个工件校验和。对于仅含清单的工件，请保持**允许部署到旧设备**未选中。
+
+<img src="/img/services/connect-for-organisations/create-deployment-artefact.png" alt="Connect 中的新建部署工件界面，显示名称、URI 和清单 SHA-256 校验和字段，已选中允许部署到旧设备复选框，并显示整个工件的 SHA-256 校验和字段。" width="100%" />
 
 工件库还会显示每个已上传工件的 **Expires**（过期时间），以及过期后的 **Expired**（已过期）状态。已过期的工件仍保留在库中，以便您查看曾经部署过什么，但无法再次部署。要再次部署同一文件，请重新上传。
 
@@ -285,20 +328,26 @@ import Normal from "../_normal.mdx";
 
 然后，在 **新建部署** 界面上，选择以下选项之一：
 
-* **使用现有工件**：从库中选择一个工件，然后选择 **下一步**。列表中的每个工件都会显示其名称、校验和的前几个字符、其 URI 或文件名与大小；对于已上传的工件，还会显示距离过期还有多久。已过期的工件不会出现在列表中。
+* **使用现有工件**：从库中选择一个工件，然后选择 **下一步**。列表中的每个工件都会显示其名称、校验和的前几个字符（如果有清单校验和，则为清单校验和）、其 URI 或文件名与大小；对于已上传的工件，还会显示距离过期还有多久。已过期的工件不会出现在列表中。
 * **上传工件**：输入名称并选择文件，具体说明见[上传工件](./connect.mdx#部署更新工件)，然后选择 **下一步**。
-* **自行托管工件**：输入名称、URI 和 SHA-256 校验和，然后选择 **下一步**。
+* **自行托管工件**：输入[管理工件库](#artefact-library)中列出的详细信息，然后选择 **下一步**。
 
 <img src="/img/services/connect-for-organisations/new-deployment-view.png" alt="Raspberry Pi Connect 新建部署界面第 1 步，显示使用现有工件、上传工件或自行托管工件的选项" width="100%" />
 
-在 **第 2 步：检查并部署** 中，确认工件的详细信息，然后选择 **部署**。对于上传的工件，此步骤还会显示文件的过期时间；只有当接收设备在此之前上线并开始部署时，部署才会成功。
+在 **第 2 步：检查并部署** 中，确认工件的详细信息，然后选择 **部署**。对于上传的工件，此步骤还会显示文件的过期时间；只有当接收设备在此之前上线并下载文件时，部署才会成功。如果设备上已有排队中的部署，此步骤会警告您部署将取消该部署。
+
+此步骤还会显示工件的**格式**，并在工件为**仅清单**或**旧版**时发出警告，因为某些设备无法安装此类工件。有关更多信息，请参阅[运行旧版本 `rpi-connect-ota` 的设备](./connect.mdx#older-rpi-connect-ota)。
 
 请按照[监控部署](./connect.mdx#监控部署)中所述跟踪部署进度。
 
-您也可以使用[管理 API](#管理api) 自动管理更新工件和部署。
+您也可以使用[管理 API](#organisations-management-api) 自动管理更新工件和部署。
 ## 设置订阅服务
 
 组织版Connect订阅将在四周试用期结束后自动生效，此后按月延后计费。
+
+:::info
+如果仍未设置计费，Connect 将删除该组织。试用期结束后约两周，Connect 会发送删除警告。再过约两周，Connect 将删除该组织及其设备和成员资格。
+:::
 
 仅管理员可设置订阅。操作步骤：
 
@@ -312,18 +361,18 @@ import Normal from "../_normal.mdx";
 
     <img src="/img/services/connect/billing.png" alt="付款" width="70%" />
 
-## 查看审计日志
+## 查看审计日志 {#audit-log}
 
 审计日志按时间顺序显示过去90天内的所有活动，最新事件优先显示。事件包括设备变更、组织成员变更、API访问令牌变更以及远程访问会话等。超过90天的事件将自动删除。
 
 仅管理员可查看组织过去90天的活动记录。要查看审计日志，请打开页面顶部的**审计日志**选项卡。
 
-<img src="/img/services/connect/audit-log.png" alt="审计日志" width="70%" />
+<img src="/img/services/connect/audit-log.png" alt="审计日志选项卡，显示操作筛选下拉菜单和事件列表。" width="70%" />
 
 列表中的每个事件包含以下信息：
 
 * **时间戳**： 事件发生的时间。
-* **来源**：事件发生于仪表板还是通过API触发。
+* **来源**：事件发生是在 Connect 网站上还是通过 API 触发。
 * **操作**：具体操作（例如**API访问令牌创建**）及相关细节。
 * **对象**：操作涉及的对象，如特定设备、组织或访问令牌。
 * **执行者**：执行事件的用户，包含事件发生所在国家/地区。
@@ -374,7 +423,7 @@ import Normal from "../_normal.mdx";
 禁用后再重新启用 2FA 要求会重置 14 天宽限期。
 :::
 
-### 创建授权密钥
+### 创建授权密钥 {#create-an-auth-key}
 
 若需通过 [Connect 自动关联设备](./connect.mdx#开启-connect-服务并关联设备)（无需网页界面）进行操作，请创建授权密钥。在**授权密钥**区域选择**新建**，填写描述及有效期（1至90天）。
 
@@ -384,19 +433,41 @@ import Normal from "../_normal.mdx";
 
 ### 创建管理API访问令牌
 
-若需自动生成授权密钥（无需网页界面）以 [连接设备至Connect](./connect.mdx#开启-connect-服务并关联设备)，可创建 [Connect for Organisations管理API](#管理api) 的API访问令牌。在**API访问令牌**区域选择**新建**，并输入令牌描述。
+利用管理 API 访问令牌，您可以使用[管理 API](#organisations-management-api) 自动管理组织，例如创建授权密钥和设备身份、管理设备以及部署更新。
 
 :::warning[警告]
-管理 API 访问令牌相当于您组织的管理员用户名和密码。它可以管理组织中的每台设备、每个授权密钥和每个设备身份。请将其保存在调用管理 API 的机器上（如部署配置工作站或 CI 系统）；切勿将其嵌入树莓派操作系统镜像或复制到任何设备上。要对设备本身进行身份验证，请使用[设备身份](#device-identities)或[授权密钥](#创建授权密钥)为每台设备生成凭证并分发。
+管理 API 访问令牌相当于您组织的管理员用户名和密码。它可以管理组织中的每台设备、每个授权密钥和每个设备身份。请将其保存在调用管理 API 的机器上（如部署配置工作站或 CI 系统）；切勿将其嵌入树莓派操作系统镜像或复制到任何设备上。要对设备本身进行身份验证，请使用[授权密钥](#create-an-auth-key)或[设备身份](#device-identities-provisioning)等特定于设备的凭证，这些凭证在**配置**选项卡上管理。
 :::
 
-新访问令牌将显示。点击其旁的剪贴板图标进行复制。请立即复制此令牌，后续将无法再次查看。
+1. 在**API 访问令牌**部分，选择**新建**。
+2. 输入令牌的描述，然后选择**创建访问令牌**。
+3. 点击新访问令牌旁的剪贴板图标进行复制。
 
-重要提示：访问令牌仅显示一次。请立即复制，后续将无法再次查看。
+   :::info
+   Connect 仅显示访问令牌一次。请立即复制，后续将无法再次查看。
+   :::
 
-## 管理API
+## 管理API {#organisations-management-api}
 
-管理API支持您无需Connect网页界面即可自动管理组织。向管理API发送请求时，必须使用有效的管理API访问令牌进行身份验证。基础URL为 https://api.connect.raspberrypi.com。
+管理 API 支持您无需 Connect 网站即可自动管理组织。您可以用它来：
+
+* 创建和管理[设备身份](#device-identities)与[授权密钥](#创建授权密钥)，以将设备关联到您的组织。
+* 列出、更新和删除[设备](#列出设备)。
+* 管理[更新工件](#列出工件)和[部署](#列出部署)。
+
+仅管理员可以创建管理 API 访问令牌。
+
+### 身份验证 {#management-api-authentication}
+
+请使用[管理 API 访问令牌](#创建管理api访问令牌)对每条请求进行身份验证，将其作为 Bearer 令牌放在 `Authorization` 标头中：
+
+```http
+Authorization: Bearer rporg_accesstokenhere
+```
+
+如果访问令牌无效，您将收到 **401 Unauthorized** 响应。如果组织被封禁或尚未接受更新的 Connect 条款，每条请求还可能返回 **403 Forbidden**。
+
+所有请求的基础 URL 为 https://api.connect.raspberrypi.com。
 
 ### 速率限制
 
@@ -435,9 +506,7 @@ Throttled
 
 ### 创建设备身份 {#device-identities}
 
-设备身份（Device identities）让您无需交互式登录即可预先将树莓派设备认证到组织。与授权密钥不同，设备身份可多次使用，并依赖存储在设备一次性可编程内存中的私钥。
-
-创建设备身份是免费的。您仅在设备首次通过认证连接到组织的 Connect 账户时开始计费，这使得设备身份非常适合在部署前预配置 Connect 的组织场景。
+使用这些请求创建和管理设备身份。有关设备身份的概念及使用时机，请参阅[设备身份](#device-identities-provisioning)。
 
 请求必须包含 `X-Connect-Identity-Signature` 标头。要生成该标头，请构造一个以换行分隔的有效载荷，按顺序包含：
 
@@ -783,6 +852,8 @@ Content-Type: application/json; charset=utf-8
 
 ### 列出工件
 
+请使用这些请求管理组织的[工件库](#artefact-library)。
+
 如需列出组织中的所有远程更新工件，请使用 [管理 API 访问令牌](#创建管理api访问令牌) 发起以下 HTTP 请求。
 
 请替换下方代码中的参数：
@@ -820,9 +891,11 @@ Content-Type: application/json; charset=utf-8
         {
             "id": "ee92e7e6-2c2c-4e7d-9d80-2cce8a6c7e8a",
             "name": "kiosk-v1.0",
+            "target": "linux",
             "type": "uri",
             "uri": "https://example.com/kiosk-v1.0.tar.zst",
             "checksum": "d39fc02ad7878db7f6803f54dfce89346a763a603cb8e62221ba893fee9c5cc6",
+            "manifest_checksum": "38110e9110bf3cd45fd68ba985d04b9ea4d5466521966e297ecd8c950c85153a",
             "expires_at": null,
             "created_at": "2026-02-25T16:09:52Z"
         }
@@ -864,9 +937,11 @@ curl --header 'Authorization: Bearer rporg_accesstokenhere' --get --data-urlenco
 
 * `id`：工件的唯一标识符。
 * `name`：工件的名称。名称在组织内不必唯一。
-* `type`：工件的提供方式：`uri` 表示[您自行托管](#托管更新工件)的工件，`file` 表示上传到 Connect 的工件。
+* `target`：工件适用的设备类型：树莓派计算机为 `linux`。您只能将工件部署到类型匹配的设备。
+* `type`：工件的提供方式：`uri` 表示[您自行托管](#host-the-update-artefact)的工件，`file` 表示上传到 Connect 的工件。
 * `uri`：设备下载工件的位置。对于已上传的工件，这是指向已上传文件的链接；一旦 Connect 删除该文件，则为 `null`。
-* `checksum`：工件的十六进制 SHA-256 校验和。
+* `checksum`：整个工件的十六进制 SHA-256 校验和；对于仅含清单的工件，则为 `null`。有关更多信息，请参阅 [清单校验和与整个工件校验和](./connect.mdx#artefact-checksums)。
+* `manifest_checksum`：工件内清单的十六进制 SHA-256 校验和；对于旧版工件或面向树莓派 Pico 系列设备的工件，则为 `null`。
 * `expires_at`：已上传工件过期且无法再部署的日期和时间（ISO 8601 格式）；对于您自行托管的工件，则为 `null`。
 * `created_at`：工件的创建日期和时间（ISO 8601 格式）。
 
@@ -909,9 +984,11 @@ Content-Type: application/json; charset=utf-8
 {
     "id": "ee92e7e6-2c2c-4e7d-9d80-2cce8a6c7e8a",
     "name": "kiosk-v1.0",
+    "target": "linux",
     "type": "uri",
     "uri": "https://example.com/kiosk-v1.0.tar.zst",
     "checksum": "d39fc02ad7878db7f6803f54dfce89346a763a603cb8e62221ba893fee9c5cc6",
+    "manifest_checksum": "38110e9110bf3cd45fd68ba985d04b9ea4d5466521966e297ecd8c950c85153a",
     "expires_at": null,
     "created_at": "2026-02-25T16:09:52Z"
 }
@@ -929,15 +1006,21 @@ Content-Type: application/json; charset=utf-8
 如需为组织创建远程更新工件，请使用 [管理 API 访问令牌](#创建管理api访问令牌) 发起以下 HTTP 请求。
 
 :::note
-管理 API 只能创建[您自行托管](#托管更新工件)的工件。要上传工件，请使用[远程更新](#管理工件库)选项卡。
+管理 API 只能创建[您自行托管](#host-the-update-artefact)的工件。要上传工件，请使用[远程更新](#artefact-library)选项卡。
 :::
 
 请替换下方代码中的参数：
 
 * `rporg_accesstokenhere`：您的管理 API 访问令牌。
 * `kiosk-v1.0`：工件的名称。名称在组织内不必唯一。
+* `linux`：工件适用的设备类型：树莓派计算机为 `linux`（可选，默认为 `linux`）。
 * `https://example.com/kiosk-v1.0.tar.zst`：设备下载工件的 URI。
-* `d39fc02ad7878db7f6803f54dfce89346a763a603cb8e62221ba893fee9c5cc6`：工件的十六进制 SHA-256 校验和。
+* `d39fc02ad7878db7f6803f54dfce89346a763a603cb8e62221ba893fee9c5cc6`：整个工件的十六进制 SHA-256 校验和（对于面向树莓派计算机的工件为可选，对于面向树莓派 Pico 系列设备的工件为必需）。
+* `38110e9110bf3cd45fd68ba985d04b9ea4d5466521966e297ecd8c950c85153a`：工件内清单的十六进制 SHA-256 校验和（对于面向树莓派计算机的工件为必需，对于面向树莓派 Pico 系列设备的工件不允许提供）。
+
+`otamaker` 在[构建工件](./connect.mdx#script-artefact-step-3)时会输出工件的校验和。有关选择提供哪些校验和的帮助，请参阅 [清单校验和与整个工件校验和](./connect.mdx#artefact-checksums)。
+
+对于面向树莓派计算机的工件，仅当某些设备运行早于 2.0.0 版本的 `rpi-connect-ota` 时才包含 `checksum`。对于仅含清单的工件，请勿包含该字段。Connect 不再接受新的旧版工件（即只有整个工件校验和的工件）。
 
 <Tabs>
 <TabItem value="json" label="JSON">
@@ -950,8 +1033,10 @@ Content-Type: application/json
 
 {
     "name": "kiosk-v1.0",
+    "target": "linux",
     "uri": "https://example.com/kiosk-v1.0.tar.zst",
-    "checksum": "d39fc02ad7878db7f6803f54dfce89346a763a603cb8e62221ba893fee9c5cc6"
+    "checksum": "d39fc02ad7878db7f6803f54dfce89346a763a603cb8e62221ba893fee9c5cc6",
+    "manifest_checksum": "38110e9110bf3cd45fd68ba985d04b9ea4d5466521966e297ecd8c950c85153a"
 }
 ```
 
@@ -959,7 +1044,7 @@ Content-Type: application/json
 <TabItem value="curl" label="curl">
 
 ```sh
-curl --header 'Authorization: Bearer rporg_accesstokenhere' --data-urlencode 'name=kiosk-v1.0' --data-urlencode 'uri=https://example.com/kiosk-v1.0.tar.zst' --data-urlencode 'checksum=d39fc02ad7878db7f6803f54dfce89346a763a603cb8e62221ba893fee9c5cc6' https://api.connect.raspberrypi.com/organisation/artefacts
+curl --header 'Authorization: Bearer rporg_accesstokenhere' --data-urlencode 'name=kiosk-v1.0' --data-urlencode 'target=linux' --data-urlencode 'uri=https://example.com/kiosk-v1.0.tar.zst' --data-urlencode 'checksum=d39fc02ad7878db7f6803f54dfce89346a763a603cb8e62221ba893fee9c5cc6' --data-urlencode 'manifest_checksum=38110e9110bf3cd45fd68ba985d04b9ea4d5466521966e297ecd8c950c85153a' https://api.connect.raspberrypi.com/organisation/artefacts
 ```
 
 </TabItem>
@@ -975,20 +1060,25 @@ Content-Type: application/json; charset=utf-8
 {
     "id": "ee92e7e6-2c2c-4e7d-9d80-2cce8a6c7e8a",
     "name": "kiosk-v1.0",
+    "target": "linux",
+    "type": "uri",
     "uri": "https://example.com/kiosk-v1.0.tar.zst",
-    "checksum": "d39fc02ad7878db7f6803f54dfce89346a763a603cb8e62221ba893fee9c5cc6"
+    "checksum": "d39fc02ad7878db7f6803f54dfce89346a763a603cb8e62221ba893fee9c5cc6",
+    "manifest_checksum": "38110e9110bf3cd45fd68ba985d04b9ea4d5466521966e297ecd8c950c85153a",
+    "expires_at": null,
+    "created_at": "2026-02-25T16:09:52Z"
 }
 ```
 
 若管理 API 访问令牌无效，将返回 **401 Unauthorized** 响应。
 
-若工件无法创建，将返回 **422 Unprocessable Content** 响应，其中包含无法创建的原因：
+若工件无法创建，将返回 **422 Unprocessable Content** 响应，其中包含无法创建的原因，例如缺少必填字段、校验和不是十六进制 SHA-256 校验和，或者 `checksum` 与 `manifest_checksum` 相同：
 
 ```http
 HTTP/2 422
 Content-Type: application/json; charset=utf-8
 
-{"message":"Validation failed: Name can't be blank"}
+{"message":"Validation failed: Manifest checksum can't be blank"}
 ```
 
 ### 删除工件
@@ -1029,9 +1119,11 @@ Content-Type: application/json; charset=utf-8
 {
     "id": "ee92e7e6-2c2c-4e7d-9d80-2cce8a6c7e8a",
     "name": "kiosk-v1.0",
+    "target": "linux",
     "type": "uri",
     "uri": "https://example.com/kiosk-v1.0.tar.zst",
     "checksum": "d39fc02ad7878db7f6803f54dfce89346a763a603cb8e62221ba893fee9c5cc6",
+    "manifest_checksum": "38110e9110bf3cd45fd68ba985d04b9ea4d5466521966e297ecd8c950c85153a",
     "expires_at": null,
     "created_at": "2026-02-25T16:09:52Z"
 }
@@ -1051,6 +1143,8 @@ Content-Type: application/json; charset=utf-8
 ```
 
 ### 列出部署
+
+请使用这些请求将更新工件部署到设备，以及监控和取消部署。
 
 如需列出组织中某设备的远程更新部署记录，请使用 [管理 API 访问令牌](#创建管理api访问令牌) 发起以下 HTTP 请求。
 
@@ -1090,7 +1184,7 @@ Content-Type: application/json; charset=utf-8
         {
             "id": "fdf45c44-2c0e-4f12-9b04-3a6a1c0d3b8d",
             "state": "failed",
-            "state_reason": "Checksum mismatch",
+            "state_reason": "Download failed: Hash mismatch",
             "device_id": "69739b44-ebb2-468e-9e24-08126dec4925",
             "artefact_id": "ee92e7e6-2c2c-4e7d-9d80-2cce8a6c7e8a",
             "created_at": "2026-02-25T16:09:52Z",
@@ -1106,7 +1200,7 @@ Content-Type: application/json; charset=utf-8
 }
 ```
 
-每个部署的 `state` 为 `queued`、`in_progress`、`succeeded`、`failed`、`cancelled` 或 `invalidated` 之一。对于 `failed` 的部署，`state_reason` 包含部署失败原因的可读说明（例如校验和不匹配或被更新的部署取代）；对于其他状态，该值为 `null`。
+每个部署的 `state` 为 `queued`、`in_progress`、`succeeded`、`failed`、`cancelled` 或 `invalidated` 之一。对于 `failed` 和 `invalidated` 的部署，`state_reason` 包含部署失败或失效原因的可读说明（例如校验和不匹配、被更新的部署取代、已上传的工件过期，或设备不支持[仅清单工件](./connect.mdx#older-rpi-connect-ota)）；对于其他状态，该值为 `null`。
 
 如需按状态筛选返回的部署，请在查询字符串中使用 `state` 参数，值为上述状态之一。为向后兼容，`state=pending` 会返回 `queued` 的部署：
 
@@ -1248,13 +1342,22 @@ Content-Type: application/json; charset=utf-8
 
 若在组织中未找到该设备或工件，或工件已过期，将返回 **404 Not Found** 响应。
 
-若组织的免费试用已结束且尚未设置计费，将返回 **403 Forbidden** 响应：
+若组织的免费试用已结束且尚未设置计费，将返回 **403 Forbidden** 响应。有关更多信息，请参阅[设置订阅服务](#设置订阅服务)：
 
 ```http
 HTTP/2 403
 Content-Type: application/json; charset=utf-8
 
 {"message":"Deployments are blocked until billing has been set up"}
+```
+
+若工件的 `target` 与您要部署到的设备类型不匹配，将返回 **422 Unprocessable Content** 响应：
+
+```http
+HTTP/2 422
+Content-Type: application/json; charset=utf-8
+
+{"message":"Validation failed: Artefact isn't for this kind of device"}
 ```
 
 ### 取消部署
@@ -1307,7 +1410,7 @@ Content-Type: application/json; charset=utf-8
 
 若在组织中未找到该部署，将返回 **404 Not Found** 响应。
 
-若部署无法取消（因为已被取消、已成功或已失败），将返回 **422 Unprocessable Content** 响应，其中包含无法取消的原因：
+若部署无法取消（因为其不在排队状态），将返回 **422 Unprocessable Content** 响应，其中包含无法取消的原因。只有排队中的部署才能取消：
 
 ```http
 HTTP/2 422
@@ -1317,6 +1420,8 @@ Content-Type: application/json; charset=utf-8
 ```
 
 ### 创建授权密钥
+
+使用这些请求创建和管理授权密钥，授权密钥用于将单台设备关联到您的组织。如需改为在 Connect 网站上创建授权密钥，请参阅[在 Connect 网站上创建授权密钥](#organisation-auth-keys)。
 
 若需自动生成 [通过Connect连接设备](./connect.mdx#开启-connect-服务并关联设备) 的授权密钥，请使用 [管理API访问令牌](#创建管理api访问令牌) 发起以下HTTP请求。
 
@@ -1408,10 +1513,6 @@ Content-Type: application/json; charset=utf-8
 ```json
 {"message":"Validation failed: Description can't be blank"}
 ```
-
-:::tip
-您也可手动在组织的**设置**页面[创建授权密钥](#创建授权密钥)。
-:::
 
 ### 列出授权密钥
 
@@ -1995,52 +2096,115 @@ Content-Type: application/json; charset=utf-8
 
 若在组织中未找到给定的设备 ID，将返回 **404 Not Found** 响应。
 
-## 批量配置
+## 配置设备 {#provision-devices}
 
-您可以依次配置多台树莓派 5 系列设备（Raspberry Pi 5、Raspberry Pi 500 和 Raspberry Pi 500+），只需将一台树莓派 5 系列设备设置为主机即可。
+配置可在无需任何人在 Connect 网站上登录的情况下将设备关联到您的组织。这适用于没有显示屏的设备，以及需要一次设置多台设备的场景。
+
+您可以使用以下任一方式配置设备：
+
+* **授权密钥**：一种临时令牌，用于关联单台设备。有关更多信息，请参阅[授权密钥](#provisioning-auth-keys)。
+* **设备身份**：一种与设备一次性可编程（OTP）存储器中的私钥绑定的凭证，您可以在设备部署前注册它。有关更多信息，请参阅[设备身份](#device-identities-provisioning)。
+
+您必须是管理员才能配置设备。授权密钥和设备身份都显示在组织的**配置**选项卡上。
+
+### 选择配置方法 {#provisioning-comparison}
+
+*授权密钥与设备身份的比较*
+
+|  | 授权密钥 | 设备身份 |
+|--------|--------|--------|
+| 关联对象 | 单台设备。每个授权密钥只能使用一次。 | 创建其私钥所对应的设备。设备身份可多次使用。 |
+| 设备上的凭证 | 授权密钥，登录时提供给 Connect 客户端。 | 存储在设备 OTP 存储器中的私钥。 |
+| 创建方式 | 在**配置**选项卡上，或通过管理 API。 | 仅通过管理 API，直接或经由 `rpi-sb-provisioner`。 |
+| 计费 | 从设备关联到您的组织时开始。 | 创建设备身份免费。设备首次向您的组织进行身份验证时开始计费。 |
+| 适用场景 | 关联少量设备，或没有显示屏的设备。 | 在部署前准备多台设备。 |
+
+这两种方式都不会发送登录通知邮件。相反，每次登录都会记录在组织的[审计日志](#audit-log)中。
+
+### 授权密钥 {#provisioning-auth-keys}
+
+授权密钥是一种一次性临时令牌，用于将单台设备关联到您的组织。组织授权密钥以 `rpoak_` 开头，自创建之日起 1 至 90 天后过期，您可以同时拥有多个有效密钥。有关授权密钥以及如何在设备上使用授权密钥的更多信息，请参阅 [Connect 中的授权密钥](./connect.mdx#auth-keys)。
+
+您可以在授权密钥上设置设备名称和标签，以便在设备关联时自动应用。
+
+#### 在 Connect 网站上创建授权密钥 {#organisation-auth-keys}
+
+1. 选择**配置**选项卡。
+2. 在**授权密钥**部分，选择**新建**。
+3. 输入描述和有效期（1 至 90 天）。
+4. （可选）在**设备设置**下，输入密钥所关联设备的**名称**，以及要应用的任何**标签**。
+5. 选择**创建授权密钥**。
+6. 点击新授权密钥旁的剪贴板图标进行复制。
+
+   :::info
+   Connect 仅显示授权密钥一次。请立即复制，后续将无法再次查看。
+   :::
+
+#### 使用管理 API 创建授权密钥 {#provisioning-auth-keys-api}
+
+要以自动方式创建授权密钥（例如从配置脚本中创建），请使用[管理 API](#organisations-management-api)。
+
+### 设备身份 {#device-identities-provisioning}
+
+设备身份使用存储在设备一次性可编程（OTP）存储器中的私钥将设备关联到您的组织，因此无需在设备上登录。与授权密钥不同，设备身份可多次使用。
+
+由于仅在设备首次向您的组织进行身份验证时才会计费，您可以在准备设备时注册设备身份，然后再将其发运。每台设备将在首次启动并连接互联网时关联到您的组织。
+
+#### 创建设备身份 {#create-device-identities}
+
+您无法在 Connect 网站上创建设备身份。创建设备身份需要使用设备私钥生成的签名，而该私钥仅在设备本身上可用。请使用以下方式之一：
+
+* **`rpi-sb-provisioner`**：在配置每台设备时为其注册设备身份。有关更多信息，请参阅[批量配置](#bulk-provisioning)。
+* **管理 API**：直接创建设备身份。有关更多信息，请参阅[创建设备身份](#device-identities)。
+
+创建设备身份后，您可以在**配置**选项卡上查看它们。
+
+## 批量配置 {#bulk-provisioning}
+
+您可以将树莓派 5 系列设备（Raspberry Pi 5、Raspberry Pi 500 和 Raspberry Pi 500+）逐台配置，只需将一台树莓派 5 系列设备设置为主机即可。主机会向每台接收设备写入操作系统镜像，并在您的组织中为其注册[设备身份](#device-identities-provisioning)，使设备在首次启动时自动关联到您的组织。
 
 ### 准备工作
 
-要使用设备身份进行批量配置，您需要以下条件：
-
-* 两台树莓派 5 系列设备（一台作为主机，一台作为接收设备）。
-* 一个 Raspberry Pi Connect 组织账户。
-* 一根以太网网线（此工作流暂不支持 Wi-Fi）。
+* 两台树莓派 5 系列设备：一台作为主机，一台作为接收设备。
+* 一个 Connect 组织账户，并具有该账户的管理员权限。
+* 一根以太网网线，或者要在[步骤 4](#bulk-provisioning-step-4)中添加到镜像的无线网络凭据。
 * 一根短的高质量 USB-A 转 USB-C 线缆，用于在配置期间传输电源和数据。请勿使用质量差、仅充电或过长的线缆，这些可能导致配置失败。
-* 接收设备的启动介质：一张 32 GB 或更大的 microSD 卡。
-* 主机设备：一张 32 GB 或更大的 microSD 卡。如需更快的配置速度，请使用 32 GB 或更大的 SSD。
+* 接收设备：一张 32 GB 或更大的 microSD 卡，用作启动介质。
+* 主机设备：一张 32 GB 或更大的 microSD 卡。如需更快的配置速度，请改用 32 GB 或更大的 SSD。
 
-### 步骤 1：准备设备
+### 步骤 1：准备设备 {#bulk-provisioning-step-1}
 
 1. 断开或移除接收设备和主机设备上的外部 USB 设备或 HAT。
 
 USB 设备和 HAT 会产生额外的功耗，可能干扰配置过程。
 
-### 步骤 2：在主机设备上安装 `rpi-sb-provisioner`
+有关 `rpi-sb-provisioner` 的更多信息，请参阅[安全启动配置](../security/secure-boot-provisioner.mdx#secure-boot-provisioning)。
+
+### 步骤 2：在主机设备上安装 `rpi-sb-provisioner` {#bulk-provisioning-step-2}
 
 :::tip
 镜像生成会消耗大量磁盘空间（每次构建需数 GB 甚至更多），并且在 SSD 上的构建速度明显快于 microSD 卡。Raspberry Pi 500+ 或配备 M.2 HAT+ 的 Raspberry Pi 5 是理想的主机选择。
 :::
 
-1. 在命令行中输入以下命令，将最新固件下载到主机设备：
+1. 更新主机设备上的软件和固件。如果出现提示，请输入密码：
 
 ```sh
 sudo apt update
 sudo apt upgrade
 ```
 
-2. 在命令行中输入以下命令，在主机设备上安装 Raspberry Pi Secure Boot Provisioner（`rpi-sb-provisioner`）：
+2. 在主机设备上安装 Raspberry Pi Secure Boot Provisioner（`rpi-sb-provisioner`）。如果出现提示，请输入密码：
 
 ```sh
 sudo apt update
-sudo apt install rpi-sb-provisioner=2.3.0
+sudo apt install rpi-sb-provisioner
 ```
 
-3. 安装完成后，从主机设备的网页浏览器访问 Raspberry Pi Secure Boot 网页配置 UI：http://localhost:3142
+3. 在主机设备上，用浏览器打开 provisioner 的网页界面：`http://localhost:3142`。如果网页界面能够打开，说明 `rpi-sb-provisioner` 安装正确。
 
 <img src="/img/services/connect-for-organisations/provisioner-webui.png" alt="Raspberry Pi Secure Boot Provisioner 网页界面" width="100%" />
 
-### 步骤 3：安装 `rpi-image-gen`
+### 步骤 3：安装 `rpi-image-gen` {#bulk-provisioning-step-3}
 
 `rpi-image-gen` 用于构建将烧录到接收设备的操作系统镜像。
 
@@ -2050,25 +2214,23 @@ sudo apt install rpi-sb-provisioner=2.3.0
 git clone https://github.com/raspberrypi/rpi-image-gen.git
 ```
 
-2. 进入克隆的目录，然后运行以下命令安装依赖项：
+2. 进入克隆的目录，然后运行以下命令安装依赖项。如果出现提示，请输入密码：
 
 ```sh
 cd rpi-image-gen
 sudo ./install_deps.sh
 ```
 
-### 步骤 4：在主机设备上准备和配置镜像
+### 步骤 4：配置并构建镜像 {#bulk-provisioning-step-4}
 
 :::tip
-rpi-image-gen 包含一个带有层和配置的示例应用。如需更多信息，请参阅[远程更新](./connect.mdx)。
+`rpi-image-gen` 包含一个带有层和配置的示例应用，可构建与远程更新兼容的镜像。有关更多信息，请参阅 [A/B 启动更新](./connect.mdx#remoteupdate-ab)。
 :::
-
-在主机设备上准备镜像：
 
 1. 进入 `rpi-image-gen` 安装文件夹。
 2. 定义构建时要安装的其他软件包。如需更多信息，请参阅 [Packages](https://raspberrypi.github.io/rpi-image-gen/config/index.html#_packages)。
 3. 添加无线网络凭据。如需更多信息，请参阅 [Wireless Networking](https://github.com/raspberrypi/rpi-image-gen/tree/master/examples/ota)。
-4. 从命令行设置用户账户和密码，并生成构建：
+4. 构建镜像，为接收设备设置用户账户和密码。将 `admin` 和示例密码替换为您自己的：
 
 ```sh
 ./rpi-image-gen build -S ./examples/ota/ -c ota.yaml -- \
@@ -2076,14 +2238,16 @@ rpi-image-gen 包含一个带有层和配置的示例应用。如需更多信息
   IGconf_device_user1pass='R@spb3rry*pi'
 ```
 
-`rpi-image-gen` 会在 `rpi-image-gen/work/deploy` 文件夹中创建一个 `.tar.zst` 镜像文件。
+`rpi-image-gen` 会将 `.tar.zst` 镜像文件保存到 `rpi-image-gen/work/deploy` 目录。
 
-### 步骤 5：将镜像导入 provisioner 并配置设备
+### 步骤 5：导入镜像并配置 provisioner {#bulk-provisioning-step-5}
 
-1. 在主机设备上，打开 provisioner 网页 UI http://localhost:3142/options/get，或从 UI 顶部的选项卡中选择 **Get**。
-2. 在 **Gold Master OS Image** 框中，选择 **Upload New Image**，然后将刚刚创建的 `.tar.zst` 文件（例如 `rpi-image-gen/work/deploy-1.0.0/myapp-1.0.0.tar.zst`）拖放到框中。
+1. 在主机设备上，打开 provisioner 网页界面 `http://localhost:3142/options/get`，或从界面顶部的选项卡中选择 **Options**。
+2. 在 **OS Image** 框中，选择 **Upload New Image**，然后将您在步骤 4 中构建的 `.tar.zst` 文件拖入该框中。例如 `rpi-image-gen/work/deploy-1.0.0/myapp-1.0.0.tar.zst`。
 
-<img src="/img/services/connect-for-organisations/provisioner-osimages.png" alt="provisioner 网页界面中显示可用镜像表格中的操作系统镜像" width="100%" />
+镜像会出现在 **Available Images** 表中。
+
+<img src="/img/services/connect-for-organisations/provisioner-osimages.png" alt="provisioner 网页界面，显示可用镜像表中列出的操作系统镜像" width="100%" />
 
 3. 在 **Available Images** 表中选择该镜像。
 4. 向下滚动到 **Device & Firmware** 表，然后选择以下内容：
@@ -2093,43 +2257,45 @@ rpi-image-gen 包含一个带有层和配置的示例应用。如需更多信息
 
    - 存储类型：**SD Card**。
    - 设备固件：**2026-05-26**。
-5. 向下滚动到 **Security Configuration** 表，然后选择 **Naked**。
+5. 在 **Security Configuration** 表中，选择 **Naked**。这会在不加密的情况下配置设备。
 
-<img src="/img/services/connect-for-organisations/provisioner-security.png" alt="配置网页界面显示已选择 Naked 安全配置" width="100%" />
+<img src="/img/services/connect-for-organisations/provisioner-security.png" alt="provisioner 网页界面的 Security Configuration 表，已选择 Naked" width="100%" />
 
-您的更改会自动保存。
+provisioner 会自动保存您的更改。
 
-### 步骤 6：创建管理 API 令牌
+### 步骤 6：添加管理 API 访问令牌 {#bulk-provisioning-step-6}
 
-要让 provisioner 在配置期间自动向您的 Connect 组织注册设备身份，请创建一个[管理 API 访问令牌](#创建管理api访问令牌)。
+provisioner 使用管理 API 访问令牌为每个接收设备在您的组织中注册设备身份。
 
-1. 打开 Raspberry Pi Connect，然后选择您的组织。
-2. 导航到 **API access tokens** 部分，然后选择 **Provisioning** 选项卡。
-3. 在 **Auth keys** 部分选择 **New**，按照屏幕提示配置密钥，然后选择 **Create Auth key**。
-4. 复制密钥。
-5. 打开 provisioner 网页 UI http://localhost:3142/options/get
-6. 向下滚动到 **Cloud Services** 部分，然后将密钥粘贴到 **Connect Management API Access Token** 字段中。
+1. 在您的组织中[创建管理 API 访问令牌](#创建管理api访问令牌)并复制它。
 
-<img src="/img/services/connect-for-organisations/provisioner-API.png" alt="配置网页界面的 Cloud Services 部分显示 API 访问令牌字段和一个可选的前缀字段" width="100%" />
+   :::warning[警告]
+   请仅将访问令牌保存在主机设备上。切勿将其包含在写入接收设备的镜像中。
+   :::
 
-### 步骤 7：将接收设备连接到主机设备
+2. 打开 provisioner 网页界面 `http://localhost:3142/options/get`。
+3. 在 **Cloud Services** 部分，将访问令牌粘贴到 **Connect Management API Access Token** 字段中。
 
-接下来，将接收设备置于 USB 启动模式，以便主机设备接管。
+<img src="/img/services/connect-for-organisations/provisioner-API.png" alt="provisioner 网页界面的 Cloud Services 部分，显示管理 API 访问令牌字段和一个可选的前缀字段" width="100%" />
+
+### 步骤 7：将接收设备连接到主机设备 {#bulk-provisioning-step-7}
+
+接下来，将接收设备置于 USB 启动模式，以便主机设备对其进行配置。
 
 1. 将 USB-A 端插入主机设备。
-2. 按住接收设备上的电源按钮，同时插入 USB-C 端。通电后松开电源按钮。
+2. 按住接收设备上的电源按钮，同时插入 USB-C 端。接收设备通电后松开电源按钮。
 
-接收设备会出现在主机设备的 provisioner UI 中。配置会自动开始。
+接收设备会出现在主机设备的 provisioner 网页界面中，配置会自动开始。
 
-### 步骤 8：启动接收设备
+### 步骤 8：启动接收设备 {#bulk-provisioning-step-8}
 
 配置完成后：
 
 1. 将接收设备从主机设备上拔下。
 2. 将接收设备连接到自己的电源。
-3. 连接以太网网线。
+3. 为接收设备连接以太网网线。
 4. 打开接收设备。
 
-接收设备启动后，它会出现在 Raspberry Pi Connect 的 **Devices** 选项卡中。
+接收设备启动后，它会出现在 Connect 中您的组织的 **Devices** 选项卡中。要配置更多设备，请对每台设备重复步骤 7 和 8。
 
 <Normal />

@@ -5,7 +5,7 @@ title_meta: 树莓派新手上路，硬件装配、镜像烧录、系统安装�
 description: 快速上手树莓派！本文提供详细入门指南，涵盖硬件连接（电源、显示器、键盘鼠标）、存储设备（microSD卡/U盘/网络存储）、操作系统安装（推荐Raspberry Pi Imager工具）、网络配置（WiFi/蓝牙）、首次启动设置（用户/语言/时区/软件更新）及推荐软件与教程资源，助您轻松启动并最大化利用树莓派功能。
 keywords: [树莓派入门, Raspberry Pi设置, 操作系统安装、树莓派Imager, 首次启动配置, 树莓派硬件连接, 树莓派WiFi设置, 树莓派推荐软件, 树莓派教程, 树莓派电源要求]
 last_update:
-  date: 2026-10-25
+  date: 2026-12-05
 ---
 import Normal from "../_normal.mdx";
 
@@ -302,7 +302,7 @@ Raspberry Pi 在连接电源后会立即启动。除非您已 [修改了 EEPROM 
 VNC 与 Raspberry Pi OS 的 Lite 版本不兼容。
 :::
 
-我们建议您使用 **Raspberry Pi Imager** 来设置无显示器设备。这允许您：
+我们建议您使用 [Raspberry Pi Imager](./imager.mdx) 来设置无显示器设备。这允许您：
 
 * 在 **Raspberry Pi OS** 和 **Raspberry Pi OS Lite** 之间进行选择。
 * 配置网络。
@@ -390,7 +390,9 @@ VNC 与 Raspberry Pi OS 的 Lite 版本不兼容。
 我们建议您在另一台计算机上使用 **Raspberry Pi Imager** 将操作系统安装到存储设备上。有关说明，请参阅 [使用Imager安装](#使用-imager-安装)。如果您无法使用其他计算机将操作系统镜像写入存储设备，也可以尝试直接通过互联网在树莓派上安装操作系统。具体操作指南请参阅 [网络安装](#网络安装)。
 
 ### 例外情况
-树莓派 500 以及部分树莓派桌面版和个人电脑套件自带一张预装了树莓派操作系统的 microSD 卡。树莓派 500+ 还包含一块预装了树莓派操作系统的 SSD。在这些情况下，您无需遵循本页的安装说明。不过，我们建议您将预装的操作系统更新至最新版本。具体操作指南请参阅 [更新当前树莓派软件](./os.mdx#update-software)。
+树莓派 500 以及部分树莓派桌面版和个人电脑套件自带一张预装了树莓派操作系统的 microSD 卡。树莓派 500+ 还包含一块预装了树莓派操作系统的 SSD。在这些情况下，您无需遵循本页的安装说明。不过，我们建议您更新预装软件。具体操作指南请参阅 [更新当前树莓派软件](./os.mdx#update-software)。
+
+软件更新不会将树莓派升级到新的操作系统主版本。例如，如果您的树莓派 500+ 预装的是 Raspberry Pi OS Bookworm，更新不会安装 Trixie。要升级到新的主版本，请使用 Network Install 重新安装 Raspberry Pi OS，此过程无需另一台计算机。相关说明请参阅[升级到新版 Raspberry Pi OS](./imager.mdx#network-install-new-version)。
 
 若需重新配置树莓派，可通过连接至树莓派的显示屏顶部菜单进行操作。例如，您可以通过右上角的 Wi-Fi 图标设置或更改无线网络。具体操作指南请参阅 *配置* 页面中的 [连接到无线网络](./configuration.mdx#连接到无线网络)。
 
@@ -403,215 +405,38 @@ VNC 与 Raspberry Pi OS 的 Lite 版本不兼容。
 
 ### 使用 Imager 安装 {#使用-imager-安装}
 
-Raspberry Pi Imager 是一款可在 Mac、Windows 和 Linux 系统上用于下载并写入树莓派操作系统镜像的工具。
+[Raspberry Pi Imager](./imager.mdx) 是一款可在 Windows、macOS 和 Linux 上下载并写入树莓派操作系统镜像的工具。在安装过程中，您还可以预先配置树莓派的凭据和远程访问设置。
 
-Imager 包含许多适用于树莓派设备的流行操作系统镜像，并支持加载从 [树莓派](https://www.raspberrypi.com/software/operating-systems/) 或 [Ubuntu](https://ubuntu.com/download/raspberry-pi) 等第三方供应商处手动下载的镜像。
+以下步骤介绍典型的安装流程。如需带图示的详细说明，请参阅 [Raspberry Pi Imager](./imager.mdx)。
 
-在使用 Imager 进行配置时，您还可以预先配置树莓派设备的凭据和远程访问设置。
+1. 在您的计算机上安装并启动 Imager。相关说明请参阅[安装 Imager](./imager.mdx#install-imager)。
+2. 在 **设备** 选项卡中，选择您的 Raspberry Pi 型号，然后选择 **下一步**。
+3. 在 **操作系统** 选项卡中，选择操作系统，然后选择 **下一步**。您所用树莓派型号的推荐操作系统位于列表顶部。
+4. 将存储设备连接到计算机。例如，使用外置或内置 SD 卡读卡器插入 microSD 卡。
+5. 在 **存储** 选项卡中，选择存储设备，然后选择 **下一步**。
 
-#### 步骤 1. 安装并启动 Imager
+   :::warning
+   请务必选择正确的存储设备，因为 Imager 会擦除其中的所有数据。我们强烈建议您保持 *排除系统驱动器* 选项勾选，以防止意外擦除计算机的系统驱动器。如果选择了系统驱动器，Imager 会要求您先输入该驱动器的名称才会写入。
+   :::
 
-在您的计算机（Windows、Mac 或 Linux）上下载并安装 Raspberry Pi Imager。
+6. 在 **自定义** 选项卡中，设置主机名、本地化、用户名和密码、Wi-Fi 以及远程访问，每个子选项卡完成后选择 **下一步**。各项设置的详情请参阅[自定义操作系统](./imager.mdx#os-customisation)。
 
-1. 通过以下任一方式安装 Imager：
-* 在 Windows 和 Mac 上，从 [软件下载](/downloads/) 下载最新版本并运行安装程序。
-* 在 Raspberry Pi OS 上，运行 `sudo apt install rpi-imager`。
-* 在其他 Linux 操作系统上，从 [软件下载](/downloads/) 下载最新版本的 AppImage，并将其设为可执行文件。
+   我们强烈建议您现在就自定义操作系统。如果您要设置无显示器树莓派，必须配置 Wi-Fi（或使用以太网）以及 Raspberry Pi Connect 或 SSH，以便在启动后连接。如果选择 *跳过自定义*，操作系统会在首次启动时再次要求相同的信息。对于 Raspberry Pi OS，此过程在[配置向导](#配置向导)中进行。
 
-2. 通过以下任一方式启动 Raspberry Pi Imager 应用程序：
-* 在 **应用程序** 菜单中找到 Imager。
-* 点击计算机桌面上的 Raspberry Pi Imager 图标。
-* 在命令行中以 root 身份运行 AppImage 文件。例如，使用以下命令：`sudo ./imager_<version>_amd64.AppImage`，其中 `<version>` 是一个数字，代表最新的 Imager 版本。
-
-#### 步骤 2. 配置基础设置
-
-请告知 Raspberry Pi Imager 您希望使用的硬件与操作系统组合：
-
-1. 在 **设备** 选项卡中，从列表中选择您的 Raspberry Pi 型号，然后点击 **下一步**。
-<img src="/img/computers/getting-started/imager/device-tab.png" alt="Raspberry Pi Imager 设备选项卡。" width="80%" />
-
-2. 在 **操作系统** 选项卡中，选择一个操作系统，然后点击 **下一步**。
-
-您可以选择安装现有的操作系统（列表顶部显示的是您所用树莓派型号的推荐操作系统），或者选择 *使用自定义*，从计算机上的镜像文件安装操作系统。
-<img src="/img/computers/getting-started/imager/os-tab.png" alt="Imager 中的操作系统选择。" width="80%" />
-
-3. 将存储设备连接到计算机。例如，使用外置或内置 SD 卡读卡器将 microSD 卡插入计算机。
-
-4. 在 **存储** 选项卡中，选择您的存储设备，然后点击 **下一步**。
-
-如果计算机上连接了多个存储设备，请务必选择正确的存储设备。通常可以通过容量来识别正确的存储设备。如果不确定，请断开其他设备的连接，直到确定要制作镜像的目标设备。
-
-若您要写入的操作系统支持自定义，将打开 *自定义* 选项卡。
-
-<img src="/img/computers/getting-started/imager/storage-tab.png" alt="Imager 中的存储选择选项。" width="80%" />
-
-:::warning
-我们强烈建议您保持 *排除系统驱动器* 选项勾选。这可防止您永久擦除数据并导致主机计算机无法运行。
-:::
-
-建议您现在按照 [自定义](#自定义操作系统) 中的说明进行操作。如果您不想现在进行，首次启动时系统会再次要求您提供相同的信息。对于 Raspberry Pi OS，此首次启动配置将在 [配置向导](#配置向导) 中进行。
-
-#### 步骤 3. 自定义操作系统（推荐） {#自定义操作系统}
-
-Raspberry Pi OS 及部分第三方操作系统支持自定义设置。
-
-我们强烈建议您现在就设置您的 Raspberry Pi，但您也可以选择 **跳过自定义** 来跳过此步骤。
-
-如果您现在不配置 Raspberry Pi，操作系统会在首次启动后再次要求您提供相同的信息。
-
-如果您正在安装支持自定义的操作系统，可以预先配置：
-
-1. 设备主机名
-2. 时区
-3. 用户名和密码
-4. Wi-Fi 凭据
-5. 远程连接
-6. Raspberry Pi Connect
-
-如果您已通过 Imager 完成了自定义步骤，其中某些设置的值可能已被填入。
-
-要自定义操作系统，请打开 Imager 的 **自定义** 选项卡，然后按照以下各子选项卡的说明操作：
-
-##### 主机名
-
-在 **主机名** 子选项卡中，为您的树莓派输入一个仅包含字母、数字和连字符的名称，然后选择 **下一步**。
-
-您的树莓派将通过 [mDNS](https://en.wikipedia.org/wiki/Multicast_DNS) 向网络广播此主机名。当您将树莓派连接到网络时，该网络上的其他设备可以使用`<hostname>.local`或`<hostname>.lan`与您的树莓派进行通信。
-
-<img src="/img/computers/getting-started/imager/hostname-subtab.png" alt="Imager 操作系统自定义 - 主机名选项卡。" width="80%" />
-
-##### 本地化
-
-在 **本地化** 子选项卡中，选择您的首都城市。Imager 会自动补全该城市的时区和键盘布局。您也可以单独更改这些设置。
-
-您的选择还会设置 Wi-Fi 监管域；监管域始终与所选首都相对应。
-
-完成后，请选择 **下一步**。
-
-<img src="/img/computers/getting-started/imager/localisation-subtab.png" alt="Imager 操作系统自定义 - 本地化选项卡。" width="80%" />
-
-##### 用户
-在 **用户** 子选项卡中，输入树莓派管理员用户的用户名和密码，然后选择 **下一步**。
-
-<img src="/img/computers/getting-started/imager/user-subtab.png" alt="Imager OS 自定义 - 用户选项卡。" width="80%" />
-
-用户名必须为小写，且仅包含字母、数字、下划线和连字符。
-
-* 对于无显示器设置，树莓派会在首次启动时使用这些凭据连接到网络。
-
-在此阶段创建用户名和密码并不意味着每次启动树莓派时都需要输入这些凭据。若需在启动时要求输入密码，请关闭 **自动登录**。具体操作请参阅 [启动时要求输入密码](#自动登录)。
-
-##### 自动登录 {#自动登录}
-
-##### Wi-Fi
-在 **Wi-Fi** 子选项卡中，选择连接 **加密网络** 还是 **开放网络**。在此之前，如果您使用的是 Mac 电脑，系统可能会询问您是否希望从系统钥匙串中预填 Wi-Fi 密码。请确认是否执行此操作，并使用您的 Mac 电脑凭据登录。
-
-首次使用时，Imager 通常会预填您当前连接的 Wi-Fi 网络的 SSID（名称）和密码。如果没有预填信息，或者您想更改它，请输入相应无线网络的 SSID。对于安全网络，请输入并确认该网络的密码。如果您的网络未公开广播 SSID，请启用 **隐藏 SSID** 设置，以便操作系统能够找到该网络。完成后选择 **下一步**。
-
-如果您正在配置无显示器的树莓派，请务必在此时设置 Wi-Fi 连接，因为树莓派需要在启动的瞬间就知道如何连接网络。
-
-<img src="/img/computers/getting-started/imager/wifi-subtab.png" alt="Imager OS 自定义 Wi-Fi 选项卡。" width="80%" />
-
-##### 远程访问
-在 **远程访问** 子选项卡中，配置 SSH 设置，然后选择 **下一步**。
-
-<img src="/img/computers/getting-started/imager/ssh-subtab.png" alt="Imager OS 自定义 远程访问 选项卡。" width="80%" />
-
-若要在网络上远程使用树莓派，请通过相应的开关启用 **启用 SSH**。
-
-如果您计划运行无显示器的树莓派（而非将其作为台式电脑使用），您可以选择开启 SSH，或为设备配置 **Raspberry Pi Connect**。
-
-如果启用 SSH，请选择以下其中一种身份验证方法：
-
-* **使用密码身份验证**：通过网络使用您在 **自定义 > 用户** 选项卡中提供的用户名和密码登录树莓派。
-* **使用公钥认证**：将树莓派配置为使用基于 SSH 密钥的认证。Imager 会显示一个字段供您输入公钥。如果您在 SSH 配置中已有 RSA 公钥，Imager 将使用该公钥。若没有，您可以将公钥复制到 Imager 中，或点击 **浏览** 在计算机上选择公钥文件。
-
-##### Raspberry Pi Connect
-某些操作系统还会显示 **Raspberry Pi Connect** 子选项卡。要将设备与您的 Raspberry Pi Connect 账户关联，请完成以下步骤：
-
-1. 使用切换按钮开启 **启用 Raspberry Pi Connect**。
-<img src="/img/computers/getting-started/imager/connect-subtab.png" alt="Imager 操作系统自定义 Raspberry Pi Connect 选项卡。" width="60%" />
-
-2. 选择 **打开 Raspberry Pi Connect**。这将在您的默认网页浏览器中打开 Raspberry Pi Connect。
-<img src="/img/computers/getting-started/imager/os-customisation-site.png" alt="Raspberry Pi Connect 页面。" width="60%" />
-
-3. 登录您的 Raspberry Pi ID 账户；如果您还没有账户，请注册。
-4. 在 **新建授权密钥** 页面中，创建您的授权密钥。这是一个仅限一次性使用的临时令牌。个人认证密钥在创建后六小时过期，组织认证密钥在创建后 1 到 90 天之间过期（默认为 1 天）。要使用该令牌，请在过期时间之前启动您的 Raspberry Pi 并将其连接到互联网。
-<img src="/img/computers/getting-started/imager/connect-auth-key.png" alt="Raspberry Pi Connect 新认证密钥页面。" width="60%" />
-
-    * 如果您属于一个或多个组织，请选择要关联该密钥的组织或账户。然后选择 **创建认证密钥并启动 Raspberry Pi Imager**。 
-
-5. 您的浏览器可能会询问您是否允许该网站打开 Raspberry Pi Imager。请确认您要打开 Raspberry Pi Imager。
-    * Imager 将打开至 **Raspberry Pi Connect** 选项卡，该选项卡会显示一条消息，确认 Imager 已从浏览器接收到了认证令牌，并显示一个包含该令牌的字段。
-    * 如果令牌未被自动复制，您可以手动将其复制到 Imager 中。打开 Raspberry Pi Connect 网页上的 **遇到问题？** 部分，复制令牌，然后将其粘贴到 Imager 中的令牌字段中。
-6. 选择 **下一步** 继续。
-
-#### 第 4 步：设置 Imager 选项
-您可以配置 Imager 在写入过程中的行为。在 Imager 界面的左下角选择 **应用选项**，然后在“应用选项”窗口中使用下列各选项旁边的开关来启用或禁用它们：
-
-* **写入完成后播放声音**：配置 Imager 在写入完成后播放提示音。
-* **写入完成后弹出存储介质**：配置 Imager 在写入完成后自动卸载存储设备。
-* **启用匿名统计数据遥测**：配置 Imager 在写入完成后发送有关您的设备和操作系统的匿名使用统计数据。有关更多信息，请参阅 [匿名指标（遥测）](https://github.com/raspberrypi/rpi-imager?tab=readme-ov-file#anonymous-metrics-telemetry)。
-* **禁用警告**：配置 Imager 在写入过程中抑制警告消息。
-
-高级用户还可以设置自定义 **内容存储库**，从中获取操作系统和设备列表。有关更多信息，请参阅 [Imager 存储库 URL](./raspberry-pi.mdx#IMAGER_REPO_URL)。
-
-完成设置后，请在 **应用选项** 窗口的右下角选择 **保存**。
-
-<img src="/img/computers/getting-started/imager/app-options.png" alt="应用选项对话框。" width="60%" />
-
-#### 步骤 5. 将镜像写入存储设备
-
-浏览完 Imager 中的各个选项卡后，您可以在 *写入* 选项卡中查看所选设置的 *摘要*。
-
-<img src="/img/computers/getting-started/imager/write.png" alt="在写入前于 Imager 中查看选项。" width="80%" />
-
-如果您对选项满意并希望继续：
-
-1. 在 Imager 右下角选择 **写入**。
-2. Imager 会显示提示，警告您即将覆盖存储介质上的所有数据。若要继续，请选择 **我已了解，擦除并写入**。若出现管理员提示，要求授予读写存储介质的权限，请授予 Imager 相应权限以继续操作。
-<img src="/img/computers/getting-started/imager/are-you-sure.png" alt="在 Imager 中确认对存储设备进行重映像操作。" width="80%" />
-
-3. Imager 开始将镜像写入存储设备。此过程可能需要几分钟。
-4. 写入镜像后，Imager 会验证镜像是否已正确写入。此过程同样可能需要几分钟。我们建议您完成验证步骤。但如果您想取消验证，请选择 **跳过验证**。
-5. 镜像写入并验证完成后，Imager 将显示 **完成** 选项卡。选择 **完成** 以退出 Imager。
+7. 在 **写入** 选项卡中，检查您的选择，然后选择 **写入**。
+8. 要确认擦除存储设备，请选择 **我已了解，擦除并写入**。
+9. 等待 Imager 写入并验证镜像。我们建议您完成验证。
+10. 当 **完成** 选项卡出现时，选择 **完成**。
 
 现在，您可以按照 [标准（桌面）设置](#desktop-setup) 或 [无显示器（远程）设置](#无显示器设置) 中的说明，根据您的需求开始使用树莓派。
 
 
-### 网络安装
-您可以使用通过网络下载的 Raspberry Pi Imager 版本，将操作系统安装到存储设备上。使用 **网络安装** 功能时，除树莓派本身外，无需额外的 SD 卡读卡器或计算机。您可以在任何兼容的存储设备（包括 SD 卡和 USB 存储设备）上运行网络安装。
+### 网络安装 {#网络安装}
+如果您没有另一台计算机，可以使用 *网络安装* 直接在树莓派上安装操作系统。树莓派会通过有线互联网连接下载并运行 Raspberry Pi Imager，因此无需 SD 卡读卡器。相关说明请参阅 *Raspberry Pi Imager* 中的[通过网络安装](./imager.mdx#network-install)。
 
-如果您的树莓派运行的是旧版引导加载程序，您可能需要更新引导加载程序才能使用网络安装。具体操作指南请参阅 **配置** 页面中的 [更新引导加载程序](./configuration.mdx#update-bootloader-version)。
-
-#### 先决条件
-网络安装需要以下条件：
-
-* 运行支持 **网络安装** 固件的兼容树莓派型号。网络安装仅在树莓派 4B 及后续旗舰型号以及树莓派键盘电脑（400、500 和 500+）上运行。
-* 物理连接到树莓派设备的显示器和键盘。
-* 有线互联网连接。
-* 连接至树莓派设备的空白兼容存储设备，例如 SD 卡或 USB 闪存盘。这是网络安装将操作系统镜像写入的目标位置。如果存储设备上已安装操作系统（或任何可引导系统），且您未按住 **Shift** 键，树莓派将正常启动，而非进入网络安装模式。
-
-#### 启动网络安装
-
-1. 将显示器和键盘连接到树莓派设备，然后执行以下操作之一：
-    * 将一个空的（不可引导的）存储设备（如 SD 卡或 USB 闪存盘）连接到树莓派设备，
-
-或者
-
-    * 在为树莓派通电时，按住连接到树莓派的键盘上的 **Shift** 键。
-    <img src="/img/computers/getting-started/network-install-1.png" alt="网络安装界面。" width="80%" />
-
-2. 若尚未连接，请使用网线将树莓派连接至互联网。连接成功后，树莓派将自动下载安装程序。若下载失败，请重复上一步骤尝试。
-<img src="/img/computers/getting-started/network-install-2.png" alt="开始网络安装。" width="80%" />
-
-3. 请等待安装程序下载完成。
-<img src="/img/computers/getting-started/network-install-3.png" alt="通过网络安装下载 Imager。" width="80%" />
-
-4. 当 Raspberry Pi 安装程序下载完成后，您的 Raspberry Pi 会自动加载 Raspberry Pi Imager。请按照 [使用Imager安装](#使用-imager-安装) 中的说明操作。
-<img src="/img/computers/getting-started/network-install-4.png" alt="选择存储设备。" width="80%" />
-
-有关网络安装配置的更多信息，请参阅 [HTTP 启动](./raspberry-pi.mdx#http启动)。
+:::note
+如果您的树莓派 500+ 预装的是 Raspberry Pi OS Bookworm，请使用 Network Install 升级到较新版本的 Raspberry Pi OS（例如 Trixie）。相关说明请参阅[升级到新版 Raspberry Pi OS](./imager.mdx#network-install-new-version)。
+:::
 
 
 ## 配置
@@ -627,7 +452,7 @@ Raspberry Pi 最基本的配置通常在 Imager 中的操作系统安装过程�
 * 正在使用预装了操作系统的 Raspberry Pi，或者
 * 希望在安装后更改设置，以根据您的需求定制树莓派。
 
-如果您按照 [将操作系统安装到启动介质](#将操作系统安装到启动介质上) 中的 **步骤3** 所述，在 Imager 的操作系统自定义过程中完成了树莓派的预配置，那么除非您想更改任何设置，否则无需再次配置树莓派。
+如果您在 Imager 的操作系统自定义过程中完成了树莓派的预配置，相关说明请参阅[自定义操作系统](./imager.mdx#os-customisation)，那么除非您想更改任何设置，否则无需再次配置树莓派。
 
 如果您采用的是 **桌面设置** 且在 Imager 中跳过了操作系统自定义步骤，或者您使用的是预装了操作系统的树莓派，则首次启动时会显示配置向导。
 
@@ -765,7 +590,7 @@ Raspberry Pi 最基本的配置通常在 Imager 中的操作系统安装过程�
 如果树莓派仍然无法启动，且 LED 信息无法帮助您解决问题，请尝试以下方法：
 
 * 如果您使用了 SD 卡以外的启动设备，请尝试从 SD 卡启动。
-* 按照 [使用 Imager 安装](#使用-imager-安装) 中的说明重新写入 SD 卡，并完整完成 **验证** 步骤。
+* 按照 [使用 Imager 安装](#使用-imager-安装) 中的说明重新写入 SD 卡，并让验证完成。如果验证失败，请参阅[验证失败](./imager.mdx#troubleshooting-verify)。
 * 在主机计算机上使用 Imager，对存储设备执行 [重新刷写引导加载程序](./raspberry-pi.mdx#更新-bootloader)，然后执行 [重新写入 SD 卡映像](#使用-imager-安装)。
 
 ## 后续步骤

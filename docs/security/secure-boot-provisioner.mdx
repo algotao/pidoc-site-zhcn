@@ -21,7 +21,7 @@ import TabItem from '@theme/TabItem';
 
 :::
 
-## 安全启动配置概述
+## 安全启动配置概述 {#secure-boot-provisioning}
 
 配置 (Provisioning) 是指通过安装操作系统 (OS)、配置安全设置并确保设备准备好使用来为设备做部署准备的过程。手动为多台设备执行此操作既耗时又容易出错。
 
@@ -36,7 +36,7 @@ import TabItem from '@theme/TabItem';
 * **安全的操作系统部署。** 安全启动配置工具通过将自定义操作系统镜像打包到只有设备固件才能加载的安全加密容器中来安全地安装操作系统。配置工具在设置过程中自动安装此操作系统镜像，确保可信且可重复的部署过程。您创建一个基础（"母版"）镜像，然后该工具将其复制到所有客户端设备上，并进行适当的安全修改。
 * **制造记录。** 安全启动配置工具维护一个制造数据库，详细记录每台客户端设备的序列号、MAC 地址、配置时间戳和安全配置。这些记录支持库存跟踪、保修验证和客户支持操作。
 * **一致配置。** 使用安全启动配置工具准备的每台设备都接收相同的配置，消除了人为错误和配置漂移。这确保了客户端设备之间的一致行为，并简化了持续管理和技术支持操作。
-* **Raspberry Pi Connect for Organisations 注册。** 您可以将安全启动配置工具配置为自动向 Raspberry Pi Connect for Organisations 注册已配置的设备。更多信息请参阅 [批量配置](../services/connect-for-organisations.mdx#批量配置)。
+* **Raspberry Pi Connect for Organisations 注册。** 您可以将安全启动配置工具配置为自动向 Raspberry Pi Connect for Organisations 注册已配置的设备。更多信息请参阅 [批量配置](../services/connect-for-organisations.mdx#bulk-provisioning)。
 
 ### 使用场景
 
@@ -216,7 +216,7 @@ import TabItem from '@theme/TabItem';
    * **Work Directory (Recommended)。** 配置运行之间操作系统资产的缓存位置。
    * **Manufacturing Database。** 存储设备信息（序列号、MAC 地址和硬件详情）的 SQLite 数据库。仅使用本地存储。
    * **Keypair Storage Directory (Optional)。** 存储在配置期间生成的每台客户端设备的唯一加密密钥对的目录。设备密钥对是敏感信息，因此您必须确保适当的访问控制。将此部分留空以将密钥与日志一起存储在工作目录中。
-10. 如果您希望客户端设备自动注册到 **Raspberry Pi Connect for Organisations**，请在配置期间启用设备注册。在 **Cloud Services** 下，输入您组织的管理 API 访问令牌，您可以在 Raspberry Pi Connect 组织的 *Settings* 选项卡中找到该令牌。更多信息请参阅 [批量配置](../services/connect-for-organisations.mdx#批量配置)。
+10. 如果您希望客户端设备自动注册到 **Raspberry Pi Connect for Organisations**，请在配置期间启用设备注册。在 **Cloud Services** 下，输入您组织的管理 API 访问令牌，您可以在 Raspberry Pi Connect 组织的 *Settings* 选项卡中找到该令牌。更多信息请参阅 [批量配置](../services/connect-for-organisations.mdx#bulk-provisioning)。
 11. 在 **Hardware Security**（可选）下，使用开关永久启用以下客户端设备上的选项。这些设置在已配置的客户端设备上无法撤销；只有在确定配置无误时才启用它们。
     * **Lock JTAG Access。** 这会限制对客户端设备的调试访问。默认情况下关闭，因为启用后会阻止树莓派工程师协助硬件调试。
     * **Enable EEPROM Write Protection。** 这会阻止修改已配置设备的 EEPROM，从而保护安全启动配置。更多关于 EEPROM 写保护的信息，请参阅 [`eeprom_write_protect`](../computers/config-txt.mdx#eeprom_write_protect)。

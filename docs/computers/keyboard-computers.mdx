@@ -5,7 +5,7 @@ title_meta: 带键盘的树莓派电脑
 description: 树莓派键盘电脑集成完整PC于键盘中，有400/500/500+三款型号，搭载树莓派SoC，支持4K显示、多任务处理与机械键盘定制（500+），可选配M.2 SSD扩展，套装丰富，适合入门与进阶用户。
 keywords: [树莓派, Raspberry Pi, Keyboard, 400, 500, 500+]
 last_update: 
-  date: 2026-10-25
+  date: 2026-12-05
 ---
 
 import Normal from "../_normal.mdx";
@@ -131,7 +131,7 @@ import Normal from "../_normal.mdx";
 - 您通过套装购买树莓派400 或 500，套装内附带已预装 Raspberry Pi OS 的 microSD 卡。
 
 :::note
-首批树莓派500+ 键盘计算机预装的是上一代 Raspberry Pi OS（Bookworm）；较新的树莓派500+ 预装最新版 Raspberry Pi OS（Trixie）。
+首批树莓派 500+ 键盘计算机预装的是 Raspberry Pi OS Bookworm；较新的树莓派 500+ 预装最新版 Raspberry Pi OS Trixie。要将树莓派 500+ 从 Bookworm 升级到 Trixie，请使用 Network Install 重新安装 Raspberry Pi OS。相关说明请参阅[升级到新版 Raspberry Pi OS](./imager.mdx#network-install-new-version)。
 :::
 
 ### 硬件前提
@@ -156,7 +156,7 @@ import Normal from "../_normal.mdx";
 仅当您的键盘计算机并非来自套装，或者您持有树莓派500+ 并希望使用 microSD 卡而非预装 M.2 固态硬盘时，才需要执行此步骤。
 
 1. 在您的计算机上[安装并启动 Raspberry Pi Imager](./getting-started.mdx#使用-imager-安装)。您可以使用该工具将[树莓派操作系统](./os.mdx#操作系统安装)写入 microSD 卡，使其成为树莓派键盘计算机的启动介质。
-2. 按照 Imager 中的说明配置树莓派设备、操作系统、存储设备、自定义选项和 Imager 选项。关于需要配置哪些内容，请参阅[使用 Imager 安装](./getting-started.mdx#使用-imager-安装)中的步骤 2 至步骤 4。
+2. 按照 Imager 中的说明配置树莓派设备、操作系统、存储设备、自定义选项和 Imager 选项。关于需要配置哪些内容，请参阅[写入映像](./imager.mdx#write-an-image)和[自定义操作系统](./imager.mdx#os-customisation)。
 3. 将镜像写入 microSD 卡。这会将存储设备变为您的启动介质。
 4. Raspberry Pi Imager 完成写入后，安全地从计算机中取出 microSD 卡，然后将其插入树莓派键盘计算机。从键盘计算机背面看，microSD 卡槽位于 USB 端口右侧、电源端口左侧。
 

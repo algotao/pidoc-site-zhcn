@@ -5,7 +5,7 @@ title_meta: 在树莓派OS上使用音视频播放软件、安装Python
 description: 全面解析树莓派官方操作系统Raspberry Pi OS！基于Debian优化，支持35,000+软件包，提供软件管理（APT命令）、固件升级（rpi-update）、多媒体播放（VLC工具）、硬件控制（GPIO/VC命令）等核心功能，附Python开发指南与无障碍工具，助您高效开发与个性化配置树莓派设备。
 keywords: [Raspberry Pi OS, 树莓派操作系统, Debian系统, APT软件管理, 树莓派固件升级, VLC媒体播放, 树莓派GPIO控制, Python编程树莓派, 树莓派无障碍工具, 树莓派多媒体工具]
 last_update:
-  date: 2026-10-25
+  date: 2026-12-05
 ---
 import Normal from "../_normal.mdx";
 import Tabs from '@theme/Tabs';
@@ -21,7 +21,9 @@ Raspberry Pi OS 基于 **Debian** Linux 发行版，支持超过 69,000 个 Debi
 
 ## 操作系统安装
 
-Raspberry Pi OS 通过 Raspberry Pi Imager 安装，Imager 可在 Windows、Mac 和 Linux 上使用。相关说明请参阅 [使用 Imager 安装](./getting-started.mdx#使用-imager-安装)。您也可以直接从 [我们的网站](https://raspberrypi.com/software/operating-systems) 下载 Raspberry Pi OS 的磁盘镜像（开箱即用的文件），然后将其写入 SD 卡开始使用您的树莓派。
+Raspberry Pi OS 通过 [Raspberry Pi Imager](./imager.mdx) 安装，Imager 可在 Windows、macOS 和 Linux 上使用。相关说明请参阅 [使用 Imager 安装](./getting-started.mdx#使用-imager-安装)。您也可以直接从 [我们的网站](https://raspberrypi.com/software/operating-systems) 下载 Raspberry Pi OS 的磁盘镜像（开箱即用的文件），然后将其写入 SD 卡开始使用您的树莓派。
+
+操作系统软件包来自远程托管的软件仓库。Raspberry Pi OS 基于第三方仓库中的上游软件包：64 位 Raspberry Pi OS 的软件包来自 [Debian 项目](https://wiki.debian.org/DebianRepository) 管理的仓库；32 位 Raspberry Pi OS 的软件包来自 [Raspbian 项目](https://raspbian.org/RaspbianRepository/) 管理的仓库。Raspberry Pi OS 特有的软件包则托管在 [Raspberry Pi 软件包仓库](http://archive.raspberrypi.com/debian/) 中。
 
 如果您正在运行旧版 **Raspberry Pi OS**，想要使用最新主版本，请不要执行就地更新（在不重新安装的情况下更新当前系统）。而应通过安装 Raspberry Pi OS 的新镜像重新开始。相关说明请参阅 [使用 Imager 安装](./getting-started.mdx#使用-imager-安装)。
 
@@ -194,7 +196,9 @@ sudo apt clean
 
 ### 升级到新的主版本 {#upgrade}
 
-我们强烈建议使用全新安装来升级树莓派的操作系统版本（例如从 Bookworm 升级到 Trixie），而不是在现有启动介质上进行原地升级。这涉及使用 **Raspberry Pi Imager** 将新的操作系统镜像烧录到新的启动介质。
+我们强烈建议使用全新安装来升级树莓派的操作系统版本（例如从 Bookworm 升级到 Trixie），而不是在现有启动介质上进行原地升级。这涉及使用 [Raspberry Pi Imager](./imager.mdx) 将新的操作系统镜像烧录到新的启动介质。
+
+如果您的树莓派支持 Network Install，也可以使用它在无需另一台电脑的情况下，直接在现有存储设备上重新安装 Raspberry Pi OS。对于树莓派 500+，我们推荐此方式。相关说明请参阅[升级到新版 Raspberry Pi OS](./imager.mdx#network-install-new-version)。
 
 以下说明要求：
 
@@ -206,7 +210,7 @@ sudo apt clean
 1. **创建当前启动介质的备份。**
 
    :::warning
-   此步骤将永久删除您选择使用的存储设备上的所有文件。请在继续之前将它们备份。
+   写入新操作系统会永久删除您所选择存储设备上的所有文件。请在继续之前将它们备份。
    :::
 
 2. **使用新操作系统准备新的存储设备。** 在新的存储设备上，以最新版 Raspberry Pi OS 安装新的操作系统镜像。具体说明请参阅 [使用 Imager 安装](./getting-started.mdx#使用-imager-安装)。

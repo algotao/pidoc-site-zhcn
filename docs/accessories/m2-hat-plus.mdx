@@ -4,7 +4,7 @@ draft: false
 description: 树莓派M.2 HAT+是一款专为Raspberry Pi 5设计的扩展板，通过M.2 M Key接口将NVMe硬盘和其他PCIe配件连接到树莓派的PCIe接口。它支持2230或2242外形尺寸的设备，提供单通道PCIe 2.0接口，峰值传输速率达500 MB/s，并可为连接的M.2设备提供高达3A的电流。M.2 HAT+符合Raspberry Pi HAT+规范，支持自动检测连接的设备，并配备电源和活动LED指示灯。安装过程简便，需配合Raspberry Pi 5机箱使用，兼容主动散热器。此外，用户可通过M.2 HAT+实现从NVMe驱动器启动，并启用PCIe Gen 3速度（需注意稳定性）。
 keywords: [树莓派M.2 HAT+, NVMe硬盘, PCIe配件, Raspberry Pi 5, M.2 M Key接口, 单通道PCIe 2.0, 2230/2242外形尺寸, 3A电流, HAT+规范, 自动检测, 电源LED指示灯, 安装指南, NVMe启动, PCIe Gen 3速度]
 last_update: 
-  date: 2026-05-03
+  date: 2026-12-05
 ---
 import Normal from "../_normal.mdx";
 
@@ -187,7 +187,8 @@ sudo rpi-eeprom-update -a
 
 要从连接到 M.2 HAT+ 或 M.2 HAT+ Compact 的 NVMe 驱动器启动，请完成以下步骤：
 
-1. [使用树莓派映像工具将操作系统安装到NVMe驱动器](../computers/getting-started.mdx#使用-imager-安装)。若您已拥有预装树莓派操作系统镜像的SD卡，可直接在树莓派上执行此操作。
+1. [使用 Raspberry Pi Imager 将操作系统安装到 NVMe 驱动器](../computers/imager.mdx#write-an-image)。若您已拥有预装树莓派操作系统镜像的 SD 卡，可直接在树莓派上执行此操作。
+   * 或者，如果您的启动加载程序固件是最新的，可以使用 Network Install 通过以太网连接下载并运行 Raspberry Pi Imager，而无需 SD 卡。更多信息请参阅[通过网络安装](../computers/imager.mdx#network-install)。
 2. 重启树莓派。
 
     * 若树莓派5未插入SD卡，将自动从NVMe驱动器启动。

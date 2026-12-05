@@ -5,7 +5,7 @@ title_meta: 在树莓派运行 libcamera 及 rpicam 等系列工具实现拍照�
 description: 全面掌握树莓派摄像头应用！本文详细介绍如何使用rpicam-apps软件套件进行图像捕捉、视频录制、对象检测、图像分割等，支持多种摄像头模块（如HQ、GS、AI摄像头）。提供命令行选项、后处理框架（含TensorFlow Lite集成）、多摄像头同步及网络流媒体传输方法，助您实现高效的树莓派视觉应用开发。
 keywords: [树莓派摄像头应用, rpicam-apps, 图像捕捉, 视频录制, 对象检测, 图像分割, TensorFlow Lite, 多摄像头同步, 网络流媒体, 后处理框架, 树莓派视觉开发]
 last_update:
-  date: 2026-11-07
+  date: 2026-12-05
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -154,7 +154,8 @@ Raspberry Pi 的 `libcamera` 支持以下摄像头：
 
 * 官方摄像头:
   * OV5647 (V1)
-  * IMX219 (V2)
+  * IMX219（2026 年 11 月之前生产的 V2 设备）
+  * IMX355（2026 年 11 月之后生产的 V2 设备）
   * IMX708 (V3)
   * IMX477 (HQ)
   * IMX500 (AI)
@@ -575,7 +576,7 @@ Raspberry Pi OS 可在 `/boot/firmware/config.txt` 中识别以下覆盖层。
 | 摄像头模块 | 在 `/boot/firmware/config.txt` 中设置 |
 | -- | -- |
 | V1 摄像头 (OV5647) | `dtoverlay=ov5647` |
-| V2 摄像头（IMX219） | `dtoverlay=imx219` |
+| V2 摄像头（IMX219 或 IMX355） | `dtoverlay=imx219` |
 | HQ 摄像头 (IMX477) | `dtoverlay=imx477` |
 | GS 摄像头 (IMX296) | `dtoverlay=imx296` |
 | 摄像头模块 3 (IMX708) | `dtoverlay=imx708` |
@@ -2652,7 +2653,7 @@ sudo ninja -C build install
 首先获取 `rpicam-apps` 的必要依赖项。
 
 ```sh
-sudo apt install -y cmake libboost-program-options-dev libdrm-dev libexif-dev
+sudo apt install -y cmake libboost-program-options-dev libdrm-dev libexif-dev libpng-dev
 sudo apt install -y meson ninja-build
 ```
 
@@ -2861,15 +2862,17 @@ Qt 是一种流行的应用程序框架和图形用户界面工具包。`rpicam-
 - 如果您的项目使用 `qmake`，请在项目文件中添加 `CONFIG += no_keywords`。
 - 如果您的项目使用 `cmake`，请添加 `SET(QT_NO_KEYWORDS ON)`。
 
-### 使用 Python 中的 libcamera 和 Picamera2
+### 使用 Python 中的 libcamera 和 Picamera2 {#picamera2}
 
-[Picamera2库](https://github.com/raspberrypi/picamera2) 是基于 `rpicam` 的Picamera替代品，后者是Raspberry Pi传统摄像头栈的Python接口。Picamera2 提供了一个易于使用的 Python API。
+Picamera2 是树莓派摄像头的 Python 库。它基于 `libcamera` 构建，与 `rpicam-apps` 使用相同的摄像头软件栈，并取代了传统摄像头栈的 Python 库 Picamera。
 
-有关 Picamera2 的文档可查阅 [GitHub](https://github.com/raspberrypi/picamera2) 和 [Picamera2 手册](https://datasheets.raspberrypi.com/camera/picamera2-manual.pdf)。
+当您希望用自己的 Python 代码控制摄像头时，例如拍摄图像和视频、更改摄像头设置、在帧到达时进行处理，或将摄像头集成到更大的应用中，请使用 Picamera2。如需现成的命令行应用，请使用 [`rpicam-apps`](#rpicam-apps)。
+
+完整文档请参阅 [Picamera2 手册](https://pip.raspberrypi.com/documents/RP-008156-DS)和 [Picamera2 GitHub 仓库](https://github.com/raspberrypi/picamera2)。
 
 #### 安装
 
-最新的 Raspberry Pi OS 映像包含 Picamera2 和所有图形用户界面（Qt 和 OpenGL）依赖项。最近的 Raspberry Pi OS Lite 镜像包含不带 GUI 依赖项的 Picamera2，但仍可使用 DRM/KMS 显示预览图像。
+最新的 Raspberry Pi OS 映像包含 Picamera2 和所有图形用户界面 (GUI) 依赖项，例如 Qt 和 OpenGL。最新的 Raspberry Pi OS Lite 镜像包含不带 GUI 依赖项的 Picamera2，但仍可使用直接渲染管理器 (DRM) 和内核模式设置 (KMS) 显示预览图像。
 
 如果您的镜像不包含 Picamera2，请运行以下命令安装 Picamera2 和所有 GUI 依赖项：
 
@@ -2883,8 +2886,68 @@ sudo apt install -y python3-picamera2
 sudo apt install -y python3-picamera2 --no-install-recommends
 ```
 
+#### 更新 Picamera2
+
+Picamera2 依赖其它系统软件包，包括 `libcamera`。为使这些软件包彼此兼容，请在完整系统升级时一并更新 Picamera2，而不要单独更新 `python3-picamera2` 软件包。
+
+:::warning
+执行完整系统升级前，请先备份所有重要文件。
+:::
+
+要更新 Picamera2：
+
+1. 更新可用软件包列表：
+
+```sh
+sudo apt update
+```
+
+2. 升级所有已安装的软件包（包括 Picamera2 和 `libcamera`），使其保持最新：
+
+```sh
+sudo apt full-upgrade
+```
+
+请使用 `full-upgrade` 而不是 `upgrade`。与 `upgrade` 不同，`full-upgrade` 可以安装新的依赖项并移除与之冲突的软件包，因此所有摄像头软件包会一并更新。
+
+3. 重启树莓派，确保加载更新后的内核、固件和摄像头驱动程序：
+
+```sh
+sudo reboot
+```
+
+4. 可选：检查已安装的 Picamera2 版本：
+
+```sh
+dpkg -s python3-picamera2 | grep Version
+```
+
 :::tip
-如果之前使用 `pip` 安装了 Picamera2，请使用以下方法卸载：`pip3 uninstall picamera2`.
+如果您使用的是较旧的 Raspberry Pi OS 镜像，建议改用 Raspberry Pi Imager 安装最新镜像。
+:::
+
+#### 用 hello world 脚本测试摄像头
+
+要检查 Picamera2 能否与您的摄像头配合工作，请创建一个名为 `hello_world.py` 的文件，内容如下：
+
+```python
+from picamera2 import Picamera2
+import time
+picam2 = Picamera2()
+picam2.start(show_preview=True)
+time.sleep(5)
+```
+
+运行脚本：
+
+```sh
+python3 hello_world.py
+```
+
+预览窗口会打开并显示五秒钟的摄像头画面，然后脚本退出。Picamera2 会自动选择预览窗口类型：带桌面的 Raspberry Pi OS 使用 Qt 窗口，Raspberry Pi OS Lite 使用 DRM/KMS 预览。
+
+:::tip
+如果之前使用 `pip` 安装了 Picamera2，请使用以下方法卸载：`pip3 uninstall picamera2`。
 :::
 
 ## 使用 USB 网络摄像头
@@ -3097,7 +3160,7 @@ Unicam 模块有一个完全开源的内核驱动程序；该内核模块名为 
 | 设备 | 设备类型 | 备注 |
 | -- | -- | -- |
 | Omnivision OV5647 | 500 万像素摄像头 | 原始树莓派摄像头 |
-| 索尼 IMX219 | 800 万像素摄像头 | 修订版 2树莓派摄像头 |
+| 索尼 IMX219 和 IMX355 | 800 万像素摄像头 | 修订版 2树莓派摄像头 |
 | 索尼 IMX477 | 1200 万像素摄像头 | 树莓派HQ 摄像头 |
 | 索尼 IMX708 | 1200 万像素摄像头 | 树莓派摄像头模块 3 |
 | 索尼 IMX296 | 160 万像素摄像头 | 树莓派全局快门摄像头模块 |

@@ -4,7 +4,7 @@ draft: false
 description: Raspberry Pi Connect是一款强大的远程访问工具，允许用户从全球任何地方安全地连接并控制他们的树莓派设备。通过安装Connect软件，用户能够访问树莓派的桌面环境或shell，实现远程操作。该工具采用加密连接，确保数据传输的安全性，并在无法直接连接时使用中继服务器。Raspberry Pi Connect支持屏幕共享和远程shell访问，提供灵活的远程管理解决方案，适合需要远程监控和管理树莓派项目的用户。
 keywords: [Raspberry Pi Connect, 远程访问, 树莓派, 安全连接, 屏幕共享, 远程shell, 加密通信, 中继服务器, Raspberry Pi OS Bookworm, 设备管理]
 last_update:
-  date: 2026-11-07
+  date: 2026-12-05
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -34,8 +34,8 @@ import Normal from "../_normal.mdx";
 
 将树莓派设备关联到 Connect 账户后，您可以通过以下方式与它们交互：
 
-* [屏幕共享界面](#屏幕共享界面)
-* [远程shell](#远程shell)
+* [屏幕共享界面](#screen-sharing)
+* [远程shell](#remote-shell)
 * [远程更新](#远程更新你的设备)
 
 ### Connect 菜单
@@ -58,146 +58,170 @@ Connect 账户有两种类型：个人账户和组织账户。
 
 组织账户允许多个用户查看关联到共享 Connect 账户的设备。该账户类型按月计费。更多信息请参阅 [Connect for Organisations](./connect-for-organisations.mdx)。
 
-## 开始使用
+## 开始使用 {#开启-connect-服务并关联设备}
 
-开始使用 Connect 需要三个步骤：
+要开始使用 Connect，请在树莓派上开启 Connect 客户端，并将设备关联到您的 Connect 账户。之后即可从其它计算机、平板或手机的浏览器中访问该设备。
 
-1. 使用您的 Raspberry Pi ID 登录 [connect.raspberrypi.com](https://connect.raspberrypi.com)。更多信息请参阅 [创建 Raspberry Pi ID](./id.mdx#创建一个-raspberry-pi-id)。
-2. 在您的树莓派设备上[开启](#开启-connect-服务并关联设备) Connect 服务，然后将其[关联](#开启-connect-服务并关联设备)到您的 Connect 账户。
-3. 在您的 PC、Mac 或其他设备上访问 [connect.raspberrypi.com](https://connect.raspberrypi.com)，在网页浏览器中远程访问已关联的设备。
+### 先决条件 {#get-started-prerequisites}
 
-### 开启 Connect 服务并关联设备 {#开启-connect-服务并关联设备}
+您需要：
 
-完整版 Raspberry Pi OS 已包含 Connect，但该服务默认处于禁用状态。因此您必须在首次使用前将其开启。
+* 一个 Raspberry Pi ID。如果没有，请参阅[创建 Raspberry Pi ID](./id.mdx#创建一个-raspberry-pi-id)。
+* 一台运行 Raspberry Pi OS *Bookworm* 或更高版本、并已连接互联网的树莓派。
+* 在用于连接的计算机、平板或手机上，需要一个支持 [ECMAScript 2022](https://caniuse.com/?search=es2022) (ES13) 的浏览器。目前大多数浏览器都支持。
 
-您可以通过桌面、命令行或授权密钥开启 Connect 并将其关联到您的树莓派设备。
+### 步骤 1：开启 Connect {#turn-on-connect}
 
-:::note
-Connect 使用设备序列号对通信进行签名。在设备之间移动 SD 卡会导致您退出 Connect。
-:::
+Connect 客户端默认安装在 Raspberry Pi OS 中，但在您开启之前处于关闭状态。开启 Connect 只会在设备上启动客户端，并不会将设备关联到账户。
 
 <Tabs>
-<TabItem value="桌面" label="桌面">
+<TabItem value="desktop" label="桌面">
 
-要启用 Connect 并关联您的设备：
+1. 打开树莓派电源。
+2. 选择系统托盘中的 Connect 图标，然后选择 **开启 Raspberry Pi Connect**。
 
-1. 为您的树莓派设备通电。
-2. 从系统托盘中的 Connect 图标，选择 **开启 Raspberry Pi Connect**。
+   *系统托盘中的 Connect 菜单。*
 
-   <img src="/img/services/connect/turn-on-connect.png" alt="Connect 界面，显示“开启 Raspberry Pi Connect”下拉菜单选项。" width="80%" />
+   <img src="/img/services/connect/turn-on-connect.png" alt="系统托盘中的 Connect 菜单，显示开启 Raspberry Pi Connect 选项。" width="100%" />
 
-   如果这是您首次开启 Connect 服务，或者您尚未使用 Raspberry Pi ID 登录，浏览器将会打开。
-
-   <img src="/img/services/connect/browser-sign-in.png" alt="Connect 页面提示您使用 Raspberry Pi ID 登录 Connect。" width="80%" />
-
-3. 输入您的 Raspberry Pi ID 邮箱和密码，然后选择 **登录**。
-4. 按照屏幕提示为您的树莓派设备命名，并选择要关联到哪个 Connect 账户。
-
-   <img src="/img/services/connect/new-device.png" alt="Connect 页面邀请您创建新设备并登录。" width="80%" />
-
-   如果您是[组织](./connect-for-organisations.mdx)的管理员，请选择是将此设备添加到您的个人账户还是特定组织。
-
-   <img src="/img/services/connect/new-organisation-device.png" alt="Connect 页面，显示新设备账户选择界面。" width="80%" />
-
-5. 选择 **创建设备并登录**。
-
-完成这些步骤后，树莓派设备系统托盘中的 Connect 图标将变为蓝色，表示它已登录 Connect 服务。
-
-系统还会向您的注册邮箱发送通知，告知有新设备已关联到您的 Connect 账户。
-
-<img src="/img/services/connect/sign-in-email.png" alt="Connect 页面，显示账户登录通知界面。" width="70%" />
+   如果设备尚未关联账户，会打开浏览器让您使用 Raspberry Pi ID 登录。请继续阅读[使用 Raspberry Pi ID 登录](#sign-in-raspberry-pi-id)。
 
 </TabItem>
-<TabItem value="命令行" label="命令行">
+<TabItem value="cli" label="命令行">
 
-1. 运行以下命令开启 Connect：
+运行以下命令：
 
-   ```sh
-   rpi-connect on
-   ```
-
-   这会开启 Connect 服务，但不会让您登录。
-
-2. 运行以下命令登录：
-
-   ```sh
-   rpi-connect signin
-   ```
-
-   此命令将输出类似以下内容：
-
-   ```
-   Complete sign in by visiting https://connect.raspberrypi.com/verify/XXXX-XXXX
-   ```
-
-3. 在任意设备上访问该验证网址，并使用您的 Raspberry Pi ID 登录，以完成关联过程。
-
-完成这些步骤后，树莓派设备系统托盘中的 Connect 图标将变为蓝色，表示它已登录 Connect 服务。系统还会向您的注册邮箱发送通知，告知有新设备已关联到您的 Connect 账户。
-
-您也可以在命令行输入 `rpi-connect status` 来检查连接状态。
-
-<img src="/img/services/connect/sign-in-email.png" alt="Connect 页面，显示账户登录通知界面。" width="70%" />
+```sh
+rpi-connect on
+```
 
 </TabItem>
-<TabItem value="授权密钥" label="授权密钥">
+</Tabs>
 
-授权密钥是一种一次性临时令牌，可让您自动将设备与 Connect 账户关联（无需使用网页界面）。个人授权密钥在创建后 6 小时过期；组织授权密钥在创建后 1 至 90 天过期（默认 1 天）。
+### 步骤 2：关联设备 {#link-connect}
 
-创建和使用授权密钥最便捷的方式是使用 Imager 中的[自定义选项](../computers/getting-started.mdx#使用-imager-安装)。您也可以在个人或组织 Connect 账户的 **设置** 页面手动创建授权密钥，组织管理员还可以使用[管理 API](./connect-for-organisations.mdx#管理api) 创建授权密钥。
+关联设备会将其添加到 Connect 账户，以便您远程访问。请选择以下一种方式关联设备：
+
+| 方式 | 工作原理 | 账户类型 |
+| -- | -- | -- |
+| [Raspberry Pi ID](#sign-in-raspberry-pi-id) | 在设备上或其它设备上使用 Raspberry Pi ID 登录。 | 个人账户和组织 |
+| [授权密钥](#link-with-auth-key) | 给设备一个一次性令牌，无需任何人登录。适用于没有显示器的设备。 | 个人账户和组织 |
+| [设备身份](#link-with-device-identity) | 设备使用存储在其一次性可编程 (OTP) 存储器中的私钥登录。适用于准备大量设备。 | 仅组织 |
 
 :::note
-个人账户每次仅能激活一个授权密钥；组织账户可同时激活多个授权密钥。每台设备都需要一个唯一的授权密钥。
+Connect 通过序列号识别您的设备。如果您将 microSD 卡移到另一台树莓派上，Connect 客户端会退出登录，您必须重新关联新设备。
 :::
 
-:::tip
-要使用授权密钥，请确保在 Raspberry Pi Connect 网站显示的到期时间之前启动您的树莓派并连接网络。
-:::
+#### 使用 Raspberry Pi ID 登录 {#sign-in-raspberry-pi-id}
 
-创建授权密钥后，可通过 `rpi-connect signin` 命令提供给设备，或将其写入用户主目录下的文件中。
+<Tabs>
+<TabItem value="desktop" label="桌面">
 
-或者，将其保存到用户主目录下的 `.config/com.raspberrypi.connect/auth.key`，这样 Connect 会自动检测到它。
+从桌面开启 Connect 时，如果设备尚未关联账户，会打开浏览器。
 
-以字符串形式提供授权密钥，请运行以下命令：
+*Connect 登录页面。*
+
+<img src="/img/services/connect/browser-sign-in.png" alt="Connect 页面，提示使用 Raspberry Pi ID 登录 Connect。" width="100%" />
+
+1. 输入您的 Raspberry Pi ID 邮箱地址和密码，然后选择 **登录**。
+2. 按屏幕提示为设备命名，并选择要关联到哪个 Connect 账户。
+
+   如果设备序列号与您已管理的设备匹配，Connect 会提供重新登录该设备的选项，而不要求您命名。
+
+   <img src="/img/services/connect/new-device.png" alt="Connect 页面，邀请您创建新设备并登录。" width="100%" />
+
+   如果您是某个[组织](./connect-for-organisations.mdx)的管理员，请选择是将设备添加到个人账户还是组织。
+
+   <img src="/img/services/connect/new-organisation-device.png" alt="Connect 页面，显示新设备账户选择界面。" width="100%" />
+
+3. 选择 **创建设备并登录**。
+
+   以后要再次登录，请选择系统托盘中的 Connect 图标，然后选择 **登录…**。
+
+</TabItem>
+<TabItem value="cli" label="命令行">
+
+1. 启动登录流程：
+
+```sh
+rpi-connect signin
+```
+
+该命令会输出一个验证 URL，类似如下：
+
+```
+Complete sign in by visiting https://connect.raspberrypi.com/verify/XXXX-XXXX
+```
+
+2. 在任意设备上访问该验证 URL，并使用 Raspberry Pi ID 登录，即可将设备关联到您的账户。
+
+</TabItem>
+</Tabs>
+
+#### 使用授权密钥 {#link-with-auth-key}
+
+授权密钥是一次性临时令牌，无需任何人登录即可将设备关联到 Connect 账户。有关更多信息（包括授权密钥的有效期），请参阅[授权密钥](#auth-keys)。
+
+使用授权密钥最便捷的方式是，在将 Raspberry Pi OS 写入存储设备时，在 [Raspberry Pi Imager 的自定义选项](../computers/imager.mdx#customisation-connect)中设置授权密钥。
+
+要在已运行的设备上使用授权密钥：
+
+1. [创建授权密钥](#create-an-auth-key)。
+2. 确保设备上已[开启 Connect](#turn-on-connect)，且设备已连接互联网。Connect 必须先运行才能使用授权密钥，并且设备必须在密钥过期前使用它。
+3. 通过以下方式之一将授权密钥提供给 Connect 客户端：
+   * 运行 `rpi-connect signin` 命令并附带授权密钥：
 
 ```sh
 rpi-connect signin --auth-key=rpuak_123456
 ```
 
-如果您已将授权密钥保存到文件，可以在路径前加上 `@` 将其完整路径传给该命令：
+   * 将授权密钥保存到文件，然后将文件的完整路径传给命令，并在路径前加 `@`：
 
 ```sh
 rpi-connect signin --auth-key=@/home/alice/auth.key
 ```
 
-完成这些步骤后，树莓派设备系统托盘中的 Connect 图标将变为蓝色，表示它已登录 Connect 服务。
+   * 将授权密钥保存到主目录下的 `.config/com.raspberrypi.connect/auth.key`。Connect 会自动检测该文件，并在尝试登录后删除它，无论登录是否成功。
 
-系统还会向您的注册邮箱发送通知，告知有新设备已关联到您的 Connect 账户。
+#### 使用设备身份 {#link-with-device-identity}
 
-<img src="/img/services/connect/sign-in-email.png" alt="Connect 页面，显示账户登录通知界面。" width="70%" />
+:::note
+设备身份仅适用于[组织](./connect-for-organisations.mdx)。
+:::
 
-</TabItem>
-</Tabs>
+设备身份使用存储在设备一次性可编程 (OTP) 存储器中的私钥，将设备关联到组织，因此无需任何人在设备上登录。与授权密钥不同，设备身份可以多次使用。
 
-### 安全最佳实践
+1. 使用管理 API 为设备创建设备身份，可以直接创建，也可以通过 `rpi-sb-provisioner` 创建。您不能在 Connect 网站上创建设备身份。更多信息请参阅[设备身份](./connect-for-organisations.mdx#device-identities)。
+2. 在设备上[开启 Connect](#turn-on-connect)。设备会自动登录到您的组织。
 
-如果您收到关于不认识的设备的通知邮件：
+要使用设备身份批量配置设备，请参阅[批量配置](./connect-for-organisations.mdx#bulk-provisioning)。
 
-1. 立即更改您的 Raspberry Pi ID 密码。
-2. 按照[从 Connect 移除设备](#管理设备)中的说明操作，永久解除该设备与您账户的关联。
-3. 考虑[启用双因素身份验证](./id.mdx#启用双因素身份验证)以保障账户安全。
+#### 设备关联后 {#link-connect-result}
 
-### 查看已关联的设备
+* 系统托盘中的 Connect 图标会变为蓝色，表示客户端已登录。
+* Connect 会向您的 Raspberry Pi ID 邮箱发送通知，告知新设备已关联到您的账户。使用授权密钥或设备身份关联到组织的设备不会发送邮件；登录会记录在组织的[审计日志](./connect-for-organisations.mdx#audit-log)中。
 
-Connect 会在 **设备** 选项卡中列出所有已关联的设备。
+  <img src="/img/services/connect/sign-in-email.png" alt="新设备关联到 Connect 账户时发送的邮件通知。" width="100%" />
 
-要查看您的设备：
+要从命令行检查关联状态，请运行 `rpi-connect status`。更多信息请参阅[检查 Connect 客户端状态](#view-connect-status)。
 
-1. 在任意设备上登录 [connect.raspberrypi.com](https://connect.raspberrypi.com)。
-2. 选择 **设备** 选项卡。Connect 将显示已关联设备的列表。
+:::important
+默认情况下，Connect 客户端仅在您登录树莓派时运行。如果您远程重启设备，或设备没有自动登录（例如无显示器或 Raspberry Pi OS Lite 设置），请[在退出登录后保持 Connect 运行](#enable-remote-shell-at-all-times)，否则设备重启后您将无法访问它。
+:::
 
-   <img src="/img/services/connect/devices.png" alt="Connect 页面，显示已关联设备界面。" width="80%" />
+:::important
+如果您收到不认识的设备的通知邮件，请按照[如果看到不认识的设备](#unrecognised-device)中的步骤处理。
+:::
 
-如果您拥有组织账户，您可以[搜索和筛选](./connect-for-organisations.mdx#search-filter-devices)此列表，并为设备添加[标签](./connect-for-organisations.mdx#tag-devices)。
+### 步骤 3：从浏览器访问设备 {#get-started-access}
+
+1. 在计算机、平板或手机上，使用 Raspberry Pi ID 登录 [connect.raspberrypi.com](https://connect.raspberrypi.com)。
+2. 选择 **设备** 选项卡。Connect 会列出所有关联到您账户的设备。
+3. 在要访问的设备旁选择 **连接方式**，然后选择连接方式：
+   * **屏幕共享**，使用设备的桌面。更多信息请参阅[屏幕共享](#screen-sharing)。
+   * **远程 shell**，使用设备的命令行。更多信息请参阅[远程 shell](#remote-shell)。
+
+   **连接方式** 仅在设备同时提供屏幕共享和远程 shell 时出现。Connect Lite 设备只有一个 **连接** 按钮，用于打开远程 shell。
 
 ## 访问你的 Raspberry Pi 设备
 
@@ -216,7 +240,7 @@ Connect 会在 **设备** 选项卡中列出所有已关联的设备。
 无论您的树莓派与浏览器处于同一网络还是不同网络，屏幕共享和远程 shell 都能工作。但是，直接的本地连接比通过互联网或中继服务器的连接更快、响应也更及时。
 :::
 
-### 屏幕共享界面
+### 屏幕共享界面 {#screen-sharing}
 
 Connect 的屏幕共享界面适用于桌面和移动设备。
 
@@ -341,7 +365,7 @@ Connect 一次只为一个会话调整虚拟显示器。首个连入的会话在
 </TabItem>
 </Tabs>
 
-### 远程shell
+### 远程shell {#remote-shell}
 
 要访问远程 shell：
 
@@ -445,7 +469,7 @@ Connect 一次只为一个会话调整虚拟显示器。首个连入的会话在
 
 </TabItem>
 </Tabs>
-## 始终启用远程shell
+## 始终启用远程shell {#enable-remote-shell-at-all-times}
 
 Connect 以用户级服务而非 root 运行。因此，只有当你的用户账户当前登录设备时，Connect 才能工作。如果在禁用自动登录的情况下重启，这可能会导致无法访问设备。要在未登录设备时继续运行 Connect，请启用**user-lingering**。从您的用户账户运行以下命令启用用户登录：
 
@@ -457,7 +481,7 @@ loginctl enable-linger
 我们建议在所有无头 Raspberry Pi OS Lite 设置中启用用户登录，以防止远程重启后无法访问设备。
 :::
 
-## 禁用动画图标
+## 禁用动画图标 {#disabling-the-animated-icon}
 
 若要在屏幕共享或远程shell会话进行时禁用动画图标，请右键点击菜单栏中的 Connect 图标，选择**配置插件...**。
 <img src="/img/services/connect/configure-plugin.png" alt="配置插件" width="80%" />
@@ -480,7 +504,15 @@ Connect 面板列出了与您的 Connect 账号关联的所有设备，并显示
 
 从 Connect 中删除设备会自动退出该设备上的连接。菜单栏中的 Connect 图标会变成灰色，菜单上只提供**Sign In...**选项。
 
-## 更新
+### 如果不认识已关联的设备 {#unrecognised-device}
+
+每当新设备关联到您的账户时，Connect 都会向您的 Raspberry Pi ID 邮箱发送通知。如果您收到不认识的设备的通知：
+
+1. 将该设备退出登录：在 **设备** 选项卡中选择该设备，选择 **设置**，然后选择 **设备退出登录…**。
+2. 立即更改您的 Raspberry Pi ID 密码。
+3. 考虑为您的 Raspberry Pi ID [开启双因素认证](./id.mdx#启用双因素身份验证)。
+
+## 更新 {#update-over-remote-shell}
 
 :::warning
 升级 Connect 会断开正在进行的任何屏幕共享或远程 shell 会话。除非您以不会因断开而中断的方式运行命令（例如使用 `screen` 或 `tmux`），否则不建议使用远程 shell 升级 Connect。
@@ -534,7 +566,7 @@ Connect 具备通过远程推送更新来更新树莓派设备的能力。
 Connect 支持两种类型的更新工件：
 
 * [脚本工件](#脚本工件)：由 `otamaker` 创建，在设备上以 root 权限运行 shell 脚本。它可在标准 Raspberry Pi OS 安装上运行，适合升级软件包等维护任务。
-* [A/B 启动更新](#a-b-启动更新)：由 `rpi-image-gen` 创建，替换整个操作系统，并在更新失败时自动回退到之前的版本。它需要先为设备写入 A/B 启动布局的镜像。
+* [A/B 启动更新](#remoteupdate-ab)：由 `rpi-image-gen` 创建，替换整个操作系统，并在更新失败时自动回退到之前的版本。它需要先为设备写入 A/B 启动布局的镜像。
 
 无论你构建哪种类型的工件，都可以从 Raspberry Pi Connect 网站进行部署，具体说明见[部署更新工件](#部署更新工件)。你在部署过程中上传工件，Connect 会将其传递给接收设备。
 
@@ -612,277 +644,184 @@ Connect 支持两种类型的更新工件：
 
 #### 验证部署 {#验证部署}
 
-要验证部署，脚本工件请参阅[脚本工件](#脚本工件)，A/B 启动更新请参阅 [A/B 启动更新](#a-b-启动更新)。
+要验证部署，脚本工件请参阅[脚本工件](#脚本工件)，A/B 启动更新请参阅 [A/B 启动更新](#remoteupdate-ab)。
 
-### A/B 启动更新 {#a-b-启动更新}
+### 设置 A/B 启动更新 {#remoteupdate-ab}
 
-A/B 启动更新可防止失败或错误的更新导致设备停止工作。
+A/B 启动更新会替换设备的整个操作系统，防止失败或有问题的更新导致设备无法使用。
 
-该配置设有两个独立槽位，每个槽位由一个启动分区和一个系统分区组成。槽位 A 用于现有操作系统 (OS)，槽位 B 用于更新。设备从槽位 B 启动，但如果启动失败，会自动回退到已知正常工作的分区（槽位 A）。每次后续更新都会重复此过程。
+配置为 A/B 启动的设备有两个独立槽位，每个槽位由启动分区和系统分区组成。一个槽位保存当前可用的操作系统，更新写入另一个槽位。设备随后从更新后的槽位启动；如果启动失败，则回退到已知可用的槽位。每次更新都会重复此过程。
 
-配置 A/B 启动需要能够物理接触设备，因为必须使用适当的 A/B 启动布局对设备进行镜像。但配置完成后，即可通过 Raspberry Pi Connect 进行远程更新。
+设置 A/B 启动分为两部分：
 
-使用 EEPROM 引导的 Raspberry Pi 5 及更高版本设备也可以配置为使用 A/B 启动更新。参见 [A/B bootloader 更新](../computers/raspberry-pi.mdx#a-b-bootloader-更新)。
+1. [准备设备的 A/B 启动](#ab-prepare-device)。每台设备只需执行一次，因为需要物理接触设备，向其存储写入具有 A/B 启动布局的新镜像。
+2. [构建 A/B 更新工件](#ab-build-update)。每当操作系统有新版本时执行一次，然后[远程部署该工件](#部署更新工件)。
 
-使用 [rpi-image-gen](https://github.com/raspberrypi/rpi-image-gen) 创建 A/B 启动配置（`.img` 文件）和更新工件（`.tar.zst` 文件）。使用 [Raspberry Pi Imager](https://www.raspberrypi.com/software/) 配置 `.img` 文件并将其写入存储设备，以便传输到接收更新的树莓派。
-
-#### 前提条件
-
-使用远程更新和 A/B 启动配置需要满足以下条件：
-
-##### 创建 A/B 启动配置和更新工件（使用 rpi-image-gen）需要：
-
-一台已安装以下软件的树莓派设备：
-
-* 最新 32 位或 64 位版本的 Raspberry Pi OS (Trixie)。
-* [rpi-image-gen](https://github.com/raspberrypi/rpi-image-gen)。
-* 最新版本的 Raspberry Pi Connect 或 Connect Lite。
-* 最新版本的 [Raspberry Pi Imager](https://www.raspberrypi.com/software/)。
-
-##### 配置接收设备进行 A/B 启动需要：
-
-* 一个存储设备（通常为 microSD），用于保存 A/B 启动布局，以及将存储设备连接到树莓派的方式。
-  
-  至少需要 16 GB 空间，但具体所需磁盘空间需根据启动分区（固件、内核、设备树文件以及可能的 initramfs）和系统分区（内核模块及系统级软件，如标准 Linux 命令行工具）的未来需求决定。
-
-##### 接收更新工件的设备需要：
-
-* Raspberry Pi 4 或更高版本，需满足：
-  * 已连接互联网。
-  * 已选择加入远程更新。
-  * 已注册并登录你的 Raspberry Pi Connect 账户。
-
-#### 实施 A/B 启动并远程更新首个镜像
-
-按照以下三个阶段实施 A/B 配置并使用 Raspberry Pi Connect 发送更新：
-
-1. 第一阶段：为接收设备（Raspberry Pi 4 及更高版本）准备远程更新，创建 A/B 启动文件，然后部署到设备。
-2. 第二阶段：创建用于部署到接收设备的更新工件文件。
-3. 第三阶段：使用 Raspberry Pi Connect 的远程更新功能将更新工件部署到接收设备，然后验证更新。
-
-#### 第一阶段：创建 A/B 启动配置
-
-标准 Raspberry Pi OS 安装不包含 A/B 启动配置。本阶段介绍如何使用 [rpi-image-gen](https://github.com/raspberrypi/rpi-image-gen) 和 [Raspberry Pi Imager](https://www.raspberrypi.com/software/) 创建 A/B 启动配置。
-
-rpi-image-gen 输出一个包含 A/B 启动镜像的 `.img` 文件。
-
-然后，Raspberry Pi Imager 使用该 `.img` 文件将操作系统配置写入存储设备。这包括将设备加入 OTA（空中下载）更新，以便 Raspberry Pi Connect 能够对其进行远程更新。
-
-首次更新接收设备时必须能够物理接触该设备，但配置完成后，即可通过远程方式发送后续更新。
-
-在第3步中，你将生成一个授权密钥，以便接收设备关联到 Raspberry Pi Connect 网站。此授权密钥与单个接收设备绑定，因此请为每个要更新的接收设备创建新的密钥。
+您可以使用 [`rpi-image-gen`](https://github.com/raspberrypi/rpi-image-gen) 构建 A/B 启动镜像（`.img` 文件）和更新工件（`.tar.zst` 文件），并使用 [Raspberry Pi Imager](./imager.mdx) 将镜像写入设备存储。
 
 :::note
-你必须使用运行最新版 Raspberry Pi OS (Trixie) 的树莓派设备来创建更新。接收设备必须为 Raspberry Pi 4 或更高版本。
+使用 EEPROM 启动的树莓派 5 及更高版本设备也可以对引导加载程序使用 A/B 更新。请参阅[A/B bootloader 更新](./raspberry-pi.mdx#a-b-bootloader-更新)。
 :::
 
-要使用 A/B 启动配置更新接收设备：
+#### 先决条件 {#ab-prerequisites}
 
-##### 步骤 1：安装 rpi-image-gen
+要构建镜像和更新工件，您需要一台运行以下软件的树莓派：
 
-1. 在树莓派上，从命令行运行以下命令从 GitHub 克隆 rpi-image-gen 仓库：
+* 最新版 32 位或 64 位 Raspberry Pi OS（*Trixie*）。
+* 最新版 Connect 或 Connect Lite。
+* 最新版 [Raspberry Pi Imager](./imager.mdx)。
+
+要准备接收设备，您需要：
+
+* 一台树莓派 4 或更新型号，并已连接互联网。
+* 一个至少 16 GB 的存储设备（通常是 microSD 卡），以及将其连接到构建用树莓派的方法。
+
+请根据未来启动分区（固件、内核、设备树文件，以及可能的 initramfs）和系统分区（内核模块及标准 Linux 命令行工具等系统软件）所需的空间选择合适容量。
+
+#### 准备设备的 A/B 启动 {#ab-prepare-device}
+
+标准的 Raspberry Pi OS 安装不使用 A/B 启动布局。在本过程中，您使用 `rpi-image-gen` 构建 A/B 启动镜像，然后用 Raspberry Pi Imager 将其写入接收设备的存储。该镜像还会让设备选择加入远程更新，并关联到您的 Connect 账户，因此之后您可以远程向其发送更新。
+
+##### 步骤 1：安装 rpi-image-gen {#ab-prepare-step-1}
+
+1. 在用于构建镜像的树莓派上，从 GitHub 克隆 `rpi-image-gen` 仓库：
 
 ```sh
 git clone https://github.com/raspberrypi/rpi-image-gen.git
 ```
 
-2. 进入克隆的目录，然后运行以下命令安装依赖项：
+2. 进入克隆目录并安装依赖。如有提示，请输入密码。
 
 ```sh
 cd rpi-image-gen
 sudo ./install_deps.sh
 ```
 
-##### 步骤 2：准备并配置镜像
+##### 步骤 2：配置镜像 {#ab-prepare-step-2}
 
-:::tip
-rpi-image-gen 包含一个示例应用程序，带有层和配置，可构建与远程更新兼容的镜像。
-:::
+`rpi-image-gen` 包含一个示例应用（含层和配置），可构建与远程更新兼容的镜像。本过程使用该示例。有关 `.yaml` 文件中元数据的说明，请参阅 [X-Env metadata](https://raspberrypi.github.io/rpi-image-gen/layer/index.html#_x_env_metadata) 和 [Layer](https://raspberrypi.github.io/rpi-image-gen/layer/index.html)。
 
-有关 `.yaml` 文件元数据的说明，请参阅 [X 环境元数据](https://raspberrypi.github.io/rpi-image-gen/layer/index.html#_x_env_metadata) 和 [层](https://raspberrypi.github.io/rpi-image-gen/layer/index.html)。
+1. 进入 `rpi-image-gen` 目录。
+2. 打开 `examples/ota/layer/ota.yaml`，自定义以下元数据：
+   * `X-Env-Layer-Name`
+   * `X-Env-Layer-Category`
+   * `X-Env-Layer-Desc`
+   * `X-Env-Layer-Reqs`
+3. 打开 `examples/ota/config/ota.yaml`，设置以下环境变量：
+   * **版本**：镜像版本。现在设置起始版本号，每次构建更新工件时递增。如果不设置，默认为 `1.0.0`。
+   * **设备主机名**：设备的主机名，用于您为该设备构建的所有镜像。主机名必须唯一。如果不设置，每次构建都使用默认值 `ota-device-1`。
+4. （可选）在 `examples/ota/config/ota.yaml` 中，您还可以：
+   * 定义构建时要安装的其它软件包。更多信息请参阅 [Packages](https://raspberrypi.github.io/rpi-image-gen/config/index.html#_packages)。
+   * 添加无线网络凭据。更多信息请参阅 [Wireless Networking](https://github.com/raspberrypi/rpi-image-gen/tree/master/examples/ota)。
 
-准备镜像：
+##### 步骤 3：创建授权密钥 {#ab-prepare-step-3}
 
-1. 进入 rpi-image-gen 安装文件夹。
-2. 打开 `examples/ota/layer/ota.yaml`。
-3. 自定义以下元数据：
-   - X-Env-Layer-Name。
-   - X-Env-Layer-Category。
-   - X-Env-Layer-Desc。
-   - X-Env-Layer-Reqs。
-4. 打开 `examples/ota/config/ota.yaml`。
-5. 设置以下环境变量：
-   - Version。用于确定启动镜像版本。现在设置一个起始版本号，以后每次创建更新工件时相应递增。如不指定版本号，默认为 1.0.0。
-   - Device hostname。用于此设备创建的所有镜像。必须唯一。如不指定设备主机名，每次构建将默认创建值 `ota-device-1`。
-6. （可选）打开 `examples/ota/config/ota.yaml` 并：
-   - 定义构建时要安装的额外软件包。更多信息请参阅[软件包](https://raspberrypi.github.io/rpi-image-gen/config/index.html#_packages)。
-   - 添加无线网络凭证。更多信息请参阅[无线网络](https://github.com/raspberrypi/rpi-image-gen/tree/master/examples/ota)。
+镜像使用授权密钥将接收设备关联到您的 Connect 账户。设备首次用新镜像启动时，会将授权密钥交换为访问令牌，并保存在用户数据分区中。该访问令牌在后续更新中持续有效，因此只在首次需要授权密钥。
 
-##### 步骤 3：生成授权密钥
+每个授权密钥只能关联一台设备，因此请为每台接收设备创建新的授权密钥。
 
-在此步骤中，创建授权密钥并将其复制下来，供步骤 4 使用。
+在您的个人账户，或要添加设备的组织中[创建授权密钥](#create-an-auth-key)，并复制它以供步骤 4 使用。
 
-当你在 A/B 启动更新（步骤 6）后启动接收设备时，设备会用授权密钥交换一个访问令牌，该令牌保存在用户数据分区中。此密钥在未来的更新中持续有效，因此只需生成一次。
+##### 步骤 4：构建镜像 {#ab-prepare-step-4}
 
-有关为组织创建授权密钥的更多信息，请参阅 [Connect for Organisations 文档中的创建授权密钥](./connect-for-organisations.mdx#创建授权密钥)。
-
-生成授权密钥：
-
-1. 登录 Raspberry Pi Connect。
-2. 从右上角的账户切换器中选择你的组织或*个人*账户。
-3. 前往 *Provisioning* 选项卡（组织）或*设置*选项卡（个人），然后在授权密钥部分选择*新建*（组织）或*创建新授权密钥*（个人）。
-4. 填写表单，然后选择*创建授权密钥*。
-5. 复制下密钥。
-
-<img src="/img/services/connect/auth-key.png" alt="Raspberry Pi Connect 中的授权密钥页面，显示一个可供复制粘贴的授权密钥。" width="100%" />
-
-##### 步骤 4：构建 A/B 启动配置镜像
-
-现在你已设置好应用程序并创建了授权密钥，使用 rpi-image-gen 创建启动配置镜像。
-
-这将创建一个 `.img` 文件，将在步骤 5 中使用 Raspberry Pi Imager 写入存储设备。
-
-构建 A/B 启动配置镜像：
-
-1. 从命令行切换到 rpi-image-gen 文件夹。
+1. 进入 `rpi-image-gen` 目录：
 
 ```sh
 cd rpi-image-gen
 ```
 
-2. 运行以下命令，将 `rpuak_XXX` 替换为你在步骤 3 中复制的授权密钥（组织授权密钥以 `rpoak_` 开头）。
+2. 构建镜像，将 `rpuak_XXX` 替换为您在步骤 3 创建的授权密钥。组织授权密钥以 `rpoak_` 开头。
 
-Raspberry Pi 5 及更高版本：
+对于树莓派 5 及更高版本：
 
 ```sh
 ./rpi-image-gen build -S ./examples/ota/ -c ota.yaml -- IGconf_connect_authkey=rpuak_XXX
 ```
 
-Raspberry Pi 4：
+对于树莓派 4：
 
 ```sh
 ./rpi-image-gen build -S ./examples/ota/ -c ota.yaml -- IGconf_device_layer=rpi4 IGconf_connect_authkey=rpuak_XXX
 ```
 
-应用程序将生成文件并保存在 `/rpi-image-gen/work/image-x.x.x` 文件夹中（其中 `x.x.x` 对应你在步骤 2 中设置的版本环境变量）。
+`rpi-image-gen` 将 `.img` 文件保存在 `rpi-image-gen/work/image-x.x.x` 目录中，其中 `x.x.x` 是您在步骤 2 设置的版本。
 
-##### 步骤 5：写入镜像
-
-接下来，使用 Raspberry Pi Imager 创建操作系统配置并保存到存储设备。
+##### 步骤 5：写入镜像 {#ab-prepare-step-5}
 
 :::warning
-以下示例目标 (`/dev/mmcblk0`) 仅在你从其他设备（如 NVMe SSD）启动时使用。注意不要覆盖操作系统。
+请务必在 Raspberry Pi Imager 中选择正确的存储设备。如果用于构建的树莓派是从 microSD 卡（`/dev/mmcblk0`）启动的，不要写入该卡，否则会覆盖其操作系统。只有在树莓派从其它设备（例如 NVMe SSD）启动时，才写入 `/dev/mmcblk0`。
 :::
 
-写入镜像：
-
-1. 如果尚未安装 Raspberry Pi Imager，从命令行运行：
+1. 如果尚未安装 Raspberry Pi Imager，请安装它。如有提示，请输入密码。
 
 ```sh
 sudo apt install rpi-imager
 ```
 
-2. 从图形界面的*附件*菜单中打开 *Raspberry Pi Imager*。如提示输入密码，请输入。
-3. 选择接收设备类型：*Raspberry Pi 4* 或 *Raspberry Pi 5*，然后选择*下一步*。
+2. 从 **附件** 菜单打开 **Raspberry Pi Imager**。如有提示，请输入密码。
+3. 选择接收设备类型 **Raspberry Pi 4** 或 **Raspberry Pi 5**，然后选择 **下一步**。
 
-<img src="/img/services/connect/raspberrypi-imager.png" alt="Raspberry Pi Imager 打开后，显示设备页面，其中包含一系列可供选择的树莓派设备。" width="80%" />
+   <img src="/img/computers/imager/imager/device-tab.png" alt="Raspberry Pi Imager 的设备页面，显示可选择的多种树莓派设备。" width="80%" />
 
-4. 在 OS 选项卡上，滚动到底部并选择*使用自定义镜像*。
-5. 导航到你在步骤 4 中创建的 `.img` 文件，选中后选择*打开*。
-6. 选择*下一步*，然后选择要保存 A/B 启动配置的存储设备。
-7. 选择*写入*，然后按照屏幕上的提示完成写入过程。
-8. 当 Raspberry Pi Imager 完成操作系统写入后，选择*完成*。
+4. 在 **操作系统** 选项卡中，滚动到列表底部，选择 **使用自定义**。更多信息请参阅[写入计算机上的镜像文件](./imager.mdx#write-custom-image)。
+5. 找到步骤 4 构建的 `.img` 文件，选择它，然后选择 **打开**。
+6. 选择 **下一步**，然后选择要写入镜像的存储设备。
+7. 选择 **写入**，然后按屏幕提示操作。
+8. Imager 写入完成后，选择 **完成**，然后移除存储设备。
 
-现在你可以安全地移除存储设备，为步骤 6 做准备。
-
-##### 步骤 6：将 `.img` 文件部署到接收设备
+##### 步骤 6：启动接收设备 {#ab-prepare-step-6}
 
 1. 关闭接收设备电源。
-2. 连接步骤 5 中的存储设备。
-3. 开启接收设备电源，等待其使用新镜像启动。
-4. 登录 Raspberry Pi Connect，然后前往*设备*。
+2. 插入或连接您在步骤 5 写入的存储设备。
+3. 打开接收设备电源，等待其用新镜像启动。
+4. 登录 [connect.raspberrypi.com](https://connect.raspberrypi.com)，然后进入 **设备** 选项卡。
 
-设备将出现在 Raspberry Pi Connect 面板中，设备下方将显示*远程更新*标签。
+   设备会出现，名称下方带有 **远程更新** 徽标。
 
-设备现已准备好使用 Raspberry Pi Connect 进行远程更新。
-
-##### 步骤 7：确认部署的版本
-
-确认设备上部署的镜像版本与你在步骤 2 中配置的版本一致。
-
-确认部署的镜像版本：
-
-1. 在 Raspberry Pi Connect 中选择该设备。
-2. 选择*连接*。
-3. 在命令行中输入：
+5. 检查设备是否运行您在步骤 2 设置的版本。在设备上打开[远程 shell](#remote-shell)，然后运行以下命令：
 
 ```sh
 cat /etc/rpi-issue
 ```
 
-命令行返回类似以下内容：
+输出类似如下：
 
 ```
 Generated using rpi-image-gen e3828f885c860f15991468883d3b8484b0eaf9d8 on 2025-12-09
 Artefact version: 1.0.0
 ```
 
-#### 第二阶段：创建更新工件
+设备现在已准备好接收远程更新。
 
-现在设备已配置好 A/B 启动，可以使用 Raspberry Pi Connect 向其交付更新工件。
+#### 构建 A/B 更新工件 {#ab-build-update}
 
-更新工件由 rpi-image-gen 创建，为 `.tar.zst` 文件。这些文件比你在第一阶段创建的 `.img` 文件小得多，将在第三阶段由 Raspberry Pi Connect 部署到接收设备。
+设备配置为 A/B 启动后，请为操作系统的每个新版本构建一个更新工件。更新工件是 `.tar.zst` 文件，比用于准备设备的 `.img` 文件小得多。
 
-为便于说明，这里继续使用第一阶段的示例更新。请根据你自己的更新 `.yaml` 文件路径和命名调整这些步骤。
+本过程延续[准备设备的 A/B 启动](#ab-prepare-device)中的示例。如果使用自己的配置，请相应地更改路径和文件名。
 
-构建更新工件：
-
-##### 步骤 1：更新 `ota.yaml` 配置
-
-1. 递增配置 `ota.yaml` 文件中的 Version 环境变量：
+1. 提高配置文件中的 **版本** 环境变量：
 
 ```sh
 ${EDITOR:-vi} ./examples/ota/config/ota.yaml
 ```
 
-##### 步骤 2：构建更新
-
-1. 在终端中运行以下命令构建更新：
+2. 构建更新工件：
 
 ```sh
 ./rpi-image-gen build -S ./examples/ota/ -c ota.yaml
 ```
 
-#### 第三阶段：远程更新
+`rpi-image-gen` 会生成一个 *部署包*，其中包含更新工件（`.tar.zst` 文件）及其它资源，并将其写入由 [`IGconf_deploy_dir`](https://raspberrypi.github.io/rpi-image-gen/layer/deploy-base.html) 设置的目录。该部署目录是生产设备资源的规范位置。部署更新时，您从部署目录上传 `.tar.zst` 文件。
 
-使用 Raspberry Pi Connect 将更新工件部署到接收的树莓派设备。
+部署目录还包含工件的校验和，文件名以 `.sha256sum` 结尾。只有在组织中自行托管工件时才需要它们；如果您上传工件，Connect 会从文件中读取。
 
-##### 步骤 1：将工件部署到接收设备
-
-上传你在第二阶段构建的 `.tar.zst` 文件，从 [Raspberry Pi Connect 网站](https://connect.raspberrypi.com/) 部署工件，具体步骤参阅[部署更新工件](#部署更新工件)。
-
-如果接收设备属于组织，请先托管工件，然后使用其 URI 和校验和进行部署，具体说明见[在组织中部署远程更新](./connect-for-organisations.mdx#部署远程更新)。
-
-##### 步骤 2：验证更新
-
-当部署显示为 **Succeeded** 时，使用 Raspberry Pi Connect 连接到接收设备，并按照第一阶段步骤 7 的方式确认部署的版本：
-
-```sh
-cat /etc/rpi-issue
-```
-
-命令行返回类似以下内容，表明 `Artefact version` 号已更改：
-
-```
-Generated using rpi-image-gen e3828f885c860f15991468883d3b8484b0eaf9d8 on 2025-12-09
-Artefact version: 1.1.0
-```
+接下来，[部署该工件](#部署更新工件)。
 
 ### 脚本工件
 
 脚本工件打包了一个 shell 脚本，Raspberry Pi Connect 会在接收设备上以 root 权限运行它。脚本工件适用于维护任务，例如升级软件包、更改配置或安装软件。
 
-与 [A/B 启动更新](#a-b-启动更新)不同，脚本工件不需要特殊的分区布局，因此您可以将其部署到任何运行标准 Raspberry Pi OS 安装的设备上。但是，如果脚本失败，不会自动恢复，因此在部署到远程设备之前，请仔细测试您的脚本。
+与 [A/B 启动更新](#remoteupdate-ab)不同，脚本工件不需要特殊的分区布局，因此您可以将其部署到任何运行标准 Raspberry Pi OS 安装的设备上。但是，如果脚本失败，不会自动恢复，因此在部署到远程设备之前，请仔细测试您的脚本。
 
 使用 [otamaker](https://github.com/raspberrypi/utils/tree/master/otamaker) 来创建脚本工件。
 
@@ -974,7 +913,7 @@ payloads:
 
 `artefact` 部分为工件命名并设置版本。`payloads` 部分列出要打包的文件：每个负载的 `name` 是运行 `otamaker` 时所在目录中的文件名，`type` 为 `script` 表示接收设备应执行该文件。要打包其他目录中的文件，请在负载名称后添加路径作为注释，例如 `- name: aptupgradescript # scripts/aptupgradescript`。
 
-#### 第 3 步：构建工件
+#### 第 3 步：构建工件 {#script-artefact-step-3}
 
 通过将清单传递给 `otamaker` 来构建工件：
 
@@ -999,6 +938,122 @@ otamaker aptupgrade.yaml
 ```sh
 journalctl -t rpi-ota-connector
 ```
+
+## 授权密钥 {#auth-keys}
+
+授权密钥是一种一次性临时令牌，无需通过 Connect 网站即可将设备关联到 Connect 账户。授权密钥适用于没有显示器的设备，也适用于一次设置多台设备。
+
+| | 个人账户 | 组织 |
+| -- | -- | -- |
+| 前缀 | `rpuak_` | `rpoak_` |
+| 有效期 | 创建后六小时 | 创建后 1 到 90 天（默认一天） |
+| 有效密钥 | 同一时间一个 | 同一时间多个 |
+
+每个授权密钥只能关联一台设备，因此每台设备都需要单独的授权密钥。设备必须在授权密钥过期前启动并连接互联网。
+
+要为组织中的多台设备关联而不为每台设备创建授权密钥，组织也可以使用[设备身份](./connect-for-organisations.mdx#device-identities)。
+
+### 创建授权密钥 {#create-an-auth-key}
+
+您可以通过以下任一方式创建授权密钥：
+
+* **在 Raspberry Pi Imager 中**：Imager 可在您写入 Raspberry Pi OS 时为您创建并应用授权密钥。更多信息请参阅 *Raspberry Pi Imager* 中的 [Raspberry Pi Connect](../computers/imager.mdx#customisation-connect)。
+* **在个人账户中**：使用以下流程。
+* **在组织中**：管理员可以在 Connect 网站上创建授权密钥，如[在组织中创建授权密钥](./connect-for-organisations.mdx#organisation-auth-keys)所述，或使用[管理 API](./connect-for-organisations.mdx#organisations-management-api)创建。
+
+要在个人账户中创建授权密钥：
+
+1. 登录 [connect.raspberrypi.com](https://connect.raspberrypi.com)。
+2. 使用右上角的账户切换器选择 **个人** 账户。
+3. 选择 **设置** 选项卡，然后选择 **创建授权密钥**。
+
+   Connect 会立即创建授权密钥。
+
+4. 复制授权密钥。
+
+   :::important
+   Connect 只显示授权密钥一次。请立即复制，因为之后无法再次查看。
+   :::
+
+   <img src="/img/services/connect/auth-key.png" alt="Raspberry Pi Connect 中的授权密钥页面，显示一个可复制的授权密钥。" width="100%" />
+
+个人账户同一时间只能有一个可用的授权密钥。当密钥可用时，**设置** 选项卡只提供 **删除授权密钥**。密钥被使用或过期后，选择 **创建新授权密钥** 来替换它。
+
+要使用授权密钥，请参阅[开启 Connect 并关联设备](#link-connect)中的 **授权密钥** 部分。
+
+## 工件校验和 {#artefact-formats}
+
+Connect 会将每个工件连同 SHA-256 校验和一起发送到设备。设备只在工件与校验和匹配时才会安装它，因此不会安装传输过程中损坏或被篡改的工件。
+
+大多数情况下，您无需对校验和做任何处理：
+
+* 上传工件时，Connect 会从文件中读取其校验和。
+* 最新版 `otamaker` 和 `rpi-image-gen` 构建的工件所有设备都可以安装。
+
+只有在组织中[自行托管工件](./connect-for-organisations.mdx#host-the-update-artefact)时，才需要复制校验和。
+
+### 清单与整工件校验和 {#artefact-checksums}
+
+使用最新工具构建的工件有两个校验和：
+
+* **清单校验和** 覆盖工件的 *清单*，这是工件内部的一个小文件，列出其中所有其它内容的校验和。运行 `rpi-connect-ota` 2.0.0 或更高版本的设备在安装前会使用它检查工件的每一部分。
+* **整工件校验和** 覆盖整个 `.tar.zst` 文件。运行较旧版本 `rpi-connect-ota` 的设备使用它，且只能在下载完整个工件后检查。
+
+### 运行旧版 `rpi-connect-ota` 的设备 {#older-rpi-connect-ota}
+
+远程更新在 `rpi-connect-ota` 2.0.0 版本中发生了变化。只有当您的某些设备仍运行旧版本，或组织的工件库中包含用旧工具构建的工件时，才需要本节内容。
+
+要检查设备上的版本，请运行以下命令：
+
+```sh
+dpkg-query --show rpi-connect-ota
+```
+
+更新 `rpi-connect-ota` 也可能更新 Connect，这会结束所有 Connect 远程 shell 会话并停止更新。如果您通过 Connect 远程 shell 连接到设备，请将更新作为后台系统任务运行，这样会话结束后更新仍会继续：
+
+1. 更新软件包列表，然后将更新作为后台任务启动：
+
+```sh
+sudo apt update
+sudo systemd-run --collect --unit=rpi-connect-ota-upgrade apt-get -y install rpi-connect-ota
+```
+
+   如果更新包含 Connect，Connect 重启时您的会话将结束。
+
+2. 启动新的远程 shell 会话，然后检查更新结果：
+
+```sh
+journalctl -u rpi-connect-ota-upgrade
+```
+
+更多信息请参阅[通过远程 shell 更新](#update-over-remote-shell)。
+
+否则，要从桌面或本地终端更新，请运行以下命令：
+
+```sh
+sudo apt update
+sudo apt install rpi-connect-ota
+```
+
+工件根据其包含的校验和分为三种格式：
+
+| | 过渡格式 | 仅清单 | 旧版 |
+| -- | -- | -- | -- |
+| 校验和 | 清单和整工件。 | 仅清单。 | 仅整工件。 |
+| 可安装的设备 | 所有设备。 | 运行 `rpi-connect-ota` 2.0.0 或更高版本的设备。 | 尚未安装清单工件的设备。请参阅[旧版工件](#legacy-artefacts)。 |
+| 构建方式 | 最新版 `otamaker` 和 `rpi-image-gen` 默认构建此格式。 | `otamaker -m`，或 `rpi-image-gen` 配置文件 `connectota` 部分中设置 `bfmt: manifest`。 | 旧版 `otamaker` 和 `rpi-image-gen`。Connect 不再接受新的旧版工件。 |
+
+只要您的任何设备运行低于 2.0.0 的版本，就构建过渡格式工件。当所有设备都运行 2.0.0 或更高版本时，可以改为构建仅清单工件。如果将仅清单工件部署到旧设备，Connect 会将部署标记为 **已失效**，原因为 `Device does not support manifest-only artefacts`。
+
+`otamaker` 的默认值正在改为仅清单工件。如果您的构建脚本依赖某种格式，请显式传递 `-t`（过渡格式）或 `-m`（仅清单）。`rpi-image-gen` 会自行将格式传给 `otamaker`，因此其默认值不变。
+
+#### 旧版工件 {#legacy-artefacts}
+
+要更新旧版工件，请使用最新版 `otamaker` 或 `rpi-image-gen` 重新构建。组织中[工件库](./connect-for-organisations.mdx#artefact-library)里已有的旧版工件会保留，您仍然可以部署它们，但 Connect 会给出警告。
+
+运行 `rpi-connect-ota` 2.0.0 或更高版本的设备安装了清单工件后，会拒绝旧版工件。这可以防止有人将设备回滚到无法预先检查的旧版本。此时部署旧版工件会失败，并显示以 `Not a manifest artefact` 结尾的错误。
+
+要回退到只有旧版工件的版本，请参阅 `otamaker` 文档中的[安全版本](https://github.com/raspberrypi/utils/tree/master/otamaker#security-versions)。
 
 ## 组织版 Connect
 
@@ -1093,7 +1148,7 @@ journalctl --follow --user-unit rpi-connect-wayvnc.service
 
 #### 重启或结束 SSH 会话后无法连接
 
-Connect 以用户级服务的形式运行，因此只有在用户登录服务的会话处于活动状态时才能使用。如果您希望在不运行另一个登录会话的情况下进行远程 shell 访问，请为您的用户使用 [启用用户登录](#始终启用远程shell)，这将使 Connect 始终处于运行状态。
+Connect 以用户级服务的形式运行，因此只有在用户登录服务的会话处于活动状态时才能使用。如果您希望在不运行另一个登录会话的情况下进行远程 shell 访问，请为您的用户使用 [启用用户登录](#enable-remote-shell-at-all-times)，这将使 Connect 始终处于运行状态。
 
 对于屏幕共享，Connect 只能共享现有的图形桌面会话：不能创建全新的会话。必须已经有一个正在进行的桌面会话。要在启动时自动启动此类会话，请通过 `raspi-config` 的系统选项启用桌面自动登录。
 
@@ -1158,7 +1213,7 @@ journalctl
 | 部署显示为 **Invalidated**（已失效），原因为 `File expired`（文件已过期）。 | Connect 会保留你上传的工件两小时，然后将其删除。接收设备在此之前没有上线并开始部署。检查设备是否在线，然后重新部署该工件。 |
 | Raspberry Pi Connect 中设备旁边未显示*部署*选项 | 使用以下命令启用 OTA 选择加入，然后刷新浏览器：`rpi-connect ota on` |
 
-### 查看连接状态
+### 查看连接状态 {#view-connect-status}
 
 要查看 Connect 服务的当前状态，请运行以下命令：
 
@@ -1292,7 +1347,7 @@ Connect 只保留运行服务所需的元数据。
 | 账户数据（姓名和电子邮件地址） | 静态加密，在账户存续期间保留；随账户一同删除 |
 | 组织审计日志，包括每次屏幕共享和远程 shell 会话的开始及其时间戳、用户、设备和国家代码 | 90 天 |
 
-对于 [**Connect for Organisations**](./connect-for-organisations.mdx) 客户，我们提供[审计日志](./connect-for-organisations.mdx#查看审计日志)以查看过去 90 天的活动。个人账户没有连接日志。
+对于 [**Connect for Organisations**](./connect-for-organisations.mdx) 客户，我们提供[审计日志](./connect-for-organisations.mdx#audit-log)以查看过去 90 天的活动。个人账户没有连接日志。
 
 ### 安全评估 {#安全评估}
 

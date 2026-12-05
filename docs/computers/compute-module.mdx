@@ -5,7 +5,7 @@ title_meta: 在树莓派计算模块(CM)进行烧录、连接与启用外设
 description: 深入探索树莓派计算模块（CM）硬件系列，从CM1到最新的CM5，了解各型号的技术规格、内存配置、eMMC存储选项及专用IO板设计。本文详细介绍了CM5、CM4、CM4S、CM3+、CM1和CM0等计算模块的特点，以及与之配套的IO板、外壳、天线和散热器等配件，为工业和商业应用提供全面的硬件解决方案。
 keywords: [树莓派计算模块, CM5, CM4, CM4S, CM3+, CM1, CM0, eMMC存储, IO板, 外设连接, 树莓派硬件, 工业应用]
 last_update:
-  date: 2026-10-25
+  date: 2026-12-05
 ---
 import Normal from "../_normal.mdx";
 import Tabs from '@theme/Tabs';
@@ -158,7 +158,14 @@ CM5采用与**CM4**相同的规格，提供超越标准树莓派主板的输入/
 * **存储选项**：0 GB或8 GB、16 GB eMMC闪存。
 * **外形规格**：39x33mm 超小型邮票孔核心板
 
-## IO 板
+## 配套板 {#companion-boards}
+
+配套板为计算模块的输入/输出（I/O）外设提供连接接口，并为集成计算模块提供不同的外形规格。
+
+* 树莓派 **IO 板** 是用于计算模块开发、测试和原型设计的通用电路板。
+* **定制转接板** 是为特定使用场景设计的电路板。
+
+### IO 板 {#io-boards}
 
 树莓派计算模块I/O扩展板是配套的载板，为计算模块提供连接各类输入/输出（I/O）外设所需的接口。该扩展板具备以下功能：
 
@@ -173,20 +180,20 @@ CM5采用与**CM4**相同的规格，提供超越标准树莓派主板的输入/
 
 树莓派IO板是通用开发板，专为计算模块的开发、测试和原型设计而打造。实际生产中，您可设计更小巧的定制载板，仅保留符合应用场景所需的连接器。
 
-### IO板兼容性
+#### IO板兼容性 {#io-board-compatibility}
 
 并非所有IO板均兼容所有计算模块型号。下表按时间倒序汇总了树莓派计算模块IO板，列出其兼容的计算模块（含精简版）、电源输入及尺寸。有关各板卡的详细信息（包括可用接口），请参阅本页后续专属章节。
 
 
 | IO板卡 | 兼容CM型号 | 电源输入 | 尺寸 |
 | -- | -- | -- | -- |
-| [CM5IO](#计算模块-5-io-板) (2024) | [CM5](#计算模块-5-cm5); CM4功能受限 | 5V（通过USB Type-C供电） |160毫米×90毫米 |
-| [CM4IO](#计算模块-4-io-板) (2020) | [CM4](#计算模块-4-cm4); 功能缩减版CM5 | 通过GPIO接口获取5V电源 或 通过DC桶形插座获取12V电源 | 160毫米×90毫米 |
-| [CMIO3](#计算模块-io-板) (2017) | [CM1](#计算模块-1-cm1), [CM3](#计算模块-3-cm3-1), [CM3+](#计算模块-3-cm3), 及 [CM4S](#计算模块-4s-cm4s) | 通过GPIO或微型USB接口供电5V | 85毫米×105毫米 |
-| [CMIO; CMIO1](#计算模块-io-板) (2014) | [CM1](#计算模块-1-cm1) | 通过GPIO或微型USB接口供电5V | 85毫米×105毫米 |
+| [CM5IO](#cm5io) (2024) | [CM5](#计算模块-5-cm5); CM4功能受限 | 5V（通过USB Type-C供电） |160毫米×90毫米 |
+| [CM4IO](#cm4io) (2020) | [CM4](#计算模块-4-cm4); 功能缩减版CM5 | 通过GPIO接口获取5V电源 或 通过DC桶形插座获取12V电源 | 160毫米×90毫米 |
+| [CMIO3](#cmio) (2017) | [CM1](#计算模块-1-cm1), [CM3](#计算模块-3-cm3-1), [CM3+](#计算模块-3-cm3), 及 [CM4S](#计算模块-4s-cm4s) | 通过GPIO或微型USB接口供电5V | 85毫米×105毫米 |
+| [CMIO; CMIO1](#cmio) (2014) | [CM1](#计算模块-1-cm1) | 通过GPIO或微型USB接口供电5V | 85毫米×105毫米 |
 
 
-### 计算模块 5 IO 板
+#### 计算模块 5 IO 板 {#cm5io}
 
 <img src="/img/computers/compute-module/cm5io.png" alt="计算模块 5 IO 板" width="60%"/>
 *计算模块 5 IO板*
@@ -215,7 +222,7 @@ CM5采用与**CM4**相同的规格，提供超越标准树莓派主板的输入/
   * 可选1.8V或3.3V GPIO电压。
 * **风扇接口** 四针JST-SH PWM风扇接口。
 
-### 计算模块 4 IO 板
+#### 计算模块 4 IO 板 {#cm4io}
 
 <img src="/img/computers/compute-module/cm4io.jpg" alt="计算模块 4 IO 板" width="60%"/>
 *计算模块4 IO板*
@@ -243,7 +250,7 @@ CM5采用与**CM4**相同的规格，提供超越标准树莓派主板的输入/
   * 可选1.8V或3.3V GPIO电压
 * **风扇接口** 支持标准12V风扇的PWM驱动接口
 
-### 计算模块 IO 板
+#### 计算模块 IO 板（版本 1 和 3） {#cmio}
 
 <img src="/img/computers/compute-module/cmio.jpg" alt="计算模块 IO 板(版本3)" width="60%"/>
 *计算模块 IO板（版本3）*
@@ -266,7 +273,7 @@ CM5采用与**CM4**相同的规格，提供超越标准树莓派主板的输入/
   *（仅CMIO3）microSD卡槽（仅适用于未配备eMMC的**CM3Lite**、**CM3+Lite**及**CM4SLite**型号）。
 
 
-### 计算模块 0 IO 板
+#### 计算模块 0 IO 板
 
 <img src="/img/computers/compute-module/cm0io.jpg" alt="计算模块 0 IO 板" width="60%"/>
 *计算模块0 IO板*
@@ -279,6 +286,18 @@ CM5采用与**CM4**相同的规格，提供超越标准树莓派主板的输入/
 * 1× Micro USB2.0 电源端口 
 * 1× MIPI DSI 显示器 FPC 连接器（22 针 0.5 毫米间距电缆）
 * 1× MIPI CSI-2 摄像头 FPC 连接器（22 针 0.5 毫米间距电缆）
+
+### 定制转接板 {#custom-adapter-boards}
+
+定制转接板是为特定使用场景设计的配套板，由树莓派或第三方提供。
+
+#### 树莓派智能显示模块 {#smart-display-module}
+
+树莓派智能显示模块是 CM5 的转接板，遵循 Intel® 智能显示模块 (SDM) 规范。使用智能显示模块，可将 CM5 装入兼容的数字标牌显示器，而无需外部线缆或外部电源。更多信息请参阅[智能显示模块文档](../accessories/smart-display-module.mdx)。
+
+#### 第三方电路板
+
+有许多第三方定制转接板可与树莓派计算模块配合使用。您可以浏览 [Powered by Raspberry Pi 产品目录](https://www.raspberrypi.com/for-industry/powered-by/product-catalogue/?category=Compute+Modules) 了解其中一部分。
 
 ## CM5 和 CM5IO 配件
 
@@ -412,18 +431,20 @@ CM5散热器的尺寸约为41毫米×56毫米×12.7毫米。该散热器采用�
 
 ## 烧录映像到CM
 
+**Lite** 版本的计算模块没有板载 eMMC。相反，请按照 [安装操作系统](./getting-started.mdx#将操作系统安装到启动介质上) 中为其他 Raspberry Pi 设备烧录存储设备的步骤进行操作。
+
 :::tip
 要将同一映像烧录入多个计算模块，请使用 [Raspberry Pi Secure Boot Provisioner](https://github.com/raspberrypi/rpi-sb-provisioner)。要自定义操作系统映像以烧录到这些设备上，请使用 [pi-gen](https://github.com/RPi-Distro/pi-gen)。
-:::
 
-**Lite** 版本的计算模块没有板载 eMMC。相反，请按照 [安装操作系统](./getting-started.mdx#将操作系统安装到启动介质上) 中为其他 Raspberry Pi 设备烧录存储设备的步骤进行操作。
+对于 CM5，我们提供了计算模块 5 编程夹具。夹具一次连接一台 CM5，并为其写入操作系统和安全配置。更多信息请参阅[编程夹具文档](../accessories/cm5-programming-jig.mdx)。
+:::
 
 ### 先决条件
 
 要烧录计算模块 eMMC，您需要以下设备：
 
 * 另一台计算机，在本指南中称为 **主机设备**。您可以使用 Linux（我们推荐 Raspberry Pi OS 或 Ubuntu）、Windows 11 或 macOS。
-* 计算模块 IO 板 [与您的计算模块型号相对应](#io板兼容性)。
+* 计算模块 IO 板 [与您的计算模块型号相对应](#io-board-compatibility)。
 * 微型 USB 数据线，或用于 CM5IO 之后的计算模块型号的 USB-C 数据线。
 
 :::tip
@@ -466,11 +487,31 @@ CM5散热器的尺寸约为41毫米×56毫米×12.7毫米。该散热器采用�
 
 ### 设置主机设备
 
-接下来，让我们在主机设备上设置软件。
+要将操作系统烧录到计算模块，主机设备必须能够通过 USB 访问计算模块的存储。您可以通过以下两种方式之一进行配置：
+
+* 如果您使用 Raspberry Pi Imager 安装计算模块，请[在 Imager 中配置 RPIBOOT 支持](#set-rpiboot-imager)。
+* 如果您使用其它方式安装计算模块，请[在主机设备上安装 `rpiboot`](#install-rpiboot-host)。
 
 :::tip
 对于主机设备，我们建议使用运行 64 位 Raspberry Pi OS 的 Raspberry Pi 4 或更新版本。
 :::
+
+#### 在 Imager 中配置 RPIBOOT 支持 {#set-rpiboot-imager}
+
+您可以将 Raspberry Pi Imager 配置为在 USB 启动模式下检测计算模块，并通过 USB 直接写入其存储。更多信息请参阅 *Raspberry Pi Imager* 中的[写入计算模块或 USB 启动设备](./imager.mdx#enable-rpiboot)。
+
+1. 安装并启动 Raspberry Pi Imager。更多信息请参阅[安装 Imager](./imager.mdx#install-imager)。
+2. 配置 RPIBOOT 支持：
+   1. 打开 **Debug Options**：
+      * 在 Windows 或 Linux 上，输入 **Ctrl+Alt+S**。
+      * 在 macOS 上，输入 **Cmd+Option+S**。
+   2. 滚动到 **Advanced Features**。
+   3. 使用开关选择 **Enable Rpiboot/Fastboot Support**。
+   4. 选择 **Apply** 保存更改并退出 **Debug Options** 对话框。
+
+此设置会由 Imager 保存，并在每次启动时生效。
+
+#### 在主机设备上安装 `rpiboot` {#install-rpiboot-host}
 
 <Tabs>
 
@@ -520,7 +561,7 @@ rpiboot -d mass-storage-gadget64
 
 ### 烧录 eMMC {#flash-compute-module-emmc}
 
-你可以使用 [Raspberry Pi Imager](./getting-started.mdx#使用-imager-安装) 将操作系统映像烧录到计算模块。
+你可以使用 [Raspberry Pi Imager](./imager.mdx) 将操作系统映像烧录到计算模块。
 
 或者，使用 `dd` 将原始操作系统映像（如 [Raspberry Pi OS](./os.mdx#介绍)）写入计算模块。运行以下命令，将 `/dev/sdX` 替换为计算模块的大容量存储设备表示路径，将 `raw_os_image.img` 替换为原始操作系统映像的路径：
 
@@ -594,7 +635,7 @@ $ sudo cp -r <files>/* <mountpoint>
 
 ### SD 卡以外的烧录设备
 
-基于 Linux 的 [`mass-storage-gadget`](https://github.com/raspberrypi/usbboot/blob/master/mass-storage-gadget64/README.md) 支持烧录 NVMe、eMMC 和 USB 块设备。与基于固件的 `rpiboot` 机制相比，`mass-storage-gadget` 写入设备的速度更快，还为设备提供了一个 UART 控制台用于调试。
+基于 Linux 的 [`mass-storage-gadget64`](https://github.com/raspberrypi/usbboot/blob/master/mass-storage-gadget64/README.md) 支持烧录 NVMe、eMMC 和 USB 块设备。与基于固件的 `rpiboot` 机制相比，`mass-storage-gadget64` 写入设备的速度更快，还为设备提供了一个 UART 控制台用于调试。
 
 `usbboot` 还包括一些 [扩展](https://github.com/raspberrypi/usbboot/tree/master#provisioning-extensions)，允许您配置安全启动或启动自定义 Linux initramfs 镜像。
 
@@ -863,25 +904,38 @@ pinctrl
 ```
 
 ## 连接摄像头模块
-计算模块有两个 CSI-2 摄像头接口： CAM1 和 CAM0。本节介绍如何使用 CM I/O 板的 CAM1 和 CAM0 接口将一个或两个树莓派摄像头连接到 CM。
+计算模块有两个使用摄像头串行接口 2 (CSI-2) 标准的摄像头接口：CAM1 和 CAM0。本节介绍如何使用 CAM1 和 CAM0 接口将一个或两个树莓派摄像头连接到计算模块。
+
+在 Compute Module 5 IO 板 (CM5IO) 上，摄像头连接器是摄像头与显示器共用的连接器，标为 **CAM/DISP1** 和 **CAM/DISP0**。在所有其它 Compute Module IO 板上，它们标为 **CAM1** 和 **CAM0**。
+
+所有 Compute Module IO 板都使用小型 22 针摄像头连接器。要将摄像头连接到该连接器，请使用以下方式之一：
+
+* [树莓派 Standard – Mini 摄像头排线](https://www.raspberrypi.com/products/camera-cable/)。
+* Compute Module 摄像头与显示器适配器板 (CMCDA)，可将 IO 板上的小型 22 针连接器转换为标准 15 针连接器。部分 Compute Module 开发套件附带 CMCDA 板。使用 CMCDA 板时，请使用摄像头随附的标准转标准摄像头排线。
+
+:::note
+摄像头排线与显示器排线不能互换。请确保使用摄像头排线。
+:::
+
+有关拿取摄像头以及将排线插入连接器的说明，请参阅[安装树莓派摄像头](../accessories/camera-software.mdx#安装树莓派摄像头)。
 
 ### 更新系统
 
-配置摄像头前，请[确保您的系统运行最新的可用软件](./raspberry-pi.mdx#更新-bootloader)：
+配置摄像头前，请[确保您的软件是最新的](./os.mdx#update-software)：
 
 ```sh
 sudo apt update
 sudo apt full-upgrade
 ```
 
-### 连接一台摄像头
+### 连接一台摄像头 {#connect-one-camera}
 要将单个摄像头连接到计算模块，请完成以下步骤：
 1. 断开计算模块的电源。
-2. 使用 RPI-CAMERA 板或树莓派Zero 摄像头电缆将摄像头模块连接到 CAM1 端口。
+2. 使用 Standard-Mini 摄像头排线或 CMCDA 板，将摄像头连接到 **CAM1** 端口（CM5IO 上为 **CAM/DISP1**）。
 <img src="/img/computers/compute-module/CMIO-Cam-Adapter.jpg" alt="连接适配器板" width="60%" />
 
-3. (仅限 CM5）： 根据电路板的说明，在J6上安装两个跳线。
-<img src="/img/computers/compute-module/cm5io-j6-cam1.png" alt="J6跳线用于CAM1" width="60%" />
+3. （仅限 CM5）：按照 IO 板丝印所示，在 **J6** 上安装两个跳线。
+<img src="/img/computers/compute-module/cm5io-j6-cam1.png" alt="J6 跳线用于 CAM/DISP1" width="60%" />
 
 4. (仅限 CM1、CM3、CM3+ 和 CM4S）： 用跳线连接以下 GPIO 引脚：
   - `0` 至 `CD1_SDA`
@@ -917,25 +971,26 @@ dtparam=cam1_reg
 
 | 摄像头型号 | 指令 |
 | -- | -- |
-| v1 摄像头 | `dtoverlay=ov5647` |
-| v2 摄像头 | `dtoverlay=imx219` |
-| v3 摄像头 | `dtoverlay=imx708` |
-| HQ 摄像头 | `dtoverlay=imx477` |
-| GS 摄像头 | `dtoverlay=imx296` |
+| 摄像头模块 1 | `dtoverlay=ov5647` |
+| 摄像头模块 2 | `dtoverlay=imx219` |
+| 摄像头模块 3 | `dtoverlay=imx708` |
+| 高品质摄像头 | `dtoverlay=imx477` |
+| 全局快门摄像头 | `dtoverlay=imx296` |
+| AI 摄像头 | `dtoverlay=imx500` |
 
 9. 使用 `sudo reboot` 重启计算模块。
 10. 运行以下命令检查检测到的摄像头列表：
 ```sh
-rpicam-hello --list
+rpicam-hello --list-cameras
 ```
 
-你应该能在输出中看到上表中驱动程序指令所指的摄像头型号。
+输出中会列出您的摄像头型号，并使用上表中的驱动程序指令来指代。
 
 ### 连接两台摄像头
 要将两台摄像头连接到计算模块，请完成以下步骤：
-1. 按照上述单台摄像头的说明操作。
+1. 完成[连接一台摄像头](#connect-one-camera)中的步骤。
 2. 断开计算模块的电源。
-3. 使用 RPI-CAMERA 板或树莓派Zero 摄像头电缆将摄像头模块连接到 CAM0 端口。
+3. 使用 Standard-Mini 摄像头排线或 CMCDA 板，将第二台摄像头连接到 **CAM0** 端口（CM5IO 上为 **CAM/DISP0**）。
 <img src="/img/computers/compute-module/CMIO-Cam-Adapter.jpg" alt="连接适配器板" width="60%" />
 
 4. (仅限 CM1、CM3、CM3+ 和 CM4S）： 用跳线连接以下 GPIO 引脚：
@@ -946,52 +1001,40 @@ rpicam-hello --list
 
 <img src="/img/computers/compute-module/CMIO-Cam-GPIO2.jpg" alt="与附加摄像头的 GPIO 连接" width="60%" />
 
-5. (仅限 CM4）： 用两个垂直方向跳线连接 J6 GPIO 引脚。
+5. （仅限 CM4）：要启用 **CAM0**，请用两个垂直方向的跳线连接 **J6** GPIO 引脚。
 <img src="/img/computers/compute-module/j6_vertical.jpg" alt="以垂直方向连接 J6 GPIO 引脚" width="60%" />
 
-6. 重新连接计算模块的电源。
+6. （仅限 CM5）：**CAM/DISP0** 不需要跳线。
 
-7. (仅限 CM1、CM3、CM3+ 和 CM4S）：在 `/boot/firmware/config.txt` 中添加以下指令，将 GPIO 31 指定为 CAM0 稳压器：
+7. 重新连接计算模块的电源。
+
+8. （仅限 CM1、CM3、CM3+ 和 CM4S）：在 `/boot/firmware/config.txt` 中添加以下指令，将 GPIO 31 指定为 CAM0 稳压器：
 ```ini
 dtparam=cam0_reg
 ```
-8. 在 `/boot/firmware/config.txt` 中添加适当的指令，为您的摄像头型号手动配置驱动程序：
+9. 在 `/boot/firmware/config.txt` 中添加适当的指令，为您的摄像头型号手动配置驱动程序：
 
 | 摄像头型号 | 指令 |
 | -- | -- |
-| v1 摄像头 | `dtoverlay=ov5647,cam0` |
-| v2 摄像头 | `dtoverlay=imx219,cam0` |
-| v3 摄像头 | `dtoverlay=imx708,cam0` |
-| HQ 摄像头 | `dtoverlay=imx477,cam0` |
-| GS 摄像头 | `dtoverlay=imx296,cam0` |
+| 摄像头模块 1 | `dtoverlay=ov5647,cam0` |
+| 摄像头模块 2 | `dtoverlay=imx219,cam0` |
+| 摄像头模块 3 | `dtoverlay=imx708,cam0` |
+| 高品质摄像头 | `dtoverlay=imx477,cam0` |
+| 全局快门摄像头 | `dtoverlay=imx296,cam0` |
 
-9. 使用 `sudo reboot` 重启计算模块。
-10. 运行以下命令检查检测到的摄像头列表：
+10. 使用 `sudo reboot` 重启计算模块。
+11. 运行以下命令检查检测到的摄像头列表：
 ```
-rpicam-hello --list
+rpicam-hello --list-cameras
 ```
 
-在输出中应能看到上表中驱动程序指令所指的两种型号的摄像头。
+输出中会列出两台摄像头的型号，并使用上表中的驱动程序指令来指代。
 
 ### 软件
-树莓派OS 包含 `libcamera` 库，可帮助您使用树莓派拍摄图像。
-
-#### 拍照
-使用以下命令立即拍照并以 PNG 编码保存到文件中，文件名使用 MMDDhhmmss 日期格式：
-```sh
-rpicam-still --datetime -e png
-```
-
-使用 `-t` 选项添加以毫秒为单位的延迟。使用 `--width` 和 `--height` 选项指定图像的宽度和高度。
-
-#### 拍摄视频
-使用以下命令立即开始录制一段 10 秒长的视频，并保存到一个使用 h264 编解码器的文件中，文件名为 `video.h264`：
-```sh
-rpicam-vid -t 10000 -o video.h264
-```
+要使用摄像头拍照和录制视频，请使用 `rpicam-apps` 摄像头应用。更多信息请参阅 [`rpicam-apps`](../accessories/camera-software.mdx#rpicam-apps)。
 
 #### 指定使用哪台摄像头
-默认情况下，`libcamera` 总是使用 `--list-cameras` 列表中索引为 `0` 的摄像头。要指定摄像头选项，可通过以下命令获取每台摄像头的索引值：
+默认情况下，`rpicam-apps` 使用检测到的摄像头列表中索引为 `0` 的摄像头。要获取每台摄像头的索引值，请运行以下命令：
 ```
 $ rpicam-hello --list-cameras
 Available cameras
@@ -1007,50 +1050,62 @@ Available cameras
                              2304x1296 [56.03 fps - (0, 0)/4608x2592 crop]
                              4608x2592 [14.35 fps - (0, 0)/4608x2592 crop]
 ```
-在上述输出中
-- `imx477` 指索引为 `0` 的 HQ 摄像头
-- `imx708` 指索引为 `1` 的 v3 摄像头
+在此输出中：
 
-要使用 HQ 摄像头，请将其索引 (`0`) 传递给 `--camera` `libcamera` 选项：
-```sh
-rpicam-hello --camera 0
-```
+* `imx477` 指索引为 `0` 的高品质摄像头。
+* `imx708` 指索引为 `1` 的摄像头模块 3。
 
-要使用 v3 摄像头，请在 `--camera` `libcamera` 选项中加入其索引 (`1`)：
+要使用某台摄像头，请将其索引传给 `--camera` 选项。例如，要使用摄像头模块 3，请运行以下命令：
 ```sh
 rpicam-hello --camera 1
 ```
 
+更多信息请参阅[使用多台摄像头](../accessories/camera-software.mdx#使用多台摄像头)。
+
 ### GPIO引脚的I2C映射
-默认情况下，提供的摄像头驱动程序假定 CAM1 使用 `i2c-10`，CAM0 使用 `i2c-0`。计算模块 I/O 板将以下 GPIO 引脚映射到 `i2c-10` 和 `i2c-0`：
+摄像头驱动程序从设备树获取配置。摄像头覆盖层使用 `i2c_csi_dsi0` 和 `i2c_csi_dsi1` 节点，每块电路板的设备树文件会将这些节点映射到正确的 I2C 控制器：
 
-| I/O 板型号 | i2c-10 引脚 | i2c-0 引脚 |
+* 在 CM1、CM3、CM3+、CM4S 和 CM4 上，两个摄像头连接器共用一个 I2C 控制器，但每个连接器使用不同的 GPIO 引脚。
+* 在 CM5 上，每个 **CAM/DISP** 连接器都有各自的 I2C 控制器。
+
+下表列出了各 Compute Module IO 板用于摄像头 I2C 的 GPIO 引脚：
+
+| IO 板 | CAM1（CM5IO 上为 **CAM/DISP1**） | CAM0（CM5IO 上为 **CAM/DISP0**） |
 | -- | -- | -- |
-| CM4 I/O 板 | GPIO 44,45 | GPIO 0,1 |
-| CM1、CM3、CM3+、CM4S I/O 板 | GPIO 0,1 | GPIO 28,29 |
+| CM5IO | GPIO 0 和 1 (`i2c-0`)，经 **J6** 引出 | GPIO 38 和 39 (`i2c-10`) |
+| CM4IO | GPIO 44 和 45 (`i2c-10`) | GPIO 0 和 1 (`i2c-0`) |
+| CMIO 和 CMIO3（CM1、CM3、CM3+ 和 CM4S） | GPIO 0 和 1 (`i2c-10`) | GPIO 28 和 29 (`i2c-0`) |
 
-要将摄像头连接到 CM1、CM3、CM3+ 和 CM4S I/O 板，请在 `/boot/firmware/config.txt` 中添加以下指令，以适应交换后的引脚分配：
+:::note
+在 CM4IO 和 CM5IO 上，GPIO 0 和 1 也被引到 GPIO 排针的 27 和 28 脚。
+:::
+
+要将摄像头连接到 CMIO 或 CMIO3，请在 `/boot/firmware/config.txt` 中添加以下指令，以适应交换后的引脚分配：
 ```ini
 dtoverlay=cm-swap-i2c0
 ```
 
-其他板可能使用其他引脚分配。请查阅您的电路板文档，并根据您的布局使用以下替代覆盖：
+CM5 不需要此覆盖，因为每个 **CAM/DISP** 连接器都有各自的 I2C 控制器。
+
+CM1、CM3、CM3+、CM4S、CM4 和 CM5 的自定义载板可能使用其它引脚分配。请查阅您的电路板文档，并根据您的布局使用以下覆盖：
 
 | 交换 | 覆盖 |
 | -- | -- |
-| i2c0 使用 GPIO 0,1 | `i2c0-gpio0` |
-| i2c0 使用 GPIO 28、29（默认值） | `i2c0-gpio28` |
-| i2c0 使用 GPIO 44&45 | `i2c0-gpio44` |
-| i2c10 使用 GPIO 0&1（默认值） | `i2c10-gpio0` |
-| i2c10 使用 GPIO 28&29 | `i2c10-gpio28` |
-| i2c10 使用 GPIO 44&45 | `i2c10-gpio44` |
+| 使用 GPIO 0 和 1 作为 `i2c0` | `i2c0-gpio0` |
+| 使用 GPIO 28 和 29 作为 `i2c0`（默认值） | `i2c0-gpio28` |
+| 使用 GPIO 44 和 45 作为 `i2c0` | `i2c0-gpio44` |
+| 使用 GPIO 0 和 1 作为 `i2c10`（默认值） | `i2c10-gpio0` |
+| 使用 GPIO 28 和 29 作为 `i2c10` | `i2c10-gpio28` |
+| 使用 GPIO 44 和 45 作为 `i2c10` | `i2c10-gpio44` |
 
 #### 用于关机的GPIO引脚
 对于摄像头关机，设备树使用由 `cam1_reg` 和 `cam0_reg` 覆盖层分配的引脚。
 
-CM4 IO 板为两个别名提供一个 GPIO 引脚，因此两个摄像头共享同一个调节器。
+CM4IO 为两个别名提供一个 GPIO 引脚，因此两个摄像头共享同一个调节器。
 
-CM1、CM3、CM3+ 和 CM4S I/O 板没有为 `cam1_reg` 和 `cam0_reg` 提供 GPIO 引脚，因此这些板上的调节器被禁用。不过，您可以使用 `/boot/firmware/config.txt` 中的以下指令启用它们：
+在 CM5IO 上，GPIO 34 控制 **CAM/DISP0** 的调节器。**CAM/DISP1** 的调节器始终开启，因为其 GPIO 引脚被永久拉高。
+
+CMIO 和 CMIO3 没有专用于摄像头调节器或其它功能的 GPIO 引脚。上述步骤中的接线使用 GPIO 3 作为 `cam1_reg`、GPIO 31 作为 `cam0_reg`。启用调节器后，这些 GPIO 引脚将不能用于其它用途。由于 GPIO 3 也用于 `i2c-1`，调节器默认禁用。要启用它们，请在 `/boot/firmware/config.txt` 中添加以下指令：
 - `dtparam=cam1_reg`
 - `dtparam=cam0_reg`
 
@@ -1060,7 +1115,7 @@ CM1、CM3、CM3+ 和 CM4S I/O 板没有为 `cam1_reg` 和 `cam0_reg` 提供 GPIO
 
 例如，要将引脚 42 用作 CAM1 的稳压器，请在 `/boot/firmware/config.txt` 中添加指令 `dtparam=cam1_reg_gpio=42`。
 
-这些指令仅适用于直接连接到 SoC 的 GPIO 引脚，不适用于 GPIO 扩展引脚。
+这些指令适用于直接连接到片上系统 (SoC) 的 GPIO 引脚，不适用于 GPIO 扩展引脚。
 
 ## 连接触摸显示屏 LCD 面板
 

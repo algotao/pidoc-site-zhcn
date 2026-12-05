@@ -4,7 +4,7 @@ draft: false
 description: 树莓派触摸显示屏 2 是一款触摸屏 LCD，提供 5 英寸、7 英寸和 10 英寸三种尺寸，专为平板电脑、娱乐系统和信息仪表盘等交互式使用场景设计。该显示屏兼容 Raspberry Pi B+ 及更高版本，通过 DSI 连接器和 GPIO 排针连接，支持自动检测。5 英寸和 7 英寸型号具备 720×1280 像素分辨率、五指多点触控；10 英寸型号具备 1200×1920 像素分辨率、十指多点触控。支持鼠标等效功能、屏幕键盘和集成供电。附带 FFC 线缆、GPIO 电源线和安装螺丝，可安装到树莓派背面。
 keywords: [树莓派触摸显示屏 2, 触摸显示屏, 5英寸, 7英寸, 10英寸, 多点触控, 屏幕键盘, DSI连接器, GPIO排针, FFC, 树莓派兼容性, 720×1280分辨率, 1200×1920分辨率, 24位RGB, 亮度调节]
 last_update: 
-  date: 2026-09-04
+  date: 2026-12-05
 ---
 import Normal from "../_normal.mdx";
 import Tabs from '@theme/Tabs';
@@ -67,7 +67,7 @@ Raspberry Pi Compute Module 不会自动检测 DSI 显示屏，因为它们专�
 
 | 触摸显示屏 2 | 螺丝 | 扁平柔性线缆 | GPIO 电源线 |
 | --- | --- | --- | --- |
-| **5 英寸** / **7 英寸** | 八颗 M2.5 螺丝 | * 15 路转 15 路（Raspberry Pi 4 及更早版本）<br/>* 22 路转 15 路 **Standard – Mini**（Raspberry Pi 5） | GPIO 电源线 |
+| **5 英寸** / **7 英寸** | 八颗 M2.5 螺丝 | * 15 路转 15 路（Raspberry Pi 4 及更早版本）<br/>* 22 路转 15 路 **Standard – Mini Display**（Raspberry Pi 5） | GPIO 电源线 |
 | **10 英寸** | | * 22 路转 22 路 **Mini – Mini**（Raspberry Pi 5） | |
 
 <img src="/img/accessories/touch-display-2/touch-display-2-whats-in-the-box.jpg" alt="5 英寸和 7 英寸触摸显示屏 2 包装盒中包含的部件" width="100%" />
@@ -77,7 +77,7 @@ Raspberry Pi Compute Module 不会自动检测 DSI 显示屏，因为它们专�
 
 | 触摸显示屏 2 | **DSI 连接器**（传输视频和触摸数据） | **GPIO 排针**（传输电力） |
 | --- | --- | --- |
-| **5 英寸**和**7 英寸** | * Raspberry Pi 5 及更高版本，以及所有 CMIO 板：随附 **Standard – Mini** 22 路转 15 路 FFC<br/>* Raspberry Pi 4 及更早版本：随附 15 路转 15 路 FFC | 随附的 GPIO 电源线将树莓派 GPIO 排针的电力传输到显示屏。 |
+| **5 英寸**和**7 英寸** | * Raspberry Pi 5 及更高版本，以及所有 CMIO 板：随附 22 路转 15 路 **Standard – Mini Display FFC**<br/>* Raspberry Pi 4 及更早版本：随附 15 路转 15 路 FFC | 随附的 GPIO 电源线将树莓派 GPIO 排针的电力传输到显示屏。 |
 | **10 英寸** | * Raspberry Pi 5 及更高版本，以及所有 CMIO 板：随附 **Mini – Mini** 22 路转 22 路 FFC | |
 
 ## 连接到树莓派设备
@@ -170,7 +170,7 @@ Raspberry Pi Compute Module 不会自动检测 DSI 显示屏，因为它们专�
 
 本节假设您已熟悉您的 Compute Module。更多信息请参见[树莓派 Compute Module](../computers/compute-module.mdx)。
 
-您可以将触摸显示屏 2 连接到安装了 IO 板的 Raspberry Pi Compute Module。为此，您需要一条 Raspberry Pi Standard-Mini FFC（需另购）。
+您可以将触摸显示屏 2 连接到安装了 IO 板的 Raspberry Pi Compute Module。为此，您需要一条 Raspberry Pi **Standard – Mini Display FFC**（需另购）。
 
 #### 步骤 1. 在 `config.txt` 中指定显示屏
 
