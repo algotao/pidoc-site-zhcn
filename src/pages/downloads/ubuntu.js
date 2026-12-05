@@ -323,11 +323,12 @@ function OsImages() {
                         下载：<br />
                         {
                             OSConfig.inner_url.map((props, index) => (
-                                <Link key={index}
+                                <button key={index}
+                                    type="button"
                                     className="button button--link button--lg"
-                                    to={props.linkto}>
+                                    onClick={() => document.getElementById(props.linkto.slice(1))?.scrollIntoView({ behavior: "smooth" })}>
                                     {props.title}
-                                </Link>
+                                </button>
                             ))
                         }
                     </div>

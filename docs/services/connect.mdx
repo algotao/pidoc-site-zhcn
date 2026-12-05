@@ -657,10 +657,10 @@ A/B 启动更新会替换设备的整个操作系统，防止失败或有问题�
 1. [准备设备的 A/B 启动](#ab-prepare-device)。每台设备只需执行一次，因为需要物理接触设备，向其存储写入具有 A/B 启动布局的新镜像。
 2. [构建 A/B 更新工件](#ab-build-update)。每当操作系统有新版本时执行一次，然后[远程部署该工件](#部署更新工件)。
 
-您可以使用 [`rpi-image-gen`](https://github.com/raspberrypi/rpi-image-gen) 构建 A/B 启动镜像（`.img` 文件）和更新工件（`.tar.zst` 文件），并使用 [Raspberry Pi Imager](./imager.mdx) 将镜像写入设备存储。
+您可以使用 [`rpi-image-gen`](https://github.com/raspberrypi/rpi-image-gen) 构建 A/B 启动镜像（`.img` 文件）和更新工件（`.tar.zst` 文件），并使用 [Raspberry Pi Imager](../computers/imager.mdx) 将镜像写入设备存储。
 
 :::note
-使用 EEPROM 启动的树莓派 5 及更高版本设备也可以对引导加载程序使用 A/B 更新。请参阅[A/B bootloader 更新](./raspberry-pi.mdx#a-b-bootloader-更新)。
+使用 EEPROM 启动的树莓派 5 及更高版本设备也可以对引导加载程序使用 A/B 更新。请参阅[A/B bootloader 更新](../computers/raspberry-pi.mdx#a-b-bootloader-更新)。
 :::
 
 #### 先决条件 {#ab-prerequisites}
@@ -669,7 +669,7 @@ A/B 启动更新会替换设备的整个操作系统，防止失败或有问题�
 
 * 最新版 32 位或 64 位 Raspberry Pi OS（*Trixie*）。
 * 最新版 Connect 或 Connect Lite。
-* 最新版 [Raspberry Pi Imager](./imager.mdx)。
+* 最新版 [Raspberry Pi Imager](../computers/imager.mdx)。
 
 要准备接收设备，您需要：
 
@@ -763,7 +763,7 @@ sudo apt install rpi-imager
 
    <img src="/img/computers/imager/imager/device-tab.png" alt="Raspberry Pi Imager 的设备页面，显示可选择的多种树莓派设备。" width="80%" />
 
-4. 在 **操作系统** 选项卡中，滚动到列表底部，选择 **使用自定义**。更多信息请参阅[写入计算机上的镜像文件](./imager.mdx#write-custom-image)。
+4. 在 **操作系统** 选项卡中，滚动到列表底部，选择 **使用自定义**。更多信息请参阅[写入计算机上的镜像文件](../computers/imager.mdx#write-custom-image)。
 5. 找到步骤 4 构建的 `.img` 文件，选择它，然后选择 **打开**。
 6. 选择 **下一步**，然后选择要写入镜像的存储设备。
 7. 选择 **写入**，然后按屏幕提示操作。
