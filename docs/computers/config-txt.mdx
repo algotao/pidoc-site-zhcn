@@ -551,7 +551,11 @@ sudo reboot
 
 以下 `config.txt` 属性用于编程`安全启动` OTP 设置。这些更改不可逆转，只能在刷新引导加载程序 EEPROM 映像时通过 `RPIBOOT` 进行编程。这样可以确保无法远程设置`安全启动`或意外插入过期的 SD 卡映像。
 
-有关启用`安全启动`的更多信息，请参阅 [USBBOOT](https://github.com/raspberrypi/usbboot) 软件仓库中的[安全启动自述](https://github.com/raspberrypi/usbboot/blob/master/Readme.md#secure-boot)和[安全启动教程](https://github.com/raspberrypi/usbboot/blob/master/secure-boot-example/README.md)。
+有关启用`安全启动`的更多信息，请参阅以下资源：
+
+* [USBBOOT](https://github.com/raspberrypi/usbboot) 软件仓库中的[安全启动自述](https://github.com/raspberrypi/usbboot/blob/master/Readme.md#secure-boot)和[安全启动教程](https://github.com/raspberrypi/usbboot/blob/master/secure-boot-example/README.md)。
+* [安全启动信任链](../security/security-architecture.mdx#安全启动信任链)。
+* [安全启动配置器（`rpi-sb-provisioner`）](../security/secure-boot-provisioner.mdx)。
 
 #### program_pubkey
 如果该属性设置为 `1`，那么 `recovery.bin` 将把 EEPROM 映像中公钥的哈希值写入 OTP。设置后，引导加载程序会拒绝使用不同 RSA 密钥签名的 EEPROM 映像或未签名的映像。

@@ -373,12 +373,16 @@ VNC 与 Raspberry Pi OS 的 Lite 版本不兼容。
 如果您在步骤 1 中未使用 Raspberry Pi Imager 为远程访问自定义镜像，则可以改为手动设置 SSH。在启动介质的 `bootfs` 分区上：
 
 1. 创建一个名为 `ssh` 的空文件。
-2. 创建一个名为 `userconf.txt` 的文件，内容仅包含一行文本：`<username>:<enrcypted-password>`。
+2. 创建一个名为 `userconf.txt` 的文件，内容仅包含一行文本：`<username>:<encrypted-password>`。
 
-请将 `<username>` 替换为您的用户名，并将 `<enrcypted-password>` 替换为密码的 *加密* 形式。
+请将 `<username>` 替换为您的用户名，并将 `<encrypted-password>` 替换为密码的 *加密* 形式。
 
 * **用户名**。您的用户名必须以字母开头，且仅可包含小写字母、数字、下划线和连字符。用户名最长为 31 个字符。
 * **加密密码**。请在另一台计算机上使用 [OpenSSL](https://www.openssl.org) 生成加密密码。在命令行中运行 `openssl passwd -6`，随后在提示时输入您的密码并进行确认。该命令将输出所提供密码的加密版本。
+
+:::note
+在 macOS 上，请务必使用 OpenSSL 运行该命令。macOS 默认的 SSL 程序是 LibreSSL，不支持 `-6` 参数。要确认您运行的是 OpenSSL 还是 LibreSSL，请执行 `openssl version`；可使用 `brew install openssl` 安装 OpenSSL。更多信息请参阅 [OpenSSL](https://openssl.org/)、[brew](https://brew.sh/) 及 macOS 的文档。
+:::
 
 有关详细信息，请参阅 [使用 SSH 访问远程终端](./remote-access.mdx#使用-ssh-访问远程终端)。
 

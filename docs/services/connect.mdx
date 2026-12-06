@@ -761,7 +761,7 @@ sudo apt install rpi-imager
 2. 从 **附件** 菜单打开 **Raspberry Pi Imager**。如有提示，请输入密码。
 3. 选择接收设备类型 **Raspberry Pi 4** 或 **Raspberry Pi 5**，然后选择 **下一步**。
 
-   <img src="/img/computers/imager/imager/device-tab.png" alt="Raspberry Pi Imager 的设备页面，显示可选择的多种树莓派设备。" width="80%" />
+   <img src="/img/services/connect/raspberrypi-imager.png" alt="Raspberry Pi Imager 的设备页面，显示可选择的多种树莓派设备。" width="80%" />
 
 4. 在 **操作系统** 选项卡中，滚动到列表底部，选择 **使用自定义**。更多信息请参阅[写入计算机上的镜像文件](../computers/imager.mdx#write-custom-image)。
 5. 找到步骤 4 构建的 `.img` 文件，选择它，然后选择 **打开**。
@@ -921,15 +921,21 @@ payloads:
 otamaker aptupgrade.yaml
 ```
 
-这会创建一个 Zstandard 压缩的更新工件（`.tar.zst` 文件），其中包含清单和脚本，并输出工件的 SHA-256 校验和。
+`otamaker` 会创建一个名为 `aptupgrade.tar.zst` 的 Zstandard 压缩更新工件，其中包含清单和脚本，并在结束时输出工件的两个 SHA-256 校验和，例如：
 
-记下校验和：从 Raspberry Pi Connect 网站部署工件时需要用到。
+```
+Artefact: aptupgrade.tar.zst
+SHA256:   d39fc02ad7878db7f6803f54dfce89346a763a603cb8e62221ba893fee9c5cc6 (whole artefact)
+SHA256:   38110e9110bf3cd45fd68ba985d04b9ea4d5466521966e297ecd8c950c85153a (manifest)
+```
+
+只有在组织中[自行托管工件](./connect-for-organisations.mdx#host-the-update-artefact)时才需要这些校验和；如果直接上传，Connect 会从文件中读取。更多信息请参阅[工件校验和](#artefact-formats)。
 
 #### 第 4 步：部署工件
 
 部署脚本工件的方式与其他任何更新工件相同：选择接收设备并将 `.tar.zst` 文件上传到该设备，具体说明见[部署更新工件](#部署更新工件)。
 
-如果接收设备属于组织，请先托管工件，然后使用其 URI 和校验和进行部署，具体说明见[在组织中部署远程更新](./connect-for-organisations.mdx#部署远程更新)。你可以跳过计算校验和的步骤：`otamaker` 在构建工件时已经输出了校验和。
+如果接收设备属于组织，也可以自行托管工件，然后使用其 URI 与清单校验和进行部署，具体说明见[在组织中部署远程更新](./connect-for-organisations.mdx#部署远程更新)。
 
 #### 第 5 步：验证更新
 
@@ -1194,24 +1200,28 @@ Screen sharing is supported by this version of rpi-connect
 
 #### 远程更新失败
 
-如果 A/B 启动配置或远程更新过程失败，请参阅以下常见故障及修复方案列表。
-
-你也可以参阅 [rpi-image-gen 文档](https://github.com/raspberrypi/rpi-image-gen/blob/master/docs/execution/index.adoc)，或访问[树莓派故障排除论坛](https://forums.raspberrypi.com/viewforum.php?f=28&sid=376757fde13953b7bfdcc0b1061edeca)。
+如果部署脚本工件或 A/B 启动更新失败，请参照以下常见故障与修复方案。你也可以参阅 [rpi-image-gen 文档](https://github.com/raspberrypi/rpi-image-gen/blob/master/docs/execution/index.adoc)，或访问[树莓派故障排除论坛](https://forums.raspberrypi.com/viewforum.php?f=28)。
 
 :::tip
-如果看到错误，可以使用 Raspberry Pi Connect 的远程 shell 访问查看 `systemd` 日志以获取更多信息：
-
-```sh
-journalctl
-```
+要查看错误的更多信息，请在设备上打开[远程 shell](#remote-shell) 并使用 `journalctl` 查看 `systemd` 日志。对于脚本工件，`journalctl -t rpi-ota-connector` 会显示脚本输出。
 :::
 
-| 错误 | 建议修复方案 |
-| --- | --- |
-| `Download could not connect to server (retry).`（下载无法连接到服务器（重试中）。） | 接收设备必须能够找到更新文件。打开到接收设备的远程 shell 连接，然后使用 curl 检查设备是否能访问创建部署时提供的 URI 中的 IP 地址：`curl -I http://192.168.0.1:8080` |
-| `update file rejected.`（更新文件被拒绝。） | 确保创建部署时提供的 URI 包含 `.tar.zst` 更新文件的 URL，而不是 `.img` 完整镜像文件。 |
-| 部署显示为 **Invalidated**（已失效），原因为 `File expired`（文件已过期）。 | Connect 会保留你上传的工件两小时，然后将其删除。接收设备在此之前没有上线并开始部署。检查设备是否在线，然后重新部署该工件。 |
-| Raspberry Pi Connect 中设备旁边未显示*部署*选项 | 使用以下命令启用 OTA 选择加入，然后刷新浏览器：`rpi-connect ota on` |
+| 问题 | 建议修复方案 |
+| -- | -- |
+| `download: retry` | 接收设备无法访问更新文件。请检查设备是否仍能连接互联网。<br /><br />对于组织中使用自行托管工件的设备，请打开设备的远程 shell，然后用 `curl` 检查设备是否能访问工件 URI 中的地址。例如：<br /><br />`curl -I http://192.168.0.1:8080` |
+| `zstd: Unknown frame descriptor` | 该文件不是 Zstandard 压缩格式。请确认部署的是 `.tar.zst` 工件。对于 A/B 启动更新，应部署 `.tar.zst` 更新文件，而不是 `.img` 完整镜像文件。对于自行托管的工件，请检查 URI 是否指向 `.tar.zst` 文件。 |
+| `tar: Bad magic - not a tar archive` | 该文件经过 Zstandard 压缩，但不是 tar 归档。请使用 `otamaker` 或 `rpi-image-gen` 构建工件。 |
+| `Flashing failed: Download has no useful content` | 工件是有效的 `.tar.zst` 文件，但其中不含设备可应用的内容。请确认它是用 `otamaker` 或 `rpi-image-gen` 构建的。 |
+| `Update requires an A/B image` | 您将 A/B 启动更新部署到了没有 A/B 启动布局的设备。请先[准备设备的 A/B 启动](#ab-prepare-device)，或改用[脚本工件](#脚本工件)。 |
+| `Download failed: Hash mismatch` | 文件内容与其校验和不匹配。对于自行托管的工件，请检查您输入的校验和是否为 `otamaker` 输出的、或 `rpi-image-gen` 为本次构建写入的校验和。对于上传的工件，请重新上传。 |
+| 以 `Manifest hash mismatch` 结尾的错误 | 工件的清单与其清单校验和不匹配。对于自行托管的工件，请检查您输入的清单校验和是否为 `otamaker` 输出的、或 `.manifest.sha256sum` 文件中的内容，并确认之后没有用不同内容重新构建工件。对于上传的工件，请重新上传。 |
+| 以 `Not a manifest artefact` 结尾的错误 | 您把[旧版工件](#legacy-artefacts)部署到了不再接受它们的设备，因为该设备已安装过清单工件。请用最新版 `otamaker` 或 `rpi-image-gen` 重新构建工件，重新添加到 Connect，然后部署新工件。 |
+| 以 `Manifest hash required` 结尾的错误 | 设备[不再接受无法预先检查的工件](#legacy-artefacts)，却收到了没有清单校验和的清单工件。当工件只带整工件校验和加入组织工件库时可能发生。请带上清单校验和重新加入工件库，然后部署新工件。 |
+| Connect 拒绝上传的文件，提示 `This is a legacy artefact, which Connect no longer accepts` | 该文件是用旧版 `otamaker` 或 `rpi-image-gen` 构建的[旧版工件](#legacy-artefacts)。请用最新版重新构建，然后重新上传。 |
+| 部署显示为 **Invalidated**，原因为 `Device does not support manifest-only artefacts` | 您将[仅清单工件](#older-rpi-connect-ota)部署到了运行低于 2.0.0 版本 `rpi-connect-ota` 的设备。请在设备上[更新 `rpi-connect-ota`](#older-rpi-connect-ota) 后重新部署，或改用过渡格式工件。 |
+| 部署显示为 **Invalidated**，原因为 `File expired` | Connect 会将上传的工件保留两小时，之后删除，而设备未能在此时间内下载文件。设备下次请求开始部署时，部署会被标记为 **Invalidated**；在此之前仍显示为 **Queued**。请确认设备在线，然后重新上传并部署工件。 |
+| 脚本工件部署显示为 **Failed** | 脚本报告失败或未完成。请用 `journalctl -t rpi-ota-connector` 查看脚本输出以查明原因。 |
+| 设备旁未出现 **部署** 按钮 | 请检查以下各项：<br /><br />* **设备未选择加入远程更新。** 运行以下命令启用，然后刷新浏览器：`rpi-connect ota on`<br />* **您是组织成员而非管理员。** 只有管理员可以部署远程更新。<br />* **组织试用期已结束且未设置计费。** 请[设置订阅服务](./connect-for-organisations.mdx#设置订阅服务)后重新部署更新。 |
 
 ### 查看连接状态 {#view-connect-status}
 
