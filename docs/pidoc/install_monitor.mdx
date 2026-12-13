@@ -19,7 +19,37 @@ import Normal from "../_normal.mdx";
 
 ## 在设备安装 PiDOC
 
-推荐使用「安装令牌」一键安装。先在 [管理网站](https://ops.pidoc.cn/) 的 **密钥管理 → 安装令牌** 中创建一个安装令牌，再将下面的命令复制到设备的 bash 窗口，把 `<令牌>` 与 `<账号>` 替换为实际值后执行：
+安装脚本默认以**用户模式**安装：配置与服务都在当前用户目录下（`systemctl --user`），日常使用不需要 root。
+
+### 简单安装（推荐，v2.1.0+）
+
+在设备的 bash 窗口执行：
+
+```sh
+curl -fsSL https://dl.pidoc.cn/pidoc/install.sh | bash
+```
+
+设备会向平台申请一个**一次性绑定链接**并在控制台打印出来，形如 `https://ops.pidoc.cn/#/bind/XXXX`：
+
+1. 用浏览器打开该链接并登录（未登录会先进入登录页，登录后自动回到绑定页）；
+2. 核对设备信息，填写设备名称后确认绑定；
+3. 设备端自动写入登录密钥、注册并启动服务，全程不需要输入任何密钥或令牌。
+
+绑定链接 10 分钟内有效、只能绑定一次；过期后设备会自动重新申请一次。设备上已有登录密钥时不会重新绑定，要换账号请先执行 `pidoc service uninstall`。
+
+:::note[版本要求]
+简单安装、设备端免密控制台与 VNC 直连都是 v2.1.0 客户端能力。安装脚本默认安装 `https://dl.pidoc.cn/pidoc/latest.txt` 指向的版本，当前即为 **2.1.0**，无需再显式指定版本。
+
+龙芯老内核（< 5.19，ABI1.0）暂时没有 2.1.0 包：这类设备请显式安装 2.0.15，或升级到内核 ≥ 5.19 后使用 `loong64` 包。
+
+```sh
+PIDOC_VERSION=2.0.15 bash <(curl -sSL https://dl.pidoc.cn/pidoc/install.sh)
+```
+:::
+
+### 批量部署：安装令牌
+
+批量或无人值守部署时，先在 [管理网站](https://ops.pidoc.cn/) 的 **密钥管理 → 安装令牌** 中创建一个安装令牌，再将下面的命令复制到设备的 bash 窗口，把 `<令牌>` 与 `<账号>` 替换为实际值后执行：
 
 ```sh
 curl -fsSL https://dl.pidoc.cn/pidoc/install.sh | bash -s -- --customtoken '<令牌>' --username '<账号>'
@@ -27,37 +57,40 @@ curl -fsSL https://dl.pidoc.cn/pidoc/install.sh | bash -s -- --customtoken '<令
 
 该命令会自动完成下载、安装、兑换登录密钥并注册设备。
 
-如果你已经有设备的登录密钥（seed），也可以直接执行纯安装命令，稍后按提示输入密钥：
+### 其它安装方式
 
-```sh
-curl -fsSL https://dl.pidoc.cn/pidoc/install.sh | bash
-```
+- 已有登录密钥（ED25519 seed）时可直接传入：`pidoc service install '<密钥>'`，或设置环境变量 `PIDOC_KEY`。
+- 系统级安装（配置在 `/etc/pidoc`，由 systemd 系统单元托管）：给安装脚本加 `--system`，或执行 `sudo pidoc service install --system`。
 
 检查是否安装成功，可执行下面的命令：
 ```sh
 pidoc version
 ```
 
-如安装正常，则会显示出pidoc的版本号，例如：
+如安装正常，则会显示出 pidoc 的版本号与版本标识（`cn` 国内版 / `global` 国际版），例如：
 ```
-PiDOC v2.0.13 (pidoc.cn)
+PiDOC v2.1.0 (cn)
 ```
 
 ### 安装特定版本
 
-可以指定版本号安装。如当前设备已安装PiDoc，则指定版本不能小于已安装版本。例如安装 v2.0.11 版本：
+通过环境变量 `PIDOC_VERSION` 指定版本号，例如安装 v2.0.15：
 
 ```sh
-PIDOC_VERSION=2.0.11 bash <(curl -sSL https://dl.pidoc.cn/pidoc/install.sh)
+PIDOC_VERSION=2.0.15 bash <(curl -sSL https://dl.pidoc.cn/pidoc/install.sh)
 ```
 
-各种版本及架构可在 [这里](https://dl.pidoc.cn/pidoc/) 查看。
+已安装相同版本时脚本会跳过下载；指定其它版本则下载并安装该版本（降级前建议先执行 `pidoc service uninstall`）。各种版本及架构可在 [这里](https://dl.pidoc.cn/pidoc/) 查看。
 
 
 ## 功能
 * **实时监控**：`CPU负载`、`网络`、`磁盘`、`温度` 等监测
 * **网页终端**：在世界任何地方安全访问您的设备
 * **堡垒SSH**：提供双层防护，以SSH Proxy 的方式提供堡垒SSH
+* **虚拟桌面**：登录后默认进入设备桌面，终端 / 文件 / VNC 以窗口方式打开，可在任务栏恢复、最小化、关闭
+* **免密控制台**（v2.1.0）：设备执行 `pidoc terminal on` 后，网页终端直接进入当前用户的控制台，无需输入 SSH 凭据
+* **VNC 直连**（v2.1.0）：设备执行 `pidoc vnc on` 后，网页 VNC 通过本机 Unix socket 直连 wayvnc，无需密码
+* **简单安装**（v2.1.0）：设备打印一次性绑定链接，浏览器确认后自动完成安装
 
 ### 带宽规则
 
@@ -135,7 +168,11 @@ curl http://127.0.0.1:11434/v1/chat/completions \
 
 ## 接入新设备
 
-登录 [Pidoc远程管理网站](https://ops.pidoc.cn/) ，在 **设备管理** 页面点击 **增加** 按钮，选择安装令牌后生成安装命令。
+登录 [Pidoc远程管理网站](https://ops.pidoc.cn/) 后默认进入**虚拟桌面**（`#/desktop`），桌面图标即已接入的设备。
+
+推荐做法是在设备上直接执行[简单安装](#在设备安装-pidoc)命令，然后打开控制台打印的绑定链接完成绑定；绑定页会显示设备型号、系统、来源 IP 等信息，填写设备名称并确认后，设备会自动完成安装并出现在桌面上。
+
+如果需要批量部署，可在**经典视图**的 **设备管理** 页面点击 **增加** 按钮，选择安装令牌后生成安装命令（经典视图可从桌面 Dock 的 **设置** 进入）。
 <img src="/img/pidoc/add_dev.png" width="80%" alt="接入新设备" />
 
 复制生成的安装命令，在设备的 bash 窗口中执行即可完成安装与注册。
@@ -148,6 +185,8 @@ curl http://127.0.0.1:11434/v1/chat/completions \
 ### 设备别名
 
 每台新设备加入时，会使用设备类型及序列号自动生成一个设备别名。树莓派的前缀为 `rpi-`，香橙派的前缀为 `opi-`。 如果设备的序列号为 `123456789` ，则设备会显示为 `rpi-123456789` 或 香橙派 的 `opi-123456789`。
+
+使用简单安装时，设备别名在**绑定页**填写：页面会按主机名或序列号给出建议名，规则为小写字母开头、只能包含 `a-z`、`0-9` 与连字符 `-`，最长 32 个字符。
 
 :::tip
 设备别名可以更改，点击设备名称旁的铅笔图标即可修改。建议将其修改为便于自己识别的名称。
@@ -169,14 +208,43 @@ curl http://127.0.0.1:11434/v1/chat/completions \
 
 ## 网页远程访问
 
-为了解决设备在内网环境中无法控制的问题，`PiDoc`工具开发了 `远程访问` 功能。在页面左侧导航栏中点击 `远程访问` 会打开一个页面新窗口。
+登录后默认进入**虚拟桌面**：桌面图标按在线状态展示设备，点击图标进入设备页，设备页提供 **终端 / VNC / 状态** 三个入口（设备离线时终端与 VNC 置灰，状态仍可查看）。
 
-远程访问支持下列功能：
-- SSH终端
-- SFTP文件
-- VNC桌面
+会话以**窗口**方式打开，窗口在前台时占满任务栏以上的区域；底部任务栏列出所有已打开的窗口，可**恢复、最小化、关闭**。窗口常驻：切到别的标签或退回上一层不会断开连接，只有"关闭"才会销毁会话。同一台设备可以打开多个终端，但只允许一个 VNC 窗口。
 
-### SSH终端
+设备名与 **终端 / 文件 / VNC / 状态** 的标签切换也在底部任务栏，只在没有任何前台窗口时显示；窗口在前台时，任务栏提供"＋ 新建终端"用于再开一个终端。
+
+### 终端
+
+设备支持免密控制台（能力 `console@1`）时，打开终端窗口会自动连接当前用户的控制台，不需要任何凭据；不支持时回退为 SSH 凭据表单（用户名、端口、密码或私钥）。
+
+窗口标题显示远端 shell 设置的标题（通常是 `user@host: 目录`）。
+
+### 文件（SFTP）
+
+文件窗口需要 SSH 凭据（免密控制台不提供文件会话），连接后可切换目录、多选、拖放上传与下载。
+
+### VNC 桌面
+
+设备支持 VNC 直连（能力 `vncunix@1`）时，VNC 窗口通过设备本机的 Unix socket 直连 wayvnc，无需密码；否则走传统 TCP，需要按提示输入用户名与密码。
+
+能力由设备实时上报：wayvnc 被外部停止后，VNC 会在数秒内回退为传统 TCP。
+
+### 设备端开关（v2.1.0）
+
+免密控制台与 VNC 直连都需要在设备上显式开启，并且只能在**用户模式**、以普通用户（非 root）执行：
+
+```sh
+pidoc terminal on      # 开启/关闭：pidoc terminal off；查看：pidoc terminal status
+pidoc vnc on           # 开启/关闭：pidoc vnc off；查看：pidoc vnc status
+pidoc check            # 连通性与配置自检
+```
+
+### 旧版「远程访问」页面
+
+经典视图左侧导航栏的 `远程访问` 仍会打开原有的多标签页面（`/static/ssh.html`），用法保持不变：
+
+#### SSH终端
 
 点击Tab **+** 号或页面中间的 **新建连接** ，然后选择 **SSH终端**。
 
@@ -184,7 +252,7 @@ curl http://127.0.0.1:11434/v1/chat/completions \
 
 <img src="/img/pidoc/web_ssh.png" width="80%" alt="网页SSH" />
 
-### SFTP文件
+#### SFTP文件
 
 点击Tab **+** 号或页面中间的 **新建连接** ，然后选择 **SFTP文件**。
 
@@ -196,7 +264,7 @@ curl http://127.0.0.1:11434/v1/chat/completions \
 
 <img src="/img/pidoc/web_sftp_1.png" width="80%" alt="网页SFTP" />
 
-### VNC桌面
+#### VNC桌面
 
 点击Tab **+** 号或页面中间的 **新建连接** ，然后选择 **VNC桌面**。
 
@@ -366,7 +434,12 @@ VSCode 远程开发需要安装 [Remote SSH](https://marketplace.visualstudio.co
 
 ## 配置文件
 
-PiDoc 配置文件位于 `/etc/pidoc/config.json`，该文件在执行 `pidoc service install` 时自动生成。
+配置文件在执行 `pidoc service install` 时自动生成，位置取决于运行模式：
+
+| 运行模式 | 配置文件路径 | 服务管理 |
+| --- | --- | --- |
+| 用户模式（默认） | `~/.config/pidoc-remote/config.json` | `systemctl --user` |
+| 系统模式（`--system`） | `/etc/pidoc/config.json` | `systemctl`（需 sudo） |
 
 
 标准安装后的配置文件仅有一个密钥字段，示例如下：
@@ -376,32 +449,38 @@ PiDoc 配置文件位于 `/etc/pidoc/config.json`，该文件在执行 `pidoc se
 }
 ```
 
-PiDoc的增强功能需要手工编辑配置文件开启，完整的字段及功能描述如下。
+PiDoc的增强功能需要手工编辑配置文件开启（或使用对应的 `pidoc` 子命令），完整的字段及功能描述如下。
 
 | 字段名 | 类型 | 描述 | 支持的版本 |
 | --- | --- | --- | --- |
-| private_key | string | 私钥，用于加密通信。设备安装时通过安装令牌兑换生成，自动写入配置文件。 | 2.0.0 |
-| server_addr | string | 堡垒机服务器地址。当前仅有 `ops.pidoc.cn:3322` 可用，可不填写。未来会提供更多服务器地址以分担压力。 | 2.0.7 |
+| private_key | string | 私钥，用于加密通信。设备安装时通过绑定链接或安装令牌兑换生成，自动写入配置文件。 | 2.0.0 |
+| server_addr | string | 堡垒机服务器地址。默认 `ops.pidoc.cn:3322`（国际版为 `ops.piops.net:3322`），可不填写。 | 2.0.7 |
 | websocket | boolean | 是否启用 WebSocket。在一些网络环境中，需要启用 WebSocket 穿越防火墙。 | 2.0.6 |
-| websocket_url | string | WebSocket 地址穿越服务URL。当前仅有 `wss://ops.pidoc.cn/ws` 可用，可不填写。未来会提供更多服务器地址以分担压力。 | 2.0.7 |
+| websocket_url | string | WebSocket 隧道地址。默认 `wss://ops.pidoc.cn/ws`，可不填写。 | 2.0.7 |
 | forward_port_whitelist | array of int | 端口转发白名单，用于限制端口转发的范围以提升安全性。 | 2.0.7 |
 | client_id | string | 自定义客户端ID（可选，为空则自动获取设备序列号）。同一账号下的多个设备的客户端ID不能相同 | 2.0.8 |
+| allow_insecure_host_key | boolean | 无法获取服务端可信公钥时是否降级为不校验主机密钥（命令行对应 `--insecure`）。默认 false，仅在调试时开启。 | 2.0.14 |
+| file_service_roots | array of string | 文件服务允许暴露的根目录；为空时仅允许宿主数据目录。 | 2.0.15 |
+| webdav_enabled / webdav_data_dir / webdav_quota / webdav_allowed_roots | - | WebDAV 实验功能的配置，由 `pidoc webdav on/off` 维护；该功能仍在完善，且仅系统模式可用。 | 2.0.15 |
+| terminal_enabled | boolean | 设备端免密控制台开关，由 `pidoc terminal on/off` 维护；仅用户模式可用。 | 2.1.0 |
+| vnc_enabled | boolean | VNC Unix 直连开关，由 `pidoc vnc on/off` 维护；仅用户模式、且 wayvnc socket 实际就绪时才会上报能力。 | 2.1.0 |
 
 ```json
 {
   "private_key": "5woUnsa2BGl3CGWXy20ovB2dUXG95gKz2wZKBu0kdds=",
   "server_addr": "ops.pidoc.cn:3322",
   "websocket": true,
-  "websocket_url": "wss://ops.pidoc.cn/api/endpoint/ws-tunnel",
+  "websocket_url": "wss://ops.pidoc.cn/ws",
   "forward_port_whitelist": [22, 5900],
-  "client_id": "my-custom-client-id",
+  "client_id": "my-custom-client-id"
 }
 ```
 
 ## 卸载
 
-请使用如下命令：
+先停止并移除服务，再卸载软件包：
 ```sh
+pidoc service uninstall      # 系统模式：sudo pidoc service uninstall --system
 sudo apt remove pidoc
 ```
 
@@ -410,7 +489,7 @@ sudo apt remove pidoc
 如果失败可以考虑检查：
 1. 设备 SSH 服务未启动或端口不对
 2. 登录 https://ops.pidoc.cn 检查：设备是否显示在线（绿色状态）？
-3. 点击设备查看详情，确认 SSH 端口确实是 22？
+3. 在设备页的 **状态** 中确认设备上报的能力（如 `console@1`、`vncunix@1`）与连接记录
 4. 设备上的 sshd 服务是否运行？
 5. 在设备本地执行：
 ```sh
@@ -418,17 +497,34 @@ sudo systemctl status ssh
 sudo netstat -tlnp | grep 22
 ```
 
-如果还是卡住，检查设备上的 pidoc 客户端（堡垒机代理）是否正常运行：
+先跑一次自检，它会依次检查配置文件、登录密钥、设备序列号、服务状态与连通性：
+
 ```sh
-# 在设备上执行
-sudo systemctl status pidoc    # 或类似名称的服务
-ps aux | grep -i pidoc
-ps aux | grep -i remote
-#pidoc.cn 的客户端通常是一个反向 SSH 隧道。检查：
-# 查看是否有到 ops.pidoc.cn 的连接
-sudo netstat -tnp | grep 64422
-sudo ss -tnp | grep pidoc
-sudo systemctl restart pidoc
+pidoc check            # 系统模式：sudo pidoc check --system
+```
+
+如果还是卡住，检查设备上的 pidoc 客户端（堡垒机代理）是否正常运行：
+
+```sh
+# 在设备上执行（用户模式，默认安装）
+systemctl --user status pidoc
+journalctl --user -u pidoc -f      # 跟随日志
+systemctl --user restart pidoc
+
+# 系统模式（--system 安装）改用：
+# sudo systemctl status pidoc
+# sudo systemctl restart pidoc
+
+# pidoc 客户端是一条到平台的反向 SSH 隧道，默认连 ops.pidoc.cn:3322：
+ss -tnp | grep pidoc
+ss -tnp | grep 3322
+```
+
+终端或 VNC 不可用时，先确认设备端开关与状态（仅用户模式、非 root）：
+
+```sh
+pidoc terminal status
+pidoc vnc status
 ```
 
 ## 兼容性
