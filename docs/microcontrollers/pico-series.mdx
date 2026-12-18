@@ -4,7 +4,7 @@ draft: false
 description: Raspberry Pi Pico系列微控制器包含多个型号，如Pico、Pico 2、Pico W等，分别搭载RP2040和RP2350芯片，具备丰富的外设接口与无线连接能力。
 keywords: [Raspberry Pi Pico, Pico 2, Pico 2 W, Pico W, Pico H, RP2040, RP2350, 微控制器, 嵌入式开发, IoT, Wi-Fi, 蓝牙, GPIO, USB编程, C/C++ SDK, MicroPython, 低功耗, 开发板, 英飞凌CYW43439, 数据手册, Fritzing, 调试工具, Picotool, SWD]
 last_update: 
-  date: 2026-10-25
+  date: 2026-12-18
 ---
 import Normal from "../_normal.mdx";
 
@@ -36,6 +36,9 @@ Raspberry Pi Pico 系列有两代产品：
   * Raspberry Pi Pico 2 使用 **with headers** 而不使用 **H** 后缀。
 
 有关各型号的更多信息，请参阅本页后面 [Raspberry Pi Pico](#raspberry-pi-pico) 和 [Raspberry Pi Pico 2](#raspberry-pi-pico-2) 的专属章节。
+
+*各 Pico 系列型号的芯片、内存和存储*
+
 
 | 型号 | SoC | 内存 | 存储 |
 | -- | -- | -- | -- |
@@ -69,7 +72,7 @@ Raspberry Pi Pico 系列有两代产品：
 
 有关这些差异的更多信息，请参阅[非无线 Raspberry Pi Pico 开发板](#非无线-raspberry-pi-pico-开发板)和[无线 Raspberry Pi Pico 开发板](#无线-raspberry-pi-pico-开发板)。
 
-<img src="/img/microcontrollers/pico-series/pico-1s.png" alt="四种 Raspberry Pi Pico 变体；从左到右：Raspberry Pi Pico、Raspberry Pi Pico H、Raspberry Pi Pico W 和 Raspberry Pi Pico WH" width="75%" />
+<img src="/img/microcontrollers/pico-series/pico-1s.png" alt="Raspberry Pi Pico、Pico H、Pico W 和 Pico WH 并排" width="75%" />
 
 *图 1. 四种 Raspberry Pi Pico 变体；从左到右：Raspberry Pi **Pico**、Raspberry Pi **Pico H**、Raspberry Pi **Pico W** 和 Raspberry Pi **Pico WH***
 
@@ -217,7 +220,7 @@ Raspberry Pi Pico 2 基于 [RP2350](./microcontroller-chips#rp2350) 微控制器
 
 有关这些差异的更多信息，请参阅[非无线 Raspberry Pi Pico 2 开发板](#非无线-raspberry-pi-pico-2-开发板)和[无线 Raspberry Pi Pico 2 开发板](#无线-raspberry-pi-pico-2-开发板)。
 
-<img src="/img/microcontrollers/pico-series/pico-2s.png" alt="四种 Raspberry Pi Pico 2 变体" width="75%" />
+<img src="/img/microcontrollers/pico-series/pico-2s.png" alt="Raspberry Pi Pico 2、带排针的 Pico 2、Pico 2 W 和带排针的 Pico 2 W 并排" width="75%" />
 
 *图 2. 四种 Raspberry Pi Pico 2 变体；从左到右：Raspberry Pi **Pico 2**、Raspberry Pi **带排针的 Pico 2**、Raspberry Pi **Pico 2 W** 和 Raspberry Pi **带排针的 Pico 2 W***
 
@@ -376,11 +379,11 @@ Raspberry Pi Pico 开发板为微控制器芯片提供了最少的外部电路�
 
 下面两幅图从顶部视角展示了非无线 Raspberry Pi Pico 和 Pico 2 开发板，包括其引脚布局。除了细微的外观差异外，所有非无线开发板的主要布局相同：Raspberry Pi **Pico**、**Pico H**、**Pico 2** 和 **带排针的 Pico 2**。这些非无线开发板之间唯一的主要外观差异是是否有预焊接排针，以及 SWD 接口的具体性质；有关更多信息，请参阅[调试连接器（SWD）](#调试连接器swd)。
 
-<img src="/img/microcontrollers/pico-series/pico-pinout.svg" alt="非无线 Raspberry Pi Pico 开发板的引脚布局和板载布局图" />
+<img src="/img/microcontrollers/pico-series/pico-pinout.svg" alt="Raspberry Pi Pico 引脚图，显示 40 个引脚和三个调试引脚的功能" />
 
 *图 3. 非无线 Raspberry Pi Pico 开发板的引脚布局和板载布局图*
 
-<img src="/img/microcontrollers/pico-series/pico-2-r4-pinout.svg" alt="非无线 Raspberry Pi Pico 2 开发板的引脚布局和板载布局图" />
+<img src="/img/microcontrollers/pico-series/pico-2-r4-pinout.svg" alt="Raspberry Pi Pico 2 引脚图，显示 40 个引脚和三个调试引脚的功能" />
 
 *图 4. 非无线 Raspberry Pi Pico 2 开发板的引脚布局和板载布局图*
 
@@ -397,11 +400,11 @@ Raspberry Pi Pico 开发板为微控制器芯片提供了最少的外部电路�
 
 下面两幅图从顶部视角展示了无线 Raspberry Pi Pico 和 Pico 2 开发板，包括其引脚布局。除了细微的外观差异外，所有无线开发板的主要布局相同：Raspberry Pi **Pico W**、**Pico WH**、**Pico 2 W** 和 **带排针的 Pico 2 W**。这些无线开发板之间唯一的主要外观差异是是否有预焊接排针，以及 SWD 接口的具体性质；有关更多信息，请参阅[调试连接器（SWD）](#调试连接器swd)。
 
-<img src="/img/microcontrollers/pico-series/picow-pinout.svg" alt="无线 Raspberry Pi Pico 开发板的引脚布局和板载布局图" />
+<img src="/img/microcontrollers/pico-series/picow-pinout.svg" alt="Raspberry Pi Pico W 引脚图，显示 40 个引脚和三个调试引脚的功能" />
 
 *图 5. 无线 Raspberry Pi Pico 开发板的引脚布局和板载布局图*
 
-<img src="/img/microcontrollers/pico-series/pico2w-pinout.svg" alt="无线 Raspberry Pi Pico 2 开发板的引脚布局和板载布局图" />
+<img src="/img/microcontrollers/pico-series/pico2w-pinout.svg" alt="Raspberry Pi Pico 2 W 引脚图，显示 40 个引脚和三个调试引脚的功能" />
 
 *图 6. 无线 Raspberry Pi Pico 2 开发板的引脚布局和板载布局图*
 

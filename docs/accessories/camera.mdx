@@ -5,7 +5,7 @@ title_meta: 树莓派摄像头硬件总览与规格
 description: 树莓派官方摄像头模块总览，包含摄像头模块 2/3、高品质摄像头、AI 摄像头与全局快门摄像头的规格对比，以及红外滤光片移除、机械图纸与 15 针/22 针 CSI 接口引脚定义。
 keywords: [树莓派摄像头, Camera Module, HQ摄像头, 全局快门, AI摄像头, 硬件规格, 红外滤光片, 机械图纸, CSI引脚定义]
 last_update:
-  date: 2026-12-05
+  date: 2026-12-18
 ---
 import Normal from "../_normal.mdx";
 
@@ -14,6 +14,9 @@ import Normal from "../_normal.mdx";
 ## 摄像头硬件 {#about-the-camera-modules}
 
 树莓派官方摄像头模块如下：
+
+*官方树莓派摄像头模块*
+
 
 | 摄像头 | 分辨率 | NoIR 版本 | 视场角 (FoV) | 镜头卡口 | 备注 |
 | -- | -- | -- | -- | -- | -- |
@@ -40,6 +43,9 @@ import Normal from "../_normal.mdx";
 ## 硬件规格 {#hardware-specification}
 
 下表比较各款树莓派摄像头硬件的特性与能力。
+
+*树莓派摄像头硬件规格*
+
 
 |  | 摄像头模块 2 | 摄像头模块 3 | 摄像头模块 3 广角型 | HQ 摄像头 | AI 摄像头 | GS 摄像头 |
 | -- | -- | -- | -- | -- | -- | -- |
@@ -82,30 +88,30 @@ import Normal from "../_normal.mdx";
 
 您可以从 HQ 和 GS 摄像机上取下滤镜。HQ 摄像机的演示如下。
 
-<img src="/img/accessories/camera/FILTER_ON_small.jpg" alt="小滤镜" width="65%" />
+<img src="/img/accessories/camera/FILTER_ON_small.jpg" alt="High Quality Camera 正面，显示红外（IR）滤光片后面的传感器" width="65%" />
 
 :::important
 为保护传感器免受空气影响，请确保在清洁无尘的环境中操作。
 :::
 
 1. 拧下主电路板底部的两个 1.5 毫米六角锁匙。小心不要让垫圈滚落。
-<img src="/img/accessories/camera/SCREW_REMOVED_small.jpg" alt="拆下小螺钉" width="65%" />
+<img src="/img/accessories/camera/SCREW_REMOVED_small.jpg" alt="螺丝刀正在从 High Quality Camera 电路板底面拆下一颗六角锁定螺钉" width="65%" />
 
 2. 外壳与PCB之间有一层略带粘性的垫片，需要施加一定力才能分离。可尝试用异丙醇或热源（约20-30°C）软化粘合剂。
 3. 当粘合剂松动后，将电路板抬起并平放于极其洁净的表面，确保传感器不接触该表面。
-<img src="/img/accessories/camera/FLATLAY_small.jpg" alt="平放" width="65%" />
+<img src="/img/accessories/camera/FLATLAY_small.jpg" alt="电路板与镜头座外壳分离，旁边摆放着螺钉和垫圈" width="65%" />
 
 4. 镜头朝上，将卡口放在平坦的表面上。
-<img src="/img/accessories/camera/SOLVENT_small.jpg" alt="溶剂" width="65%" />
+<img src="/img/accessories/camera/SOLVENT_small.jpg" alt="镜头座外壳平放在桌面上，方形开口中可见红外滤光片" width="65%" />
 
 5. 为了最大限度地降低滤镜破裂的风险，请使用笔头或类似的软塑料物品，仅在玻璃与铝材连接的最边缘向下按压滤镜。胶水会断裂，滤镜就会从镜头支架上脱落。
-<img src="/img/accessories/camera/REMOVE_FILTER_small.jpg" alt="取下滤镜" width="65%" />
+<img src="/img/accessories/camera/REMOVE_FILTER_small.jpg" alt="指尖按压红外滤光片边缘，将其从镜头座中推出" width="65%" />
 
 6. 鉴于更换镜头会暴露传感器，此时您可以粘贴一个透明滤镜（例如 OHP 塑料），以尽量减少灰尘进入传感器腔的机会。
 7. 更换电路板上的主外壳。确保将外壳与电路板上的垫圈重新对齐。
 8. 先戴上尼龙垫圈，以防损坏电路板。
 9. 然后装上钢垫圈，以防止损坏尼龙垫圈。拧下两个六角锁匙。只要垫圈安装顺序正确，就不需要拧得很紧。
-<img src="/img/accessories/camera/FILTER_OFF_small.jpg" alt="关闭滤镜" width="65%" />
+<img src="/img/accessories/camera/FILTER_OFF_small.jpg" alt="重新组装后的 High Quality Camera，已移除红外滤光片，露出传感器" width="65%" />
 
 :::note[注意]
 要将滤镜粘回原位并使设备恢复正常光学照摄像头功能可能会很困难，甚至不可能。
@@ -152,6 +158,8 @@ I2C总线（SCL和SDA）在树莓派主板上被上拉至3.3V。
 GPIO引脚的功能与方向取决于具体使用的摄像头模块。通常`CAM_IO0`作为高电平有效电源使能引脚。部分产品未配备`CAM_IO1`引脚。
 
 
+*15 针摄像头连接器引脚图*
+
 | 引脚 | 名称 | 描述 | 方向/类型 |
 | -- | -- | -- | -- |
 | 1 | GND | - | 接地 |
@@ -183,6 +191,8 @@ I2C总线（SCL和SDA）在树莓派主板上被上拉至3.3V。
 
 GPIO引脚的功能与方向取决于具体使用的摄像头模块。通常`CAM_IO0`作为高电平有效电源使能引脚。部分产品未配备`CAM_IO1`引脚。
 
+
+*22 针摄像头连接器引脚图*
 
 | 引脚 | 名称 | 描述 | 方向/类型 |
 | -- | -- | -- | -- |

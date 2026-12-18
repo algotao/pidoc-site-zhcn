@@ -5,7 +5,7 @@ title_meta: 在树莓派计算模块(CM)进行烧录、连接与启用外设
 description: 深入探索树莓派计算模块（CM）硬件系列，从CM1到最新的CM5，了解各型号的技术规格、内存配置、eMMC存储选项及专用IO板设计。本文详细介绍了CM5、CM4、CM4S、CM3+、CM1和CM0等计算模块的特点，以及与之配套的IO板、外壳、天线和散热器等配件，为工业和商业应用提供全面的硬件解决方案。
 keywords: [树莓派计算模块, CM5, CM4, CM4S, CM3+, CM1, CM0, eMMC存储, IO板, 外设连接, 树莓派硬件, 工业应用]
 last_update:
-  date: 2026-12-05
+  date: 2026-12-18
 ---
 import Normal from "../_normal.mdx";
 import Tabs from '@theme/Tabs';
@@ -42,6 +42,8 @@ import TabItem from '@theme/TabItem';
 
 下表按时间倒序汇总了树莓派计算模块，列出其SoC、GPU、CPU及外形规格以便快速参考。有关各型号的详细信息（包括内存和存储选项），请参阅本页后续专属章节。
 
+
+*树莓派计算模块型号*
 
 | 型号 | 基于 | SoC | GPU | CPU | 外形规格 |
 | -- | -- | -- | -- | -- | -- |
@@ -184,6 +186,8 @@ CM5采用与**CM4**相同的规格，提供超越标准树莓派主板的输入/
 
 并非所有IO板均兼容所有计算模块型号。下表按时间倒序汇总了树莓派计算模块IO板，列出其兼容的计算模块（含精简版）、电源输入及尺寸。有关各板卡的详细信息（包括可用接口），请参阅本页后续专属章节。
 
+
+*计算模块 IO 板兼容性*
 
 | IO板卡 | 兼容CM型号 | 电源输入 | 尺寸 |
 | -- | -- | -- | -- |
@@ -969,6 +973,9 @@ dtparam=cam1_reg
 
 8. 在 `/boot/firmware/config.txt` 中添加适当的指令，为您的摄像头型号手动配置驱动程序：
 
+*CAM1 摄像头驱动指令*
+
+
 | 摄像头型号 | 指令 |
 | -- | -- |
 | 摄像头模块 1 | `dtoverlay=ov5647` |
@@ -1013,6 +1020,9 @@ rpicam-hello --list-cameras
 dtparam=cam0_reg
 ```
 9. 在 `/boot/firmware/config.txt` 中添加适当的指令，为您的摄像头型号手动配置驱动程序：
+
+*CAM0 摄像头驱动指令*
+
 
 | 摄像头型号 | 指令 |
 | -- | -- |
@@ -1070,6 +1080,9 @@ rpicam-hello --camera 1
 
 下表列出了各 Compute Module IO 板用于摄像头 I2C 的 GPIO 引脚：
 
+*各 IO 板的摄像头 I2C GPIO 引脚*
+
+
 | IO 板 | CAM1（CM5IO 上为 **CAM/DISP1**） | CAM0（CM5IO 上为 **CAM/DISP0**） |
 | -- | -- | -- |
 | CM5IO | GPIO 0 和 1 (`i2c-0`)，经 **J6** 引出 | GPIO 38 和 39 (`i2c-10`) |
@@ -1088,6 +1101,9 @@ dtoverlay=cm-swap-i2c0
 CM5 不需要此覆盖，因为每个 **CAM/DISP** 连接器都有各自的 I2C 控制器。
 
 CM1、CM3、CM3+、CM4S、CM4 和 CM5 的自定义载板可能使用其它引脚分配。请查阅您的电路板文档，并根据您的布局使用以下覆盖：
+
+*自定义载板的 I2C 引脚覆盖设置*
+
 
 | 交换 | 覆盖 |
 | -- | -- |

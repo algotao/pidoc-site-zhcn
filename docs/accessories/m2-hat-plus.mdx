@@ -4,7 +4,7 @@ draft: false
 description: 树莓派M.2 HAT+是一款专为Raspberry Pi 5设计的扩展板，通过M.2 M Key接口将NVMe硬盘和其他PCIe配件连接到树莓派的PCIe接口。它支持2230或2242外形尺寸的设备，提供单通道PCIe 2.0接口，峰值传输速率达500 MB/s，并可为连接的M.2设备提供高达3A的电流。M.2 HAT+符合Raspberry Pi HAT+规范，支持自动检测连接的设备，并配备电源和活动LED指示灯。安装过程简便，需配合Raspberry Pi 5机箱使用，兼容主动散热器。此外，用户可通过M.2 HAT+实现从NVMe驱动器启动，并启用PCIe Gen 3速度（需注意稳定性）。
 keywords: [树莓派M.2 HAT+, NVMe硬盘, PCIe配件, Raspberry Pi 5, M.2 M Key接口, 单通道PCIe 2.0, 2230/2242外形尺寸, 3A电流, HAT+规范, 自动检测, 电源LED指示灯, 安装指南, NVMe启动, PCIe Gen 3速度]
 last_update: 
-  date: 2026-12-05
+  date: 2026-12-18
 ---
 import Normal from "../_normal.mdx";
 
@@ -14,10 +14,10 @@ import Normal from "../_normal.mdx";
 <div class="container">
   <div class="row">
     <div class="col col--4">
-       <img src="/img/accessories/m2-hat-plus/m2-hat-plus.jpg" alt="树莓派 M.2 HAT+" width="100%" /> <br />*树莓派 M.2 HAT+(标准版)*
+       <img src="/img/accessories/m2-hat-plus/m2-hat-plus.jpg" alt="M.2 HAT+ 通过垫片安装在 Raspberry Pi 5 上并连接 PCIe 排线" width="100%" /> <br />*树莓派 M.2 HAT+(标准版)*
     </div>
     <div class="col col--4">
-       <img src="/img/accessories/m2-hat-plus/m2-hat-plus-compact-with-case.jpg" alt="树莓派 M.2 HAT+" width="100%" /> <br />*树莓派 M.2 HAT+ Compact(紧凑版)*
+       <img src="/img/accessories/m2-hat-plus/m2-hat-plus-compact-with-case.jpg" alt="装有 M.2 固态硬盘的 M.2 HAT+ Compact 安装在 Raspberry Pi 机箱内的 Raspberry Pi 5 上方" width="100%" /> <br />*树莓派 M.2 HAT+ Compact(紧凑版)*
     </div>
   </div>
 </div>
@@ -65,31 +65,20 @@ M.2 HAT+ 另含 16 毫米 GPIO 堆叠接头；M.2 HAT+ Compact 不包含此组�
 
 ## 前置准备
 
-1. 确保 Raspberry Pi 运行最新软件。运行以下命令更新：
+1. 确保您的 Raspberry Pi 软件和固件都是最新的。运行以下命令更新 Raspberry Pi OS 和引导加载程序，然后重启：
 ```sh
 sudo apt update && sudo apt full-upgrade
-```
-
-2. 接下来，[确保你的 Raspberry Pi 固件是最新的](../computers/raspberry-pi.mdx#bootloader_reset)。运行以下命令查看运行的固件：
-```sh
-sudo rpi-eeprom-update
-```
-
-如果看到 2023 年 12 月 6 日或更晚的日期，请继续下一步。如果看到的日期早于 2023 年 12 月 6 日，运行以下命令打开 Raspberry Pi 配置 CLI：
-```sh
-sudo raspi-config
-```
-
-在 "Advanced Options">"Bootloader Version"下，选择 "Latest"。然后用`Finish`或*Escape*键退出`raspi-config`。
-
-运行以下命令将固件更新到最新版本：
-```sh
 sudo rpi-eeprom-update -a
+sudo reboot
 ```
 
-然后，使用 `sudo reboot` 重新启动。
+更多信息请参阅[更新软件](../computers/os.mdx#update-software)和[更新引导加载程序配置](../computers/raspberry-pi.mdx#更新-bootloader)。
 
-3. 开始安装前，断开 Raspberry Pi 的电源。
+:::tip
+您也可以使用 Raspberry Pi Imager 安装带有默认配置的最新引导加载程序。更多信息请参阅[重置树莓派引导加载程序](../computers/raspberry-pi.mdx#bootloader_reset)。
+:::
+
+2. 开始安装前，断开 Raspberry Pi 的电源。
 
 ## 安装 M.2 HAT+
 
@@ -98,7 +87,7 @@ sudo rpi-eeprom-update -a
 ### 安装主动冷却器
 
 1. M.2 HAT+ 与 Raspberry Pi 5 主动冷却器兼容。如果您有主动冷却器，请在安装 M.2 HAT+ 之前安装。
-<img src="/img/accessories/m2-hat-plus/m2-hat-plus-installation-01.png" alt="主动冷却器" width="60%" />
+<img src="/img/accessories/m2-hat-plus/m2-hat-plus-installation-01.png" alt="Active Cooler 安装在 Raspberry Pi 5 上，风扇排线已插入风扇插槽" width="60%" />
 
 ### 安装固定硬件
 
@@ -108,29 +97,29 @@ sudo rpi-eeprom-update -a
 
 3. 断开M.2 HAT+上的排线连接。将排线另一端插入树莓派的PCIe接口。双手同时抬起排线固定架两侧，将排线插入时确保铜质触点朝向USB接口方向。待排线完全均匀插入PCIe接口后，双手按压固定架两侧，使排线牢固就位。
 
-<img src="/img/accessories/m2-hat-plus/m2-hat-plus-installation-02.png" alt="安装连接件" width="60%" />
+<img src="/img/accessories/m2-hat-plus/m2-hat-plus-installation-02.png" alt="四个垫片、螺钉、GPIO 堆叠排针和 PCIe 排线安装到 Raspberry Pi 5 的分解图" width="60%" />
 
 ### 安装板卡
 
 1. 将M.2 HAT+置于垫片上方，并使用剩余螺丝将其固定到位。
-<img src="/img/accessories/m2-hat-plus/m2-hat-plus-installation-03.png" alt="安装板卡" width="60%" />
+<img src="/img/accessories/m2-hat-plus/m2-hat-plus-installation-03.png" alt="M.2 HAT+ 放到垫片上并用四颗螺钉固定" width="60%" />
 
 2. 将排线插入M.2 HAT+的插槽中。
 
 从两侧抬起排线固定架，将排线插入时确保铜质触点朝上。待排线完全均匀地插入接口后，从两侧按下固定架，使排线牢固就位。
 
-<img src="/img/accessories/m2-hat-plus/m2-hat-plus-installation-04.png" alt="安装板卡" width="60%" />
+<img src="/img/accessories/m2-hat-plus/m2-hat-plus-installation-04.png" alt="PCIe 排线插入 M.2 HAT+ 上的连接器" width="60%" />
 
 ### 安装M.2硬盘
 
 1. 逆时针旋转螺钉，卸下硬盘连接螺钉。将 M.2 固态硬盘插入 M.2 Key 连接器，以略微向上的角度将硬盘滑入插槽。不要强行将硬盘插入插槽：应轻轻滑入。
-<img src="/img/accessories/m2-hat-plus/m2-hat-plus-installation-05.png" alt="固定到位" width="60%" />
+<img src="/img/accessories/m2-hat-plus/m2-hat-plus-installation-05.png" alt="硬盘固定螺钉已拧下取下，M.2 硬盘正以一定角度滑入 M.2 HAT+ 插槽" width="60%" />
 
 2. 将硬盘连接螺丝上的凹槽推入 M.2 硬盘末端的插槽。将硬盘平放在 M.2 HAT+ 上，然后顺时针旋转固态硬盘固定螺丝，直到固态硬盘感觉稳固为止。不要过度拧紧螺丝。
-<img src="/img/accessories/m2-hat-plus/m2-hat-plus-installation-06.png" alt="固定到位" width="60%" />
+<img src="/img/accessories/m2-hat-plus/m2-hat-plus-installation-06.png" alt="硬盘固定螺钉已顺时针拧紧，插图显示螺钉卡口将硬盘压平固定在 HAT 上" width="60%" />
 
 3. 恭喜，您已成功安装 M.2 HAT+。
-<img src="/img/accessories/m2-hat-plus/m2-hat-plus-installation-07.png" alt="完成 M.2 HAT安装" width="60%" />
+<img src="/img/accessories/m2-hat-plus/m2-hat-plus-installation-07.png" alt="安装完成：装有 M.2 硬盘的 M.2 HAT+ 安装在 Raspberry Pi 5 上" width="60%" />
 *已安装M.2 HAT+*
 
 ## 安装 M.2 HAT+ Compact
@@ -140,29 +129,29 @@ sudo rpi-eeprom-update -a
 ### 安装固定硬件
 
 1. 使用随附螺丝安装垫片。
-<img src="/img/accessories/m2-hat-plus/m2-hat-plus-compact-installation-02.png" alt="安装固定硬件" width="60%" />
+<img src="/img/accessories/m2-hat-plus/m2-hat-plus-compact-installation-02.png" alt="正在将三个垫片和螺钉安装到 Raspberry Pi 5 的安装孔上" width="60%" />
 
 ### 安装板卡
 
 1. 将M.2 HAT+ Compact置于垫片上方，使用剩余螺丝固定到位。
-<img src="/img/accessories/m2-hat-plus/m2-hat-plus-compact-installation-03.png" alt="安装板卡" width="60%" />
+<img src="/img/accessories/m2-hat-plus/m2-hat-plus-compact-installation-03.png" alt="已连接排线的 M.2 HAT+ Compact 放到垫片上并用三颗螺钉固定" width="60%" />
 
 2. 将排线插入树莓派的PCIe接口。
 
 双手同时抬起排线固定架，将排线铜触点朝向USB接口方向插入。待排线完全均匀插入PCIe接口后，双手按压固定架两侧，使排线牢固就位。
-<img src="/img/accessories/m2-hat-plus/m2-hat-plus-compact-installation-04.png" alt="安装板卡" width="60%" />
+<img src="/img/accessories/m2-hat-plus/m2-hat-plus-compact-installation-04.png" alt="M.2 HAT+ Compact 的排线正插入 Raspberry Pi 5 的 PCIe 连接器" width="60%" />
 
 ### 安装M.2硬盘
 
 1. 逆时针旋转拆卸硬盘固定螺丝。将 M.2 固态硬盘插入 M.2 键位边缘接口，以微向上角度滑入插槽。切勿强行插入：硬盘应能顺畅滑入。
-<img src="/img/accessories/m2-hat-plus/m2-hat-plus-compact-installation-05.png" alt="安装 M.2 硬盘" width="60%" />
+<img src="/img/accessories/m2-hat-plus/m2-hat-plus-compact-installation-05.png" alt="硬盘固定螺钉已拧下取下，M.2 固态硬盘正以一定角度滑入 M.2 HAT+ Compact 插槽" width="60%" />
 
 2. 将驱动器固定螺钉上的凹槽推入M.2驱动器末端的插槽。将驱动器平整地压在M.2 HAT+ Compact上，顺时针旋转SSD固定螺钉直至SSD稳固，切勿过度拧紧螺钉。
-<img src="/img/accessories/m2-hat-plus/m2-hat-plus-compact-installation-06.png" alt="安装 M.2 硬盘" width="60%" />
+<img src="/img/accessories/m2-hat-plus/m2-hat-plus-compact-installation-06.png" alt="硬盘固定螺钉已顺时针拧紧，插图显示螺钉卡口将 M.2 固态硬盘压平固定在 M.2 HAT+ Compact 上" width="60%" />
 
 恭喜您已成功安装M.2 HAT+ Compact。
 
-<img src="/img/accessories/m2-hat-plus/m2-hat-plus-compact-installation-07.png" alt="已安装M.2 HAT+ Compact" width="60%" />
+<img src="/img/accessories/m2-hat-plus/m2-hat-plus-compact-installation-07.png" alt="安装完成：装有 M.2 固态硬盘的 M.2 HAT+ Compact 安装在 Raspberry Pi 5 上" width="60%" />
 *已安装M.2 HAT+ Compact*
 
 ## 启动树莓派

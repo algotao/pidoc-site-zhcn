@@ -3,6 +3,8 @@ sidebar_position: 1
 draft: false
 description: 本文介绍了如何创建Raspberry Pi ID以及启用双因素身份验证(2FA)的过程。创建Raspberry Pi ID是使用Raspberry Pi服务的先决条件，用户需要提供电子邮件和密码，并通过验证电子邮件来完成账户创建。启用2FA可以增加账户的安全性，本文详细指导了如何使用智能手机上的2FA应用程序，如Authy或Google Authenticator，来生成基于时间的一次性密码(TOTP)，并通过扫描二维码将2FA应用程序与Raspberry Pi ID关联起来。同时，文章也提到了如何安全保存恢复密码，以防丢失手机或2FA应用程序时能够绕过2FA验证。
 keywords: [Raspberry Pi ID, 创建账户, 双因素身份验证, 2FA, TOTP, 安全验证, 智能手机, Authy, Google Authenticator, 恢复密码, Raspberry Pi服务]
+last_update:
+  date: 2026-12-18
 ---
 import Normal from "../_normal.mdx";
 
@@ -15,16 +17,16 @@ import Normal from "../_normal.mdx";
 在浏览器中，导航至 [id.raspberrypi.com](https://id.raspberrypi.com)。
 
 输入电子邮件和密码。点击**Sign up**按钮创建账户。
-<img src="/img/services/id/create_account_identity.png" alt="创建ID" width="80%" />
+<img src="/img/services/id/create_account_identity.png" alt="Raspberry Pi ID 注册表单，包含邮箱、密码和确认密码字段" width="80%" />
 
 创建账户后，您将收到一封验证电子邮件。
 
-<img src="/img/services/id/verify_identity.png" alt="验证身份" width="80%" />
+<img src="/img/services/id/verify_identity.png" alt="带有“Verify email”按钮的验证邮件，以及旁边要求验证邮箱的 Raspberry Pi ID 页面" width="80%" />
 
 
 点击电子邮件中的**Verify Email**按钮，验证您的电子邮件地址并完成账户创建。
 
-<img src="/img/services/id/signed_in_identity.png" alt="验证完成" width="80%" />
+<img src="/img/services/id/signed_in_identity.png" alt="Raspberry Pi ID 个人资料页面，确认邮箱已验证且账户已登录" width="80%" />
 
 创建 Raspberry Pi ID 后，您可以使用 **Sign in with Raspberry Pi ID** 按钮登录 Raspberry Pi 服务。
 
@@ -47,7 +49,7 @@ Raspberry Pi ID 支持 macOS 和 iOS iCloud Keychain 集成。在 Mac 或 iPhone
 ### 启用 2FA
 
 要启用 2FA，请在登录 [Raspberry Pi ID](https://id.raspberrypi.com) 时点击**双因素验证**选项。
-<img src="/img/services/id/enable_2fa.png" alt="启用双因素验证" width="80%" />
+<img src="/img/services/id/enable_2fa.png" alt="Raspberry Pi ID 双因素认证页面，显示二维码和六位验证码输入框" width="80%" />
 
 打开手机上的 2FA 应用程序。用 2FA 应用程序扫描 Raspberry Pi ID 提供的二维码，开始生成令牌。
 
@@ -55,13 +57,13 @@ Raspberry Pi ID 支持 macOS 和 iOS iCloud Keychain 集成。在 Mac 或 iPhone
 请参阅 2FA 应用程序的文档，了解如何扫描二维码生成令牌。
 :::
 
-<img src="/img/services/id/authenticate.png" alt="输入验证码" width="80%" />
+<img src="/img/services/id/authenticate.png" alt="手机上的身份验证器应用显示六位验证码，并在 Raspberry Pi ID 双因素认证页面中输入" width="80%" />
 
 输入由 2FA 应用程序生成的六位数 TOTP，用 Raspberry Pi ID 注册 2FA 应用程序。
 
 此时会出现一个包含恢复密码的确认屏幕。将恢复密码保存在安全的地方。**如果丢失了手机和 2FA 应用程序，**这是绕过 2FA 的唯一方法。
 
-<img src="/img/services/id/totp_enabled.png" alt="双因素验证已启用" width="80%" />
+<img src="/img/services/id/totp_enabled.png" alt="双因素认证启用确认页面，显示恢复码和“Copy to clipboard”按钮" width="80%" />
 
 您现在已经将 Raspberry Pi ID 配置为需要 2FA。从现在起，登录需要使用手机上的 2FA 应用程序生成的 TOTP。
 

@@ -4,7 +4,7 @@ draft: false
 description: 树莓派Build HAT是一款专为乐高®教育设计的附加板，通过40引脚GPIO接口与树莓派连接，支持控制SPIKE™系列乐高® Technic™电机和传感器（如距离、颜色、力传感器及多尺寸编码电机）。它兼容所有40引脚GPIO树莓派（包括Zero系列和键盘系列设备），需外接8V电源驱动电机，并提供Python和.NET两种编程库。Build HAT板载RP2040微控制器管理底层控制，支持即插即用，简化乐高®机械结构的编程与交互，适用于STEM教育、机器人开发等场景。
 keywords: [树莓派Build HAT, 乐高® Technic™, 乐高® SPIKE™, 电机控制, 传感器, Python库, .NET框架, RP2040微控制器, 40引脚GPIO, 乐高®教育, STEM教育, 机器人开发]
 last_update: 
-  date: 2026-09-04
+  date: 2026-12-18
 ---
 import Normal from "../_normal.mdx";
 
@@ -18,7 +18,7 @@ import Normal from "../_normal.mdx";
 Raspberry Pi Build HAT目前尚未获得树莓派操作系统*Trixie*的支持。若需使用Build HAT，请暂时安装或继续使用树莓派操作系统*Bookworm*。
 :::
 
-<img src="/img/accessories/build-hat/build-hat.jpg" width="80%" alt="Build HAT" />
+<img src="/img/accessories/build-hat/build-hat.jpg" width="80%" alt="Build HAT，带有四个 LEGO Technic 设备端口和一个圆筒形电源插孔" />
 
 :::note[注意]
 支持设备的完整列表请参阅 [设备兼容性](#设备兼容性) 部分。
@@ -30,7 +30,7 @@ Build HAT 适用于所有带有 40 引脚 GPIO 接头的 Raspberry Pi 计算机�
 
 树莓派Build HAT 电源（PSU）[可单独购买](https://raspberrypi.com/products/build-hat-power-supply)，设计用于为 Build HAT 和树莓派计算机以及所有连接的乐高® Technic™ 设备供电。
 
-<img src="/img/accessories/build-hat/psu.jpg" width="80%" alt="电源" />
+<img src="/img/accessories/build-hat/psu.jpg" width="80%" alt="Build HAT 电源，带圆筒连接线和四个可更换的国际插头适配器" />
 
 乐高®教育 SPIKE™ Prime 45678 套装和 SPIKE™ Prime 45681 扩展套装（可从乐高®教育经销商处单独购买）包含一系列由 Build HAT 支持的有用元素。
 
@@ -62,9 +62,12 @@ Build HAT 无法为键盘系列设备供电，因为它们不支持通过 GPIO �
 ### 访问GPIO引脚
 如果要访问树莓派的 GPIO 引脚，可以添加一个可选的高针座，并使用 15 毫米垫片。
 
-<img src="/img/accessories/build-hat/tall-headers.jpg" width="80%" alt="高针座" />
+<img src="/img/accessories/build-hat/tall-headers.jpg" width="80%" alt="Build HAT 安装在加高排针上，跳线从外露的 GPIO 引脚连到面包板和 LED" />
 
 以下引脚由 Build HAT 本身使用，你不应该连接任何东西到它们。
+
+*Build HAT 使用的 GPIO 引脚*
+
 
 | GPIO | 使用 | 状态 |
 | -- | -- | -- |
@@ -87,23 +90,23 @@ Build HAT 无法为键盘系列设备供电，因为它们不支持通过 GPIO �
 #### 无显示器使用树莓派
 如果无显示器运行树莓派并使用 `raspi-config`，请从第一个菜单中选择 `Interface Options`(接口选项)。
 
-<img src="/img/accessories/build-hat/raspi-config-1.png" width="70%" alt="raspi config 1" />
+<img src="/img/accessories/build-hat/raspi-config-1.png" width="70%" alt="raspi-config 主菜单，已选中 Interface Options" />
 
 然后选择 `Serial Port`(串行端口)。
 
-<img src="/img/accessories/build-hat/raspi-config-2.png" width="70%" alt="raspi config 2" />
+<img src="/img/accessories/build-hat/raspi-config-2.png" width="70%" alt="raspi-config 的 Interface Options 菜单，已选中 Serial Port" />
 
 禁用串行控制台，选择 `No`(否)：
 
-<img src="/img/accessories/build-hat/raspi-config-3.png" width="70%" alt="raspi config 3" />
+<img src="/img/accessories/build-hat/raspi-config-3.png" width="70%" alt="raspi-config 提示是否通过串口启用登录 shell，已选择 No" />
 
 启用串行端口硬件，选择 `Yes`(是)。
 
-<img src="/img/accessories/build-hat/raspi-config-4.png" width="70%" alt="raspi config 4" />
+<img src="/img/accessories/build-hat/raspi-config-4.png" width="70%" alt="raspi-config 提示是否启用串口硬件，已选择 Yes" />
 
 最终设置应如下所示，并选择 `Ok`。
 
-<img src="/img/accessories/build-hat/raspi-config-5.png" width="70%" alt="raspi config 5" />
+<img src="/img/accessories/build-hat/raspi-config-5.png" width="70%" alt="raspi-config 确认界面：串口登录 shell 已禁用，串口接口已启用" />
 
 如果有任何更改，此时需要重新启动。
 
@@ -721,6 +724,9 @@ Build HAT 库支持 SPIKE™ 产品组合中包含的所有 乐高® Technic™ 
 包含 Maker Plate 的 SPIKE™ Prime 扩展套装的产品代码为 45681。原始扩展套件的产品代码是 45680，不包括制作板。
 :::
 
+*Build HAT 支持的 LEGO® Technic™ 设备*
+
+
 | 描述 | 颜色 | LEGO 项目编号 | FW支持 | Python支持 | Alt 编号 | BrickLink | 可用 | 套装编号 | 分类 | 型号 | 设备ID |
 | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- |
 | 大角度电机 | 白色/青色 | 45602 | 是 | 是 | 45602 | [链接](https://www.bricklink.com/v2/catalog/catalogitem.page?P=54675c01) | SPIKE Prime 套件，SPIKE Prime 扩展套件 | 45678, 45680 | 电机 | 主动 | 31 |
@@ -744,6 +750,6 @@ Build HAT 库支持 SPIKE™ 产品组合中包含的所有 乐高® Technic™ 
 ## 机械制图
 树莓派 Build HAT 的机械图纸。
 
-<img src="/img/accessories/build-hat/mech-build-hat.png" width="80%" alt="Build HAT 机械图" />
+<img src="/img/accessories/build-hat/mech-build-hat.png" width="80%" alt="Build HAT 机械图：65 mm × 56.5 mm 电路板，安装孔直径 2.75 mm，距边缘 3.5 mm" />
 
 <Normal />

@@ -5,7 +5,7 @@ title_meta: 带键盘的树莓派电脑
 description: 树莓派键盘电脑集成完整PC于键盘中，有400/500/500+三款型号，搭载树莓派SoC，支持4K显示、多任务处理与机械键盘定制（500+），可选配M.2 SSD扩展，套装丰富，适合入门与进阶用户。
 keywords: [树莓派, Raspberry Pi, Keyboard, 400, 500, 500+]
 last_update: 
-  date: 2026-12-05
+  date: 2026-12-18
 ---
 
 import Normal from "../_normal.mdx";
@@ -75,7 +75,7 @@ import Normal from "../_normal.mdx";
 
 树莓派400 键盘电脑于 2020 年发布，基于树莓派4（4 GB 内存）。
 
-<img src="/img/computers/keyboard-computers/rpi400.jpg" alt="树莓派400" width="100%" />
+<img src="/img/computers/keyboard-computers/rpi400.jpg" alt="Raspberry Pi 400 键盘电脑" width="100%" />
 *树莓派400*
 
 树莓派400套装包含以下内容：
@@ -91,7 +91,7 @@ import Normal from "../_normal.mdx";
 
 树莓派500 键盘电脑于 2024 年发布，基于树莓派5（8 GB 内存）。
 
-<img src="/img/computers/keyboard-computers/rpi500.png" alt="树莓派500" width="100%" />
+<img src="/img/computers/keyboard-computers/rpi500.png" alt="Raspberry Pi 500 键盘电脑" width="100%" />
 *树莓派500*
 
 树莓派500套装包含以下内容：
@@ -107,7 +107,7 @@ import Normal from "../_normal.mdx";
 
 树莓派500+ 键盘电脑于 2025 年发布，基于树莓派5（16 GB 内存）。
 
-<img src="/img/computers/keyboard-computers/rpi500plus.png" alt="树莓派500+" width="100%" />
+<img src="/img/computers/keyboard-computers/rpi500plus.png" alt="Raspberry Pi 500+ 键盘电脑" width="100%" />
 *树莓派500+*
 
 树莓派500+套装包含以下内容：
@@ -310,6 +310,9 @@ Raspberry Pi 500+支持其他RGB背光预设，由[Vial QMK固件](https://githu
 
 树莓派500+内置七种预设模式，即存储在键盘中的背光配置文件。向前循环切换预设请按键盘上的**Fn** + **F4**；向后循环切换请按键盘上的**Fn** + **Shift** + **F4**。
 
+*Raspberry Pi 500+ 背光预设*
+
+
 |  | 预设名称 | 描述 |
 | -- | -- | -- |
 | 0 | 关闭 | 默认预设，仅点亮电源键、启动动画和大写锁定指示灯。 |
@@ -358,6 +361,9 @@ Raspberry Pi 500+支持其他RGB背光预设，由[Vial QMK固件](https://githu
 
 在自定义键盘灯光或重新映射按键前，请酌情使用以下命令查看键盘计算机的当前状态：
 
+*查看键盘信息的命令*
+
+
 | 命令 | 说明 |
 | -- | -- |
 | `rpi-keyboard-config info --ascii` | 查看键盘型号、锁定状态和布局图。若无需布局图，请从命令中移除 `--ascii` 参数。 |
@@ -388,6 +394,9 @@ Raspberry Pi 500+支持其他RGB背光预设，由[Vial QMK固件](https://githu
 
 使用以下命令选择、应用并查看键盘的临时效果：
 
+*选择并应用灯光效果的命令*
+
+
 | 命令 | 描述 |
 | -- | -- |
 | `rpi-keyboard-config list-effects` | 列出可用灯光效果。 |
@@ -405,6 +414,9 @@ rpi-keyboard-config effect "Cycle Spiral" --speed 42
 #### 查看预设
 
 可通过配置软件查看当前预设状态、切换预设或查看详细信息。每个预设拥有0至6之间的索引号，代表七个可用槽位。
+
+*查看和切换预设的命令*
+
 
 | 命令 | 描述 | 示例（假设使用默认预设） |
 | -- | -- | -- |
@@ -443,6 +455,9 @@ rpi-keyboard-config preset set 3 "Rainbow Beacon" --speed 140 --startup-animatio
 
 将`name_of_animation`替换为以下五种启动动画之一：
 
+*启动动画*
+
+
 | 启动动画名称 | 描述 |
 | -- | -- |
 | `START_ANIM_NONE` | 无启动动画 |
@@ -472,6 +487,9 @@ rpi-keyboard-config preset set 3 --startup-animation "START_ANIM_W_FADE_SAT"
 
 色调与亮度均采用0至255的数值范围管理。通过在`rpi-keyboard-config`命令中添加`hue`和`brightness`参数，可查看并设置树莓派500+的色调与亮度。
 
+*查看和设置全局色调与亮度的命令*
+
+
 | 命令 | 说明 |
 | -- | -- |
 | `rpi-keyboard-config hue` | 显示树莓派500+当前全局色调（颜色） |
@@ -491,6 +509,9 @@ rpi-keyboard-config preset set 3 --startup-animation "START_ANIM_W_FADE_SAT"
 若未通过前述方式应用`direct`效果，执行任何单个LED自定义操作时该效果将自动临时生效。
 
 下表列出设置LED颜色（全局或单个LED）、保存及加载LED配置的命令。
+
+*设置、保存和加载 LED 颜色的命令*
+
 
 | 命令 | 描述 |
 | -- | -- |

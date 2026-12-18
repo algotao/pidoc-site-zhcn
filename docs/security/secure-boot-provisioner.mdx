@@ -6,7 +6,7 @@ draft: false
 description: "使用树莓派安全启动配置工具 (Secure Boot Provisioner, rpi-sb-provisioner) 自动配置安全启动和磁盘加密，支持批量部署多台设备。"
 keywords: [安全启动, Secure Boot Provisioner, rpi-sb-provisioner, 磁盘加密, LUKS, OTP, RSA, 启动配置, CM5, CM4, RPIBOOT]
 last_update:
-  date: 2026-10-11
+  date: 2026-12-18
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -277,7 +277,7 @@ RPIBOOT 模式是 USB 设备模式的工程标签，它使配置服务器能够�
 
 在 Compute Module IO (CMIO) Board 的顶部，使用跳线连接两个 `disable eMMC Boot` 引脚（位于 12 针排针的最左侧）。这将 Compute Module 置于 RPIBOOT 模式，允许您从配置服务器将自定义操作系统镜像配置到 eMMC 中。
 
-![跳线位置，用于将 Compute Module IO Board 置于 RPIBOOT 模式](/img/security/cmio-jumpwire.png)
+![跳线连接 IO 板顶部 12 针排针最左侧的两个引脚](/img/security/cmio-jumpwire.png)
 
 ##### 步骤 3. 将配置服务器连接到 IO Board
 
@@ -288,7 +288,7 @@ RPIBOOT 模式是 USB 设备模式的工程标签，它使配置服务器能够�
 
 作为示例，下图显示了一个正确连接的配置设置，其中树莓派 5（左侧）作为配置服务器连接到通过 CM4IO 连接的 CM4（右侧）。图中的红色线将配置服务器连接到 CMIO Board；图中的灰色线提供电源。
 
-![树莓派 5 配置服务器（左）连接到 Compute Module 4（右）](/img/security/connected-cm.png)
+![Raspberry Pi 5 通过 USB 连接到 IO 板上的 Compute Module 4，跳线已装好且电源已连接](/img/security/connected-cm.png)
 
 ##### 步骤 4. 监控配置过程
 

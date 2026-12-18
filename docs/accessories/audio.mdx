@@ -4,7 +4,7 @@ draft: false
 description: 树莓派音频板（Raspberry Pi Audio HAT）提供四种高保真音频解决方案，适配40引脚GPIO的树莓派设备。包括DAC PRO（支持192kHz全高清音频与平衡输出）、DAC+（24位192kHz音频）、DigiAMP+（35W功率放大，需外接电源）及Codec Zero（96kHz音频，集成麦克风，适合小型项目）。功能涵盖线路/平衡输出、扬声器驱动、耳机放大、辅助输入输出及麦克风接口。支持即插即用配置，可通过EEPROM自动识别，或手动修改config.txt优化兼容性。提供详细接线指南、软件设置（如AlsaMixer、MPD音量控制）及项目案例（如编程玩具聊天盒）。适用于HiFi音响、智能音箱、对讲机等场景。
 keywords: [树莓派音频板, Raspberry Pi HAT, DAC PRO, DAC+, DigiAMP+, Codec Zero, 高保真音频, 192kHz音频, 平衡输出, 耳机放大器, 立体声扬声器, 辅助输入输出, 麦克风接口, EEPROM配置, AlsaMixer, MPD音量控制, HiFi音响, 智能音箱, 树莓派项目]
 last_update: 
-  date: 2026-10-11
+  date: 2026-12-18
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -17,6 +17,8 @@ import Normal from "../_normal.mdx";
 
 每块电路板都有特定的用途和功能。我们的 DAC PRO、DAC+ 和 DigiAMP+ 板可提供最高音频质量的回放，最高支持全高清音频（192kHz）；而 Codec Zero 板最高支持高清音频（96kHz），并内置麦克风，是小型项目的理想选择。
 
+
+*音频板功能*
 ### 功能概览
 |  | 线路输出 | 平衡输出 | 立体声扬声器 | 单声道扬声器 | 耳机 | 辅助输入 | 辅助输出 | 外置麦克风 | 内置麦克风 |
 | -- | -- | -- | -- | -- | -- | --| -- | -- | -- |
@@ -60,12 +62,14 @@ XLR 连接器，通常为三针公连接器。在录音室和某些高端高保�
 ### 树莓派DAC Pro
 树莓派DAC Pro HAT 是我们保真度最高的数模转换器 (DAC)。
 
-<img src="/img/accessories/audio/DAC_Pro_Board_Diagram.jpg" width="80%" alt="DAC Pro 电路板图" />
+<img src="/img/accessories/audio/DAC_Pro_Board_Diagram.jpg" width="80%" alt="标注后的 DAC Pro 电路板：GPIO 排针、电源 LED、EEPROM 写使能、XLR 排针、立体声 RCA 输出和耳机插孔" />
 
 DAC Pro 采用德州仪器 PCM5242，具有出色的信噪比（SNR），支持平衡/差分输出与唱机/RCA 线路电平输出并行。它还包括一个专用耳机放大器。DAC Pro 由树莓派通过 GPIO 接口供电。
 
 作为 DAC Pro 的一部分，树莓派的 USB 和以太网端口上方有两个三针针座（P7/P9），供可选配的 XLR 板使用，允许差分/平衡输出。
 
+
+*DAC Pro 排针引脚*
 #### 引脚说明
 | PIN | 说明 |
 | -- | -- |
@@ -77,17 +81,19 @@ DAC Pro 采用德州仪器 PCM5242，具有出色的信噪比（SNR），支持�
 #### 可选XLR板
 Pi-DAC PRO 上有一个 6 针接头，可用于选配 XLR 板，通过 Pi USB/以太网端口上方的 XLR 插座提供差分/平衡输出。
 
-<img src="/img/accessories/audio/optional_xlr_board.jpg" width="80%" alt="可选 XLR 板" />
+<img src="/img/accessories/audio/optional_xlr_board.jpg" width="80%" alt="可选 XLR 扩展板，带两个 XLR 插座，为 DAC Pro 提供平衡输出" />
 
 XLR 连接器用于工作室和某些高端高保真系统。它还可用于驱动迪斯科舞厅或舞台上使用的有源 "监听" 扬声器。
 
 ### 树莓派DAC+
 树莓派DAC+ 是一款高分辨率音频输出 HAT，可提供 24 位 192kHz 数字音频输出。
 
-<img src="/img/accessories/audio/DAC+_Board_Diagram.jpg" width="80%" alt="DAC+ 电路板图" />
+<img src="/img/accessories/audio/DAC+_Board_Diagram.jpg" width="80%" alt="标注后的 DAC+ 电路板：GPIO 排针、电源 LED、EEPROM 写使能、立体声 RCA 输出和耳机插孔" />
 
 DAC+ 中使用了德州仪器公司的 PCM5122，可将模拟音频传输到设备的唱头连接器。它还支持专用耳机放大器，并通过 GPIO 针座由树莓派供电。
 
+
+*DAC+ 排针引脚*
 #### 引脚说明
 | PIN | 说明 |
 | -- | -- |
@@ -117,6 +123,8 @@ DigiAMP+ 可并联为树莓派和 DigiAMP+ 供电，通过 GPIO 接口为树莓�
 使用 DigiAMP+ 时，请勿向树莓派自身的电源输入供电。
 :::
 
+
+*DigiAMP+ 排针引脚*
 #### 引脚说明
 | PIN | 说明 |
 | -- | -- |
@@ -144,19 +152,21 @@ DigiAMP+ 可并联为树莓派和 DigiAMP+ 供电，通过 GPIO 接口为树莓�
 - 五段均衡器
 - 单声道线路输出/微型扬声器驱动器：1.2W/5V，THD\<10%，R=8Ω
 
-<img src="/img/accessories/audio/Codec_Zero_Board_Diagram.jpg" width="80%" alt="Codec Zero 电路板图" />
+<img src="/img/accessories/audio/Codec_Zero_Board_Diagram.jpg" width="80%" alt="标注后的 Codec Zero 电路板：AUX 输入输出、MEMS 和驻极体麦克风、扬声器接线端子、按钮和 LED" />
 
 Codec Zero 包括一个 EEPROM，必要时可用于自动配置 Linux 环境。它集成了 MEMS 麦克风，可通过 3.5 毫米插座和单声道扬声器（1.2W/8Ω）使用立体声麦克风输入。
 
 除了绿色（GPIO23）和红色（GPIO24）LED 灯外，还提供了一个可编程触感按钮（GPIO27）。
 
+
+*Codec Zero 排针引脚*
 #### 引脚说明
 | PIN | 说明 |
 | -- | -- |
 | P1/2 | 必要时支持外部 PHONO/RCA 插口。P1：辅助输入，P2：辅助输出。 |
 | P1 | 针脚 1 为方形。 |
 
-<img src="/img/accessories/audio/CODEC_ZERO_ZOOMED_IN_DIAGRAM.jpg" width="80%" alt="编解码器零放大图" />
+<img src="/img/accessories/audio/CODEC_ZERO_ZOOMED_IN_DIAGRAM.jpg" width="80%" alt="Codec Zero AUX IN 焊盘特写，从左到右标注为左声道、地线、右声道、地线" />
 Codec Zero 是对讲机、智能门铃、古董收音机或智能扬声器等小型项目的理想设计起点。
 
 ## 连接、装配与配置
@@ -239,7 +249,7 @@ Codec Zero 是对讲机、智能门铃、古董收音机或智能扬声器等小
 1. 右键单击屏幕右上角的音频设置。
 2. 在板载音频设置与 HAT 音频设置之间切换。
 
-<img src="/img/accessories/audio/gui.png" alt="用户界面" />
+<img src="/img/accessories/audio/gui.png" alt="Raspberry Pi OS 桌面音频菜单，选中 RPi DAC+ 作为音频输出" />
 
 您也可以禁用板载音频设备，这会使树莓派音频板成为 Raspberry Pi OS 中的主音频设备。
 
@@ -442,7 +452,7 @@ sudo sh -c "echo 0 >/sys/class/gpio/gpio22/value"
 
 ### 控制数字音量
 
-如果您使用 Raspberry Pi OS 桌面环境，可以使用系统托盘中的音量滑块。
+如果您使用 Raspberry Pi OS 桌面环境，可以使用任务栏右上角的音量滑块。
 
 要在无显示器设置下调节音频板的音频输出音量，请使用 AlsaMixer：
 
@@ -456,14 +466,14 @@ alsamixer
 ### 创建一个玩具聊天框
 以树莓派音频板的功能为例，我们来制作一个玩具聊天盒。板载麦克风、可编程按钮和扬声器驱动器使 Codec Zero 成为该应用的理想选择。
 
-<img src="/img/accessories/audio/Chatter_Box.jpg" width="80%" alt="聊天盒" />
+<img src="/img/accessories/audio/Chatter_Box.jpg" width="80%" alt="完成的聊天盒：透明激光切割外壳内装有扬声器、发光的黄色按钮和电子元件" />
 
 按下按钮后，将随机播放一段预先录制的五秒钟音频片段。按住 10 秒钟后，会发出 "嗝" 的提示音，然后会录制新的 5 秒钟片段。按住按钮超过 20 秒，将播放第二次打嗝声，然后删除之前的所有录音。
 
 ### 硬件和布线
 对于这个项目，任何小型无源扬声器都足够了。我们使用的是[这里](https://shop.pimoroni.com/products/3-speaker-4-3w?variant=380549926)提供的一款扬声器，在 4Ω 的条件下可承受 5W 的功率。我们还使用了一个发光瞬时按钮和一个激光切割盒来放置所有元件；但这两种方法都是完全可选的。本示例只需使用 Codec Zero 的板载按钮即可，该按钮已预先连接到 GPIO 27。(或者，您也可以使用任何瞬时按钮，如此处提供的按钮）。
 
-<img src="/img/accessories/audio/Chatterbox_Labels.png" width="80%" alt="Chatterbox 标签" />
+<img src="/img/accessories/audio/Chatterbox_Labels.png" width="80%" alt="聊天盒接线：扬声器接在 Codec Zero 接线端子上，按钮连接到 GPIO 27、3.3 V 和地线" />
 
 使用小号平头螺丝刀将扬声器安装到螺丝端子上。对于附加按钮，请将按钮线直接焊接到 Codec Zero 焊盘上，必要时使用 GPIO 针脚 27 和地线连接开关，并使用 +3.3V 和地线连接 LED。
 
@@ -606,11 +616,11 @@ crontab -e
 
 ### DAC PRO、DAC+、DigiAMP+、Codec Zero
 
-<img src="/img/accessories/audio/all_audio_boards_gpio_pinouts.png" width="80%" alt="新引脚表" />
+<img src="/img/accessories/audio/all_audio_boards_gpio_pinouts.png" width="80%" alt="GPIO 排针引脚图，显示音频板用于 I2S、EEPROM、I2C、静音、旋转编码器和红外接收器的引脚" />
 
 DAC PRO、DAC+ 和 DigiAMP+ 重新暴露了树莓派的信号，可轻松添加额外的传感器和外设。请注意，有些信号（I2S 和 EEPROM）仅供我们的某些电路板使用；而其他信号（如 I2C）则可在多个电路板之间共享。
 
-<img src="/img/accessories/audio/pin_out_new.png" width="80%" alt="新引脚" />
+<img src="/img/accessories/audio/pin_out_new.png" width="80%" alt="音频板上重新引出的 40 针排针引脚图，显示电源、地线和 GPIO 信号" />
 
 ### 保存AlsaMixer设置
 要保存 AlsaMixer 设置，请在命令行添加以下内容：
@@ -654,7 +664,7 @@ audio_output {
 ### EEPROM写保护链接
 在编程过程中，您需要用导线连接红框所示的两个焊盘，以拉下 EEPROM 写保护链接。
 
-<img src="/img/accessories/audio/write_protect_tabs.jpg" width="80%" alt="写保护片" />
+<img src="/img/accessories/audio/write_protect_tabs.jpg" width="80%" alt="DAC Pro、DAC+、DigiAMP+ 和 Codec Zero 电路板，EEPROM 写保护焊盘用红框标出" />
 
 :::note[注意]
 在某些情况下，这两个焊盘可能已经安装了一个 0Ω 电阻器来桥接写保护链路，如上图中的 Codec Zero 电路板所示。
@@ -671,11 +681,11 @@ sudo rpi-audio-flash
 ```
 启动后，你将看到一个警告屏幕。
 
-<img src="/img/accessories/audio/firmware-update/warning.png" width="80%" alt="警告" />
+<img src="/img/accessories/audio/firmware-update/warning.png" width="80%" alt="rpi-audio-flash 的警告界面，询问是否继续，提供 Yes 和 No 选项" />
 
 选择 `YES` 继续，会出现一个菜单，让你选择硬件。
 
-<img src="/img/accessories/audio/firmware-update/select.png" width="80%" alt="选择" />
+<img src="/img/accessories/audio/firmware-update/select.png" width="80%" alt="rpi-audio-flash 的硬件菜单，列出 Codec Zero、DAC+、DAC Pro 和 DigiAMP+" />
 
 :::note[注意]
 如果没有 HAT，或者连接的 HAT 不是树莓派Audio 板，则会出现错误屏幕。如果电路板上的固件已经更新，则会显示一条信息通知您不必继续。
@@ -683,11 +693,11 @@ sudo rpi-audio-flash
 
 选择正确的硬件后，将显示一个屏幕，同时将新固件烧录到 HAT 上。
 
-<img src="/img/accessories/audio/firmware-update/flashing.png" width="80%" alt="烧录" />
+<img src="/img/accessories/audio/firmware-update/flashing.png" width="80%" alt="rpi-audio-flash 的进度界面，显示正在烧录 EEPROM" />
 
 然后屏幕将显示新固件已安装。
 
-<img src="/img/accessories/audio/firmware-update/flashed.png" width="80%" alt="烧录完成" />
+<img src="/img/accessories/audio/firmware-update/flashed.png" width="80%" alt="rpi-audio-flash 的确认界面，提示 DAC Pro HAT 已成功烧录" />
 
 :::note[注意]
 如果固件无法正确安装，您将看到一个错误屏幕。请尝试移除并重新安装 HAT，然后重新闪存固件。

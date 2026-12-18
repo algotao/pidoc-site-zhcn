@@ -5,7 +5,7 @@ title_meta: 树莓派硬件功能配置文件(config.txt)全功能详解
 description: 深入了解树莓派config.txt配置文件，它是树莓派启动过程中的关键组件，负责在GPU读取后初始化Arm CPU和Linux系统。本文详细介绍了config.txt的文件格式、高级功能、常用选项、属性配置、GPIO控制、超频选项以及监控和维护树莓派设备的方法，是树莓派用户优化和定制系统设置的必备指南。
 keywords: [树莓派, config.txt, GPU, Arm CPU, Linux, 启动过程, 文件格式, 高级功能, 常用选项, 属性配置, GPIO控制, 超频选项, 监控, 维护]
 last_update:
-  date: 2026-12-05
+  date: 2026-12-18
 ---
 import Normal from "../_normal.mdx";
 
@@ -518,6 +518,8 @@ sudo reboot
 
 请参阅用于 `recovery.bin` 的 `config.txt` 文件中的 `eeprom_write_protect` 设置。
 
+*`recovery.bin` 的 `eeprom_write_protect` 取值*
+
 | 价值 | 描述 |
 | -- | -- |
 | 1 | 配置写保护区域以覆盖整个 EEPROM。 |
@@ -640,6 +642,8 @@ gpio=17-21=ip
 
 设置 `enable_jtag_gpio=1` 可为 GPIO 引脚 22-27 选择 Alt4 模式，并建立某些内部 SoC 连接，从而为 Arm CPU 启用 JTAG 接口。此设置适用于所有型号的树莓派。
 
+*使用 `enable_jtag_gpio=1` 时的 JTAG 引脚功能*
+
 | 引脚号 | 功能 |
 | -- | -- |
 | GPIO22 | `ARM_TRST` |
@@ -663,6 +667,9 @@ gpio=17-21=ip
 :::
 
 ### 超频
+
+*超频选项*
+
 | 选项 | 描述 |
 | -- | -- |
 | arm_freq | ARM CPU 频率（MHz）。 |
@@ -696,6 +703,9 @@ gpio=17-21=ip
 | core_freq_fixed | 设置为 1 将禁用内核时钟频率的主动缩放，确保使用内核时钟的外设保持一致的速度。固定时钟速度是所用平台的较高/turbo频率。与设置特定的 core_clock 频率相比，使用该频率可提供不同平台间配置文件的可移植性。 |
 
 本表给出了不同型号树莓派上各选项的默认值，所有频率均以 MHz 为单位。
+
+*各树莓派型号的默认超频值*
+
 | 选项 | Pi Zero W | Pi 1 | Pi 2 | Pi 3 | Pi 3A+<br />Pi 3B+ | CM4 & Pi 4B<br />⇐ R1.3 | Pi 4B R1.4 | Pi 400 | Pi Zero 2W | Pi 5/500/500+ |
 | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | 
 | arm_freq | 1000 | 700 | 900 | 1200 | 1400 | 1500 | 1500 或 1800 如果 `arm_boost`=1 | 1800 | 1000 | 1400 |
@@ -714,6 +724,9 @@ gpio=17-21=ip
 | sdram_freq_min | 400 | 400 | 400 | 400 | 400 | 3200 | 3200 | 3200 | 400 | 4267 |
 
 本表给出了所有型号相同选项的默认值。
+
+*所有型号通用的默认超频值*
+
 | 选项 | 默认值 |
 | -- | -- |
 | initial_turbo | 0（秒） |
@@ -729,6 +742,8 @@ gpio=17-21=ip
 
 #### 特定于树莓派4、树莓派400和CM4
 系统空闲时的最低核心频率必须足够快，以支持显示屏的最高像素时钟（忽略休眠）。因此，如果显示模式为 4Kp60，`core_freq` 将被提升到 500 MHz 以上。
+
+*Raspberry Pi 4、Raspberry Pi 400 和 Compute Module 4 各显示选项的最大 `core_freq`*
 
 | 显示选项 | 最大核心频率 |
 | -- | -- |
@@ -806,6 +821,8 @@ vcgencmd pmic_read_adc EXT5V_V
 
 ### 型号过滤器
 条件模型筛选器的应用如下表所示。
+
+*型号过滤器及其适用型号*
 
 | 过滤器 | 适用型号 |
 | -- | -- |
@@ -1149,6 +1166,9 @@ Raspberry Pi 5 具有 H.265 (HEVC) 硬件解码功能。该解码默认已启用
 
 ### 复合视频模式
 复合视频输出可在每个型号的树莓派计算机上找到：
+
+*各型号的复合视频输出*
+
 | 型号 | 复合输出 |
 | -- | -- |
 | 树莓派 1A、B | RCA 插孔 |
@@ -1165,10 +1185,14 @@ Raspberry Pi 5 具有 H.265 (HEVC) 硬件解码功能。该解码默认已启用
 
 设置为 `1` 可启用复合视频输出，设置为 `0` 则禁用。在 Raspberry Pi 4 之后的旗舰机型、CM4 之后的计算模块和 Zero 机型上，只有将此项设置为 `1` 才能启用复合输出，同时也会禁用 HDMI 输出。键盘型号不可用复合输出。
 
+*各型号的默认 `enable_tvout` 值*
+
 | 型号 | 默认值 |
 | -- | -- |
 | 从 Raspberry Pi 4B 开始的旗舰机型、从 CM4 开始的计算模块、键盘机型 | 0 |
 | 所有其他型号 | 1 |
+
+`enable_tvout` 设置仅适用于 Raspberry Pi 4 及更早设备。Raspberry Pi 5 及更新设备会忽略该设置。
 
 在支持的型号上，必须禁用 HDMI 输出才能启用复合输出。检测不到 HDMI 显示器时，HDMI 输出将被禁用。设置 `enable_tvout=0` 可防止在禁用 HDMI 时启用复合输出。
 
@@ -1176,21 +1200,33 @@ Raspberry Pi 5 具有 H.265 (HEVC) 硬件解码功能。该解码默认已启用
 ```ini
 dtoverlay=vc4-kms-v3d,composite
 ```
-默认情况下，输出 NTSC 复合视频。要选择不同的模式，请在 `/boot/firmware/cmdline.txt` 中的单行后面添加以下内容：
+默认情况下，输出 NTSC 复合视频。
+
+#### 选择视频模式并显示桌面
+
+复合视频连接器报告其连接状态为未知。Raspberry Pi OS 桌面需要报告已连接显示器的连接器。要在复合视频输出上选择视频模式并显示桌面，请将 `video` 条目追加到 `/boot/firmware/cmdline.txt` 的单行中。例如，要使用 NTSC：
 ```ini
-vc4.tv_norm=<video_mode>
+video=Composite-1:720x480@60ie,tv_mode=NTSC
 ```
 
-用以下值之一替换 `<video_mode>` 占位符：
+模式末尾的 `e` 会强制开启复合视频连接器，使桌面在其上启动。
 
-- `NTSC`
-- `NTSC-J`
-- `NTSC-443`
-- `PAL`
-- `PAL-M`
-- `PAL-N`
-- `PAL60`
-- `SECAM`
+要使用其他视频模式，请使用下表中所选模式对应的条目，并将 `<video_mode>` 替换为您想要的模式：
+
+*复合视频模式及其 `cmdline.txt` 条目*
+
+| 视频模式 | `cmdline.txt` 中的条目 |
+| --- | --- |
+| `NTSC`、`NTSC-J`、`NTSC-443` 和 `PAL-M` | `video=Composite-1:720x480@60ie,tv_mode=<video_mode>` |
+| `PAL`、`PAL-N` 和 `SECAM` | `video=Composite-1:720x576@50ie,tv_mode=<video_mode>` |
+
+`SECAM` 仅适用于 Raspberry Pi 4 及更早设备。
+
+:::note
+`tv_mode` 设置取代 `vc4.tv_norm` 内核参数，我们建议所有型号都使用 `tv_mode`。在 Raspberry Pi 4 及更早设备上，`vc4.tv_norm` 仍可与树莓派内核一起使用。
+:::
+
+有关 `video` 参数的更多信息，请参阅 [modedb 默认视频模式支持](https://www.kernel.org/doc/html/latest/fb/modedb.html)。
 
 ### 液晶显示屏和触摸屏
 #### ignore_lcd

@@ -5,7 +5,7 @@ title: 微控制器芯片
 description: Raspberry Pi官方自研微控制器芯片RP2350与RP2040的技术特性、开发资源及生态支持。
 keywords: [Raspberry Pi, RP2350, RP2040, 微控制器, Raspberry Pi Pico 2, Raspberry Pi Pico, 自研芯片, 嵌入式开发, 可编程I/O, PIO, Cortex-M33, Cortex-M0+, 安全芯片, 低功耗, USB PID, 开发板, MicroPython, C/C++ SDK, QSPI闪存, Arm TrustZone, RISC-V, 硬件设计, GPIO, PWM, 物联网]
 last_update:
-  date: 2026-08-02
+  date: 2026-12-18
 ---
 import Normal from "../_normal.mdx";
 
@@ -86,7 +86,7 @@ Raspberry Pi 芯片遵循以 **RP** 开头的命名约定，表示"Raspberry Pi"
 * **4** 表示 RAM 容量，以对数因子表示，对应 264 kB 片上 SRAM。
 * **0** 表示非易失性存储容量，以对数因子表示（其中 0 表示没有板载 flash 存储器）。
 
-<img src="/img/microcontrollers/silicon/rp2040_explanation.svg" alt="RP2040 命名说明" width="70%" />
+<img src="/img/microcontrollers/silicon/rp2040_explanation.svg" alt="RP2040 名称含义：RP 代表 Raspberry Pi，随后依次为内核数量、内核类型、RAM 和非易失性存储" width="70%" />
 
 ### RP2040 特性 {#rp2040-特性}
 
@@ -155,11 +155,14 @@ RP2350 是一款高性能双核微控制器，有四个变体，它们在封装�
 
 RP2350 为 Raspberry Pi **Pico 2**、**Pico 2 W**、**带排针的 Pico 2**、**带排针的 Pico 2 W** 和其他基于 RP2350 的开发板提供动力。有关更多信息，请参阅 [Raspberry Pi Pico 2](./pico-series) 和 [基于 RP2350 的开发板](#基于-rp2350-的开发板)。
 
-<img src="/img/microcontrollers/silicon/rp2350.jpg" alt="RP2350 微控制器芯片" width="75%" />
+<img src="/img/microcontrollers/silicon/rp2350.jpg" alt="两块 RP2350 微控制器芯片，一块显示顶部丝印，另一块显示底面" width="75%" />
 
 ### RP2350 变体 {#rp2350-变体}
 
 RP2350 有四个变体，在封装尺寸和是否包含堆叠 flash 存储器方面有所不同。有关这些变体命名方式的更多信息，请参阅 [RP2350 命名](#rp2350-命名)。
+
+*RP2350 型号*
+
 
 | 变体 | 封装 | 封装尺寸 (mm) | 内部 flash 存储 | GPIO 引脚 | 模拟输入 | PWM 通道 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -183,7 +186,7 @@ RP2350 有四个变体，在封装尺寸和是否包含堆叠 flash 存储器方
     * **A** 表示较小的芯片封装，有 60 个引脚，其中 30 个是 GPIO 引脚。
     * **B** 表示较大的芯片封装，有 80 个引脚，其中 48 个是 GPIO 引脚。
 
-<img src="/img/microcontrollers/silicon/rp2350_explanation.svg" alt="RP2350 命名说明" width="70%" />
+<img src="/img/microcontrollers/silicon/rp2350_explanation.svg" alt="RP2350 名称含义：RP 代表 Raspberry Pi，随后依次为内核数量、内核类型、RAM 和非易失性存储" width="70%" />
 
 ### RP2350 特性 {#rp2350-特性}
 

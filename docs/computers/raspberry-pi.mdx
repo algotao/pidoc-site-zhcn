@@ -5,7 +5,7 @@ title_meta: 树莓派硬件总览：40 针 GPIO、启动方式、电源与散热
 description: 树莓派硬件的总体介绍，涵盖 40 针 GPIO 排针与焊盘控制、产品合规性、频率管理与散热、启动 EEPROM 与各种启动模式、电源需求与以太网供电（PoE），以及 PCIe、RTC、SPI 与 USB 总线等硬件主题。
 keywords: [树莓派硬件, 40针GPIO, GPIO焊盘, 启动模式, bootloader, 电源管理, 散热风扇, 以太网供电, PCIe, RTC, SPI总线, USB总线]
 last_update:
-  date: 2026-12-05
+  date: 2026-12-18
 ---
 import Normal from "../_normal.mdx";
 import Tabs from '@theme/Tabs';
@@ -359,6 +359,8 @@ Raspberry Pi 3.3V 电源的设计最大电流为每个 GPIO 引脚约 3mA。如�
 - `0x7e100030` 焊盘（GPIO 28-45）
 - `0x7e100034` 焊盘（GPIO 46-53）
 
+*GPIO 焊盘控制寄存器字段*
+
 | 位 | 字段名称 | 描述 | 类型 | 重置 |
 | -- | -- | -- | -- | -- |
 | 31:24 | PASSWRD | 写入时必须为 `0x5A`；意外写保护密码 | 写 | 0 |
@@ -495,6 +497,8 @@ Raspberry Pi 5 的两个风扇都插入了位于电路板右上方 40 针 GPIO �
 ##### Raspberry Pi 5 风扇连接器引脚说明
 
 Raspberry Pi 5 风扇连接器是一个 1 毫米间距的 JST-SH 插座，包含以下四个引脚：
+
+*Raspberry Pi 5 风扇连接器引脚图*
 
 | 引脚 | 功能 | 导线颜色 |
 | -- | -- | -- |
@@ -766,6 +770,9 @@ rpi-eeprom-config --config boot.conf --out new.bin pieeprom.bin
 请参阅[树莓派启动流程](#启动流程-1)
 
 #### bootloader 更新文件
+
+*引导加载程序更新文件*
+
 | 文件名 | 目的 |
 | -- | -- |
 | recovery.bin | bootloader 恢复可执行文件 |
@@ -799,6 +806,9 @@ Raspberry Pi 4 或更高版本旗舰机型的 bootloader 可以在启动时在 H
 顶部一行描述了树莓派的型号及其内存容量。二维码是[下载页面](/downloads/)的链接。
 
 诊断信息如下：
+
+*引导加载程序诊断页面信息*
+
 | 线 | 信息 |
 | -- | -- |
 | bootloader | Bootloader git版本 - RO（如果EEPROM被写保护） - 软件构建日期 |
@@ -1168,6 +1178,8 @@ program_gpio_bootmode=n
 ### 引脚分配
 #### 树莓派3B 和 CM3
 
+*树莓派3B 和 Compute Module 3 的启动模式 GPIO 引脚*
+
 | 组1 | 组2 |引导类型 |
 | -- | -- | -- |
 | 22 | 39 | SD0 |
@@ -1179,6 +1191,9 @@ program_gpio_bootmode=n
 上表中的 USB 可选择 USB 设备启动模式和 USB 主机启动模式。要使用 USB 启动模式，必须在 OTP 存储器中启用该模式。更多信息，请参阅 [USB设备启动](#usb设备启动模式) 和 [USB主机启动](#usb主机启动模式。
 
 #### 树莓派3B后期版本（带金属盖的 BCM2837B0）、树莓派3A+、3B+ 和CM3+
+
+*后期 Raspberry Pi 3B、Raspberry Pi 3A+、Raspberry Pi 3B+ 和 Compute Module 3+ 的启动模式 GPIO 引脚*
+
 | 组1 | 组2 | 引导类型 |
 | -- | -- | -- |
 | 20 | 37 | SD0 |
@@ -1631,6 +1646,8 @@ sudo rpi-eeprom-config --edit
 ##### BOOT_ORDER字段
 `BOOT_ORDER` 属性定义了不同启动模式的顺序。从右向左读取，最多可定义8个数。
 
+*`BOOT_ORDER` 启动模式取值*
+
 | 值 | 模式 | 描述 |
 | -- | -- | -- |
 | 0x0 | SD卡检测 | 尝试SD，然后等待卡检测以指示卡已更改 - 现在已弃用，因为 `0xf` (`RESTART`) 可用。 |
@@ -1647,6 +1664,9 @@ sudo rpi-eeprom-config --edit
 `RPIBOOT` 通常通过选择 CM4 或 CM5 IO 板上的 `nRPIBOOT` 跳线隐式启用。不过，在自定义 `BOOT_ORDER` 中设置它可用于开发或部署场景，例如通过使用 `set_reboot_order`。如果使用，务必将其设置为 `BOOT_ORDER` 中的最后一个选项，因为此启动模式不支持超时或重试。
 
 ##### BOOT_ORDER例子
+
+*`BOOT_ORDER` 示例*
+
 | BOOT_ORDER | 描述 |
 | -- | -- |
 | 0xf41 | 首先尝试 SD，然后尝试 USB-MSD，然后重复（如果 `BOOT_ORDER` 为空，则默认） |
@@ -1716,6 +1736,8 @@ SD 启动失败后，在转到 `BOOT_ORDER` 定义的下一种启动模式前重
 
 这些标志以位字段的形式实现。未定义的位保留供将来使用，并应设置为零。
 
+*`SD_QUIRKS` 标志*
+
 | 值 | 行为 |
 | -- | -- |
 | 0x1 | 禁用 SD 高速模式。卡时钟频率限制为 12.5 MHz |
@@ -1756,6 +1778,8 @@ SD 启动失败后，在转到 `BOOT_ORDER` 定义的下一种启动模式前重
 为了支持每个 Raspberry Pi 独特的 TFTP 启动目录，引导加载程序会在文件名前加上设备特定目录的前缀。如果在前缀目录中既找不到 start4.elf 也找不到 start.elf，那么前缀就会被清除。
 
 在早期型号上，序列号被用作前缀，但在 Raspberry Pi 4 和 5 上，MAC 地址不再由序列号生成，因此很难通过检查 DHCPDISCOVER 数据包在服务器上自动创建 tftpboot 目录。为了支持这一点，TFTP_PREFIX 可以自定义为 MAC 地址、固定值或序列号（默认值）。
+
+*`TFTP_PREFIX` 取值*
 
 | 值 | 描述 |
 | -- | -- |
@@ -2077,6 +2101,8 @@ PARTITION=2
 #### XHCI_DEBUG
 该属性是一个位字段，用于控制大容量存储器启动模式下 USB 调试信息的冗长程度。启用所有这些信息会产生大量日志数据，从而减慢启动速度，甚至可能导致启动失败。要获得冗长日志，最好使用 `NETCONSOLE`。
 
+*`XHCI_DEBUG` 日志标志*
+
 | 值 | 日志内容 |
 | -- | -- |
 | 0x1 | USB描述符 |
@@ -2101,6 +2127,8 @@ SDRAM_BANKLOW 控制系统地址空间内 SDRAM Bank 的排列方式。Bank 数�
 此设置将显著影响SDRAM性能。
 
 未设置时，引导程序将选择默认选项。当前树莓派 4 系列默认值为 3，树莓派 5 系列默认值为 1。
+
+*`SDRAM_BANKLOW` 地址位映射*
 
 | BANKLOW | 地址位映射 |
 | -- | -- |
@@ -2145,6 +2173,8 @@ SDRAM_BANKLOW 控制系统地址空间内 SDRAM Bank 的排列方式。Bank 数�
 ### GPIO 引脚
 树莓派 GPIO 第 0 组可选择的备用功能之一是 DPI（显示并行接口），这是一个简单的时钟并行接口（最多 8 位 R、G 和 B；时钟、使能、hsync 和 vsync）。该接口可作为 GPIO 组 0 上的备用功能 2 (ALT2)：(*译注：下表不译，维持原状更适合专业人士阅读*)
 
+*GPIO 引脚的 DPI 功能（ALT2）*
+
 | GPIO | ALT2(备用功能2) |
 | -- | -- |
 | GPIO00 | PCLK |
@@ -2179,6 +2209,8 @@ SDRAM_BANKLOW 控制系统地址空间内 SDRAM Bank 的排列方式。Bank 数�
 :::note[注意]
 在 565、666 或 24 位模式下，DPI 输出引脚上的颜色值有多种显示方式（请参阅下表和下面 `dpi_output_format` 参数的 `output_format` 部分）：
 :::
+
+*DPI 颜色输出模式与 GPIO 映射*
 
 <table>
     <tr align="center">
@@ -2452,6 +2484,9 @@ dtparam=clock-frequency=32000000,rgb666-padhi
 :::
 
 显示树定义参数支持以下选项：
+
+*`vc4-kms-dpi-generic` 覆盖层的显示时序选项*
+
 | 选项 | 描述 |
 | -- | -- |
 | `clock-frequency` | 显示时钟频率 (Hz) |
@@ -2912,7 +2947,7 @@ J2 跳线位于 RTC 电池连接器和电路板边缘之间。通过在这两个
 
 ### 以太网供电（PoE）连接器
 
-<img src="/img/computers/raspberry-pi-5/poe.jpg" alt="PoE接头" width="70%" />
+<img src="/img/computers/raspberry-pi-5/poe.jpg" alt="PoE 连接器" width="70%" />
 *Raspberry Pi 5 PoE 接口*
 
 Raspberry Pi 5 上的以太网插孔具有 PoE+ 功能，支持 IEEE 802.3at-2009 PoE 标准。
@@ -2924,6 +2959,8 @@ Raspberry Pi 4B 和 Pi 3B+ 的以太网插孔具有 PoE 功能，支持 IEEE 802
 
 ### 典型电源要求
 各型号的具体功率要求如下所示。
+
+*各树莓派型号的典型电源要求*
 
 | 产品 | 推荐电源电流容量 | USB 外设最大总电流消耗 | 典型裸板有功电流消耗 |
 | -- | -- | -- | -- |
@@ -2962,6 +2999,8 @@ vcgencmd get_config usb_max_current_enable
 
 下表列出了常见板载接口和官方配件的典型电源需求：
 
+*板载接口和官方配件的典型电流消耗*
+
 | 接口或外设 | 典型电流消耗 |
 | -- | -- |
 | GPIO 引脚（合计） | 最大 50 mA |
@@ -2972,6 +3011,8 @@ vcgencmd get_config usb_max_current_enable
 | USB 键盘或鼠标 | 100 mA 至 1,000 mA |
 
 下表描述了不同型号的树莓派在各种工作负载下消耗的电流（单位为安培）：
+
+*各树莓派型号和工作负载的电流消耗（单位：安培）*
 
 |  |  | 树莓派1B+ | 树莓派2B | 树莓派3B | 树莓派Zero | 树莓派4B |
 | -- | -- | -- | -- | -- | -- | -- |
@@ -3179,6 +3220,9 @@ RP1 的 SPI 控制器不支持 DDR（双倍数据速率）操作。
 
 #### 引脚/GPIO映射
 ##### SPI0
+
+*SPI0 引脚*
+
 | SPI功能 | 插头引脚 | Broadcom 引脚名称 | Broadcom 引脚功能 |
 | -- | -- | -- | -- |
 | MOSI | 19 | GPIO10 | SPI0_MOSI |
@@ -3188,6 +3232,9 @@ RP1 的 SPI 控制器不支持 DDR（双倍数据速率）操作。
 | CE1 | 26 | GPIO07 | SPI0_CE1_N |
 
 ##### SPI0备用映射（仅限CM，CM4 除外）
+
+*计算模块上的 SPI0 备用引脚映射*
+
 | SPI功能 | Broadcom 引脚名称 | Broadcom 引脚功能 |
 | -- | -- | -- |
 | MOSI | GPIO38 | SPI0_MOSI |
@@ -3197,6 +3244,9 @@ RP1 的 SPI 控制器不支持 DDR（双倍数据速率）操作。
 | CE1 | GPIO35 | SPI0_CE1_N |
 
 ##### SPI1
+
+*SPI1 引脚*
+
 | SPI功能 | 插头引脚 | Broadcom 引脚名称 | Broadcom 引脚功能 |
 | -- | -- | -- | -- |
 | MOSI | 38 | GPIO20 | SPI1_MOSI |
@@ -3207,6 +3257,9 @@ RP1 的 SPI 控制器不支持 DDR（双倍数据速率）操作。
 | CE2 | 36 | GPIO16 | SPI1_CE2_N |
 
 ##### SPI2（仅限CM，CM4 除外）
+
+*计算模块上的 SPI2 引脚*
+
 | SPI功能 | Broadcom 引脚名称 | Broadcom 引脚功能 |
 | -- | -- | -- |
 | MOSI | GPIO41 | SPI2_MOSI |
@@ -3217,6 +3270,9 @@ RP1 的 SPI 控制器不支持 DDR（双倍数据速率）操作。
 | CE2 | GPIO45 | SPI2_CE2_N |
 
 ##### SPI3（仅限BCM2711）
+
+*BCM2711 上的 SPI3 引脚*
+
 | SPI功能 | 插头引脚 | Broadcom 引脚名称 | Broadcom 引脚功能 |
 | -- | -- | -- | -- |
 | MOSI | 03 | GPIO02 | SPI3_MOSI |
@@ -3226,6 +3282,9 @@ RP1 的 SPI 控制器不支持 DDR（双倍数据速率）操作。
 | CE1 | 18 | GPIO24 | SPI3_CE1_N |
 
 ##### SPI4（仅限BCM2711）
+
+*BCM2711 上的 SPI4 引脚*
+
 | SPI功能 | 插头引脚 | Broadcom 引脚名称 | Broadcom 引脚功能 |
 | -- | -- | -- | -- |
 | MOSI | 31 | GPIO06 | SPI4_MOSI |
@@ -3235,6 +3294,9 @@ RP1 的 SPI 控制器不支持 DDR（双倍数据速率）操作。
 | CE1 | 22 | GPIO25 | SPI4_CE1_N |
 
 ##### SPI5（仅限BCM2711）
+
+*BCM2711 上的 SPI5 引脚*
+
 | SPI功能 | 插头引脚 | Broadcom 引脚名称 | Broadcom 引脚功能 |
 | -- | -- | -- | -- |
 | MOSI | 08 | GPIO14 | SPI5_MOSI |
@@ -3244,6 +3306,9 @@ RP1 的 SPI 控制器不支持 DDR（双倍数据速率）操作。
 | CE1 | 37 | GPIO26 | SPI5_CE1_N |
 
 ##### SPI6（仅限BCM2711）
+
+*BCM2711 上的 SPI6 引脚*
+
 | SPI功能 | 插头引脚 | Broadcom 引脚名称 | Broadcom 引脚功能 |
 | -- | -- | -- | -- |
 | MOSI | 38 | GPIO20 | SPI6_MOSI |
@@ -3387,6 +3452,8 @@ F0 0D
 ### 最大功率输出
 与所有电脑一样，树莓派上的 USB 端口提供的电力是有限的。USB 设备的问题通常是由电源问题引起的。要排除电源不足的原因，请使用供电集线器将 USB 设备连接到树莓派。
 
+*各树莓派型号的最大 USB 输出功率*
+
 | 型号 | USB端口最大功率输出 |
 | -- | -- |
 | 树莓派Zero，1 | 每端口 500mA <sup>1</sup> |
@@ -3455,6 +3522,8 @@ Serial      : 00000000765fc593
 ### 旧格式修订码
 第一批树莓派型号有从 `0002` 到 `0015` 的十六进制修订代码：
 
+*旧式版本代码*
+
 | 代码 | 型号 | 修订 | 内存 | 制造商 |
 | -- | -- | -- | -- | -- |
 | 0002 | B | 1.0 | 256MB | Egoman |
@@ -3481,6 +3550,8 @@ Serial      : 00000000765fc593
 ```
 NOQuuuWuFMMMCCCCPPPPTTTTTTTTTRRRR
 ```
+
+*新式版本代码的位字段*
 
 | 区域 | 含义 | 选项 |
 | -- | -- | -- |
@@ -3552,6 +3623,8 @@ NOQuuuWuFMMMCCCCPPPPTTTTTTTTTRRRR
 :::tip
 此列表并非详尽无遗--可能还有一些代码未在此表中列出。有关使用修订代码识别电路板的最佳实践，请参阅下一节。
 :::
+
+*当前使用的新式版本代码*
 
 | 代码 | 型号 | 修订版 | RAM | 制造商 |
 | -- | -- | -- | -- | -- |
@@ -3707,6 +3780,8 @@ cat /proc/device-tree/compatible | tr '\0' '\n'
 - `bcm2712`（CPU 型号）
 
 Raspberry Pi 型号的设备树值如下：
+
+*Raspberry Pi 型号的设备树 make 和 model 值*
 
 | 设备名                         | 制造商           | 型号                | CPU 制造商  | CPU       |
 | -- | -- | -- | -- | -- |

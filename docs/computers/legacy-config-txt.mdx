@@ -5,7 +5,7 @@ title_meta: 树莓派旧版系统config.txt配置文件详解
 description: 深入了解树莓派的旧版config.txt配置选项，这些选项在树莓派OS Bookworm中已不再使用，但对旧版操作系统用户和裸机开发者仍具参考价值。本文详细介绍了启动选项、GPIO控制、超频设置、内存与视频配置、HDMI模式、旧版杂项选项等，帮助用户在特定场景下进行系统优化和故障排除。
 keywords: [树莓派, config.txt, 旧版配置, 启动选项, GPIO控制, 超频, 内存配置, 视频选项, HDMI模式, 旧版杂项选项, 树莓派OS Bookworm]
 last_update: 
-  date: 2026-05-03
+  date: 2026-12-18
 ---
 import Normal from "../_normal.mdx";
 
@@ -161,6 +161,8 @@ bootcode_delay
 
 建议的最大值如下
 
+*按总内存推荐的最大 `gpu_mem` 值*
+
 | 总内存 | gpu_mem 建议最大值 |
 | -- | -- |
 | 256MB | 128 |
@@ -250,6 +252,8 @@ hdmi_edid_filename:1=FileForPortOne.edid
 #### hdmi_pixel_encoding
 `hdmi_pixel_encoding` 命令强制像素编码模式。默认情况下，它将使用从 EDID 请求的模式，因此无需更改。
 
+*`hdmi_pixel_encoding` 取值*
+
 | hdmi_pixel_encoding | 结果 |
 | -- | -- |
 | 0 | 默认（RGB 限制用于 CEA，RGB 完全用于 DMT） |
@@ -268,6 +272,8 @@ hdmi_edid_filename:1=FileForPortOne.edid
 在树莓派4上，设置 `hdmi_blanking=1` 不会导致 HDMI 输出关闭，因为该功能尚未实现。在使用不使用帧缓冲器的应用程序（如 `omxplayer`）时，此功能可能会导致问题。
 :::
 
+*`hdmi_blanking` 取值*
+
 | hdmi_blanking | 结果 |
 | -- | -- |
 | 0 | HDMI 输出将处于空白状态 |
@@ -275,6 +281,8 @@ hdmi_edid_filename:1=FileForPortOne.edid
 
 #### hdmi_drive
 使用 `hdmi_drive` 命令可以在 HDMI 和 DVI 输出模式之间进行选择。
+
+*`hdmi_drive` 取值*
 
 | hdmi_drive | 结果 |
 | -- | -- |
@@ -293,6 +301,8 @@ hdmi_edid_filename:1=FileForPortOne.edid
 #### hdmi_group
 `hdmi_group` 命令将 HDMI 输出组定义为 CEA（消费电子协会，电视机通常使用的标准）或 DMT（显示监视器定时，监视器通常使用的标准）。该设置应与 `hdmi_mode` 结合使用。
 
+*`hdmi_group` 取值*
+
 | hdmi_group | 结果 |
 | -- | -- |
 | 0 | 从 EDID 自动检测 |
@@ -307,6 +317,10 @@ hdmi_edid_filename:1=FileForPortOne.edid
 :::
 
 这些值在 `hdmi_group=1` (CEA) 时有效：
+
+*`hdmi_mode` 的 CEA 值（`hdmi_group=1`）*
+
+*`hdmi_mode` 的 DMT 值（`hdmi_group=2`）*
 
 | hdmi_mode | 分辨率 | 频率 | 宽高比 | 备注 |
 | -- | -- | -- | -- | -- |
@@ -549,6 +563,8 @@ hdmi_timings=<h_active_pixels> <h_sync_polarity> <h_front_porch> <h_sync_pulse> 
 
 宽高比可以设置为八个值之一。从以下值中选择一个代表与您的屏幕最相似的宽高比的值：
 
+*`hdmi_timings` 宽高比取值*
+
 | 宽高比 | 名称 | 值 |
 | -- | -- | -- |
 | 4:3 | HDMI_ASPECT_4_3 | 1 |
@@ -590,6 +606,8 @@ hdmi_timings=<h_active_pixels> <h_sync_polarity> <h_front_porch> <h_sync_pulse> 
 hdmi_cvt=<width> <height> <framerate> <aspect> <margins> <interlace> <rb>
 ```
 
+*`hdmi_cvt` 参数*
+
 | 值名称 | 默认 | 描述 |
 | -- | -- | -- |
 | width | (required) | 像素宽 |
@@ -617,6 +635,8 @@ hdmi_drive=2
 #### sdtv_mode
 `sdtv_mode` 命令定义用于复合视频输出的电视标准：
 
+*`sdtv_mode` 取值*
+
 | sdtv_mode | 结果 |
 | -- | -- |
 | 0 | 正常 NTSC |
@@ -628,6 +648,8 @@ hdmi_drive=2
 
 #### sdtv_aspect
 `sdtv_aspect` 命令定义复合视频输出的宽高比。默认值为 `1`。
+
+*`sdtv_aspect` 取值*
 
 | sdtv_aspect | 结果 |
 | -- | -- |
@@ -690,6 +712,8 @@ dpi_timings=<h_active_pixels> <h_sync_polarity> <h_front_porch> <h_sync_pulse> <
 
 
 宽高比可以设置为八个值之一。从以下值中选择一个代表与您的屏幕最相似的宽高比的值：
+
+*`dpi_timings` 宽高比取值*
 
 | 宽高比 | 名称 | 值 |
 | -- | -- | -- |
@@ -755,6 +779,8 @@ dpi_timings=<h_active_pixels> <h_sync_polarity> <h_front_porch> <h_sync_pulse> <
 #### framebuffer_depth
 使用 `framebuffer_depth` 指定控制台帧缓存深度（以每像素比特为单位）。默认值为 `16`。
 
+*`framebuffer_depth` 取值*
+
 | framebuffer_depth | 结果 | 说明 |
 | 8 | 8 位帧缓冲 | 默认 RGB 调色板使屏幕无法读取 |
 | 16 | 16 位帧缓冲 |  |
@@ -769,6 +795,8 @@ dpi_timings=<h_active_pixels> <h_sync_polarity> <h_front_porch> <h_sync_pulse> <
 在使用旧版（pre-KMS）图形驱动程序的多显示器系统中，该选项会强制将特定的内部显示设备作为第一个 Linux 帧缓冲器（即 `/dev/fb0`）。
 
 可设置的选项有
+
+*`framebuffer_priority` 显示 ID*
 
 | 显示 | ID |
 | -- | -- |
@@ -790,6 +818,8 @@ dpi_timings=<h_active_pixels> <h_sync_polarity> <h_front_porch> <h_sync_pulse> <
 
 #### display_hdmi_rotate
 使用 `display_hdmi_rotate` 可旋转或翻转 HDMI 显示屏方向。默认值为 `0`。
+
+*`display_hdmi_rotate` 取值*
 
 | display_hdmi_rotate | 结果 |
 | -- | -- |

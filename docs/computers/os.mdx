@@ -5,7 +5,7 @@ title_meta: 在树莓派OS上使用音视频播放软件、安装Python
 description: 全面解析树莓派官方操作系统Raspberry Pi OS！基于Debian优化，支持35,000+软件包，提供软件管理（APT命令）、固件升级（rpi-update）、多媒体播放（VLC工具）、硬件控制（GPIO/VC命令）等核心功能，附Python开发指南与无障碍工具，助您高效开发与个性化配置树莓派设备。
 keywords: [Raspberry Pi OS, 树莓派操作系统, Debian系统, APT软件管理, 树莓派固件升级, VLC媒体播放, 树莓派GPIO控制, Python编程树莓派, 树莓派无障碍工具, 树莓派多媒体工具]
 last_update:
-  date: 2026-12-05
+  date: 2026-12-18
 ---
 import Normal from "../_normal.mdx";
 import Tabs from '@theme/Tabs';
@@ -35,8 +35,8 @@ Raspberry Pi OS 通过 [Raspberry Pi Imager](./imager.mdx) 安装，Imager 可�
 
 Raspberry Pi OS 提供三个版本：
 
-* **Raspberry Pi OS**（带基础软件的桌面版）是 Raspberry Pi Imager 中推荐的版本。它提供图形桌面环境，包含 Chromium 与 Firefox 网页浏览器、VLC 媒体播放器和 Thonny Python 环境等应用程序。
-* **Raspberry Pi OS Full**（带基础软件和推荐应用的桌面版），提供与默认 **Raspberry Pi OS** 版本相同的图形桌面环境和应用程序，但还包含 LibreOffice 办公套件、KiCad、Scratch 编程环境以及许多其他应用程序。
+* **Raspberry Pi OS**（带基础软件的桌面版）是 Raspberry Pi Imager 中推荐的版本。它提供图形桌面环境，包含 VLC 媒体播放器和 Thonny Python 环境等应用程序。
+* **Raspberry Pi OS Full**（带基础软件和推荐应用的桌面版），提供与默认 **Raspberry Pi OS** 版本相同的图形桌面环境和应用程序，但还包含 Chromium 和 Firefox 浏览器、LibreOffice 办公套件、KiCad、Scratch 编程环境以及许多其他应用程序。
 * **Raspberry Pi OS Lite**（仅命令行版，不含图形桌面）。此版本适合无显示器的服务器、嵌入式系统或较旧的树莓派型号，例如初代 Raspberry Pi、Raspberry Pi 2 和 Raspberry Pi Zero。
 
 ### 体系结构
@@ -60,6 +60,8 @@ Raspberry Pi OS 提供 64 位和 32 位两种版本。请根据您的树莓派�
 ### 更新当前的树莓派软件 {#update-software}
 
 请保持您树莓派上软件的最新状态。这有助于保护您的树莓派免受 [漏洞](https://cve.mitre.org/index.html) 攻击，并确保您获得最新的错误修复。同时也会更新您的 Linux 内核和固件。
+
+我们每天都会发布 Raspberry Pi OS 更新。由于 AI 工具发现和利用漏洞的速度很快，我们建议您每天安装这些更新；如果无法做到，至少每周安装一次。
 
 以下说明描述的是如何在您当前运行的 Raspberry Pi OS 主版本内（例如 Trixie）更新 **现有** 的安装。这不会将您的 Raspberry Pi OS 升级到新的主版本（例如从 Bookworm 升级到 Trixie）。关于升级操作系统的说明请参阅 [升级到新的主版本](#upgrade)。
 
@@ -277,7 +279,7 @@ Raspberry Pi OS 预装了 [VLC 媒体播放器](https://www.videolan.org/) 。�
 
 要从 Raspberry Pi Desktop 播放音频或视频文件，请在文件管理器中双击文件。这会自动启动 VLC 播放该文件。或者，从 **声音和视频** 菜单，启动 **VLC 媒体播放器**。然后，从 **媒体** 菜单中选择 **打开文件...** ，并导航到要播放的文件。
 
-默认情况下，Raspberry Pi OS 通过 HDMI 将音频发送到显示器。要将音频输出到耳机插孔或 USB 扬声器等不同接口，请右键单击系统托盘中的扬声器图标并选择一个选项。
+默认情况下，Raspberry Pi OS 通过 HDMI 将音频发送到显示器。要将音频输出到耳机插孔或 USB 扬声器等不同接口，请右键单击任务栏右上角的扬声器图标并选择一个选项。
 
 #### vlc 命令行
 
@@ -341,6 +343,8 @@ cvlc --play-and-exit -A alsa --alsa-audio-device <alsa-device> computer-startup-
 
 用以下选项之一替换`<alsa-device>`占位符：
 
+*音频输出的 ALSA 设备*
+
 | ALSA设备 | 描述 |
 | -- | -- |
 | `sysdefault:CARD=Headphones` | Raspberry Pi 4 及更早机型上的耳机插孔 |
@@ -369,6 +373,8 @@ aplay -L | grep sysdefault
    ```
 
 3. 将 `<drm-device>` 占位符替换为以下选项之一：
+
+*视频输出的直接渲染管理器（DRM）设备*
 
    | DRM 设备 | 描述 |
    | --- | --- |
@@ -446,6 +452,8 @@ card 编号在启动时动态分配，并且可能会根据所连接的硬件在
 #### get_throttled
 返回系统的节流状态。这是一个位模式标记。被设置的位表示以下含义：
 
+*`get_throttled` 各位含义*
+
 | Bit位 | 十六进制值 | 含义 |
 | -- | -- | -- |
 | 0 | `0x1` | 检测到欠压 |
@@ -462,6 +470,8 @@ card 编号在启动时动态分配，并且可能会根据所连接的硬件在
 
 #### measure_clock [时钟]
 返回指定时钟的当前频率。接受以下时钟值：
+
+*`measure_clock` 时钟值*
 
 | 时钟 | 描述 |
 | -- | -- |
@@ -483,6 +493,9 @@ card 编号在启动时动态分配，并且可能会根据所连接的硬件在
 
 #### measure_volts [模块]
 显示特定模块当前使用的电压，接受以下模块值：
+
+*`measure_volts` 电压块值*
+
 | 模块 | 十六进制值 |
 | -- | -- |
 | `core` | VC4核心电压 |
@@ -763,7 +776,7 @@ setuptools 66.1.1
 
 默认情况下，Thonny 使用系统 Python。不过，您可以点击 Thonny 窗口右下角的**解释器菜单**，切换到使用 Python 虚拟环境。选择一个已配置的环境，或使用 "Configure interpreter... "配置一个新的虚拟环境。
 
-<img src="/img/computers/os/thonny-venv.jpg" alt="thonny-venv" />
+<img src="/img/computers/os/thonny-venv.jpg" alt="Thonny 选项对话框打开在 Interpreter 选项卡，显示“New virtual environment”链接" />
 
 ## 在 Python 中使用 GPIO
 使用[GPIO Zero](https://gpiozero.readthedocs.io/)库可以轻松地使用Python控制GPIO设备。该库的完整文档位于[gpiozero.readthedocs.io](https://gpiozero.readthedocs.io/)。

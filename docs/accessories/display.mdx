@@ -4,7 +4,7 @@ draft: false
 description: 树莓派触摸显示屏是一款7英寸触摸屏LCD，适用于平板电脑、娱乐系统和信息仪表盘等交互式项目。该显示屏兼容Raspberry Pi B+及更高版本，通过DSI和GPIO连接器连接，支持自动检测。具备800×480px RGB LCD显示屏、24位色彩、10点多点触控、屏幕键盘和集成供电功能。可通过GPIO或微型USB供电，支持连接Compute Module，并可更改屏幕方向和触摸输入设置。
 keywords: [树莓派触摸显示屏, 7英寸触摸屏, 液晶显示, DSI连接, GPIO连接, 10点触控, 工业品质, 金属框架, 屏幕键盘, 屏幕方向, 触摸输入配置, Compute Module, Raspberry Pi]
 last_update: 
-  date: 2026-12-05
+  date: 2026-12-18
 ---
 import Normal from "../_normal.mdx";
 import Tabs from '@theme/Tabs';
@@ -248,6 +248,9 @@ Raspberry Pi Compute Module 不会自动检测触摸显示屏。
 3. 将 FFC 的另一端插入第 1 步中选择的端口，然后将固定夹推回原位。
 4. 参考下表，设置与第 1 步中创建的叠加条目对应的跳线。
 
+*按计算模块和 IO 板分类的 Touch Display 跳线设置*
+
+
 | 显示屏 | 板 | 操作 |
 | -- | -- | -- |
 | `DISP1/DSI1` | CMIO1 或 CMIO3 板上的 **CM1**、**CM3**、**CM3+** 或 **CM4S** | 使用跳线连接 GPIO `0` 到 `CD1_SDA`，`1` 到 `CD1_SCL` |
@@ -402,6 +405,9 @@ Raspberry Pi OS _Bookworm_ 及更高版本包含 **Squeekboard 屏幕键盘**。
 ### 设备树选项
 
 `vc4-kms-dsi-7inch` 叠加层支持以下选项：
+
+*`vc4-kms-dsi-7inch` 设备树选项*
+
 
 | DT参数 | 操作 |
 | -- | -- |

@@ -5,7 +5,7 @@ title_meta: 在树莓派5上运行AI模型 - 视觉AI与大语言模型LLM完整
 description: 在树莓派5上运行由Hailo NPU驱动的AI模型完整指南。支持AI Kit、AI HAT+和AI HAT+ 2三种硬件方案。包含视觉AI模型（对象检测、图像分割、姿势估计）和大语言模型LLM的详细配置步骤。涵盖硬件安装、软件依赖、PCIe Gen 3.0配置、rpicam-apps演示、Hailo Ollama服务器部署及Open WebUI界面设置。支持Hailo-8L、Hailo-8和Hailo-10H多种NPU芯片。提供完整的安装验证和故障排除指南。
 keywords: [树莓派5 AI, Hailo NPU, AI HAT+ 2, 大语言模型LLM, 视觉AI, 对象检测, YOLO模型, Hailo-10H, Hailo Ollama, Open WebUI, Docker, GenAI生成式AI, 神经网络加速, rpicam-apps, PCIe Gen 3.0]
 last_update: 
-  date: 2026-11-07
+  date: 2026-12-18
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -239,6 +239,9 @@ $ rpicam-hello
 以下 `rpicam-apps` 演示使用不同的 YOLO 模型通过 `rpicam-hello` 执行对象检测。每个演示都在检测到的对象周围绘制边界框，并支持修改输出的可选标志，例如 `-n` 关闭取景器，`-v 2` 仅显示文本输出。
 
 不同的演示在速度和准确性方面有不同的权衡。运行以下命令在树莓派 5 上尝试每个演示：
+
+*YOLO 目标检测演示*
+
 
 | 模型 | 命令 | 后处理阶段 |
 | -- | -- | -- |

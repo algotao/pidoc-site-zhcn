@@ -4,7 +4,7 @@ draft: false
 description: 树莓派智能显示模块（Smart Display Module）是计算模块 5（CM5）的转接板，可将 CM5 直接装入兼容 Intel SDM 规范的数字标牌显示器，无需外部线缆或外部电源。本文详细介绍其规格参数、接口引脚定义、CM5 与散热片、天线、M.2 设备的完整组装步骤，以及在装机状态下通过 Raspberry Pi Imager 烧录 CM5 的方法。
 keywords: [树莓派智能显示模块, Smart Display Module, SDM, 计算模块5, CM5, Intel SDM 规范, 数字标牌, M.2 M key, 外置天线, HDMI 输出, rpiboot]
 last_update:
-  date: 2026-12-05
+  date: 2026-12-18
 ---
 import Normal from "../_normal.mdx";
 
@@ -14,7 +14,7 @@ import Normal from "../_normal.mdx";
 
 更多信息请参阅 [产品页面](https://www.raspberrypi.com/products/smart-display-module)。
 
-<img src="/img/accessories/smart-display-module/smart-display-module-hero.png" width="80%" alt="树莓派智能显示模块" />
+<img src="/img/accessories/smart-display-module/smart-display-module-hero.png" width="80%" alt="装有 Compute Module 5 和散热器的 Raspberry Pi Smart Display Module" />
 *树莓派智能显示模块*
 
 如果您从夏普（Sharp）购买树莓派智能显示模块，模块中会预装一台已配置好的 CM5。更多信息请参阅 [夏普网站](https://business.sharpusa.com/computing)。
@@ -63,6 +63,9 @@ import Normal from "../_normal.mdx";
 
 Intel SDM 边缘连接器将以下接口或信号从 CM5 传输到宿主显示器：
 
+*Compute Module 5 接口及其对应的 Intel SDM 术语*
+
+
 | CM5 接口 | Intel SDM 接口 |
 | --- | --- |
 | HDMI0 | HDMI |
@@ -104,6 +107,9 @@ Intel SDM 边缘连接器将以下接口或信号从 CM5 传输到宿主显示�
 
 <img src="/img/accessories/smart-display-module/fan-header.jpg" alt="下方四对引脚的引脚排列" width="45%" />
 *下方四对引脚的引脚排列*
+
+*Smart Display Module 排针引脚功能*
+
 
 | 标签 | CM5 引脚名称 | 说明 |
 | --- | --- | --- |

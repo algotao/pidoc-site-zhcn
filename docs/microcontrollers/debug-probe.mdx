@@ -4,14 +4,14 @@ draft: false
 description: 树莓派官方调试探针（Debug-Probe）是一款即插即用的USB调试工具，支持ARM SWD（串行线调试）和UART串口功能，兼容CMSIS-DAP标准，适用于Windows/macOS/Linux平台。它无需焊接即可调试树莓派Pico等RP2040芯片设备，提供3.3V I/O电压、5个状态LED（含电源和活动指示灯），并配备多种转接线缆（如JST-SH转0.1英寸接头）。通过OpenOCD和GDB可实现二进制文件上传、断点调试及串口通信（如UART0数据转发至CDC UART）。支持固件升级（UF2文件），并提供开源原理图与机械图纸。配套VS Code扩展简化开发流程，适用于嵌入式开发与故障排查。
 keywords: [树莓派调试探针, Raspberry Pi Debug Probe, SWD调试, UART串口, CMSIS-DAP, OpenOCD, GDB, RP2040, Pico调试, ARM调试, USB调试工具, 嵌入式开发, 固件升级, VS Code扩展, JST-SH线缆, 串口通信, CDC UART, 开源硬件]
 last_update: 
-  date: 2026-09-04
+  date: 2026-12-18
 ---
 import Normal from "../_normal.mdx";
 
 # 调试探针Debug-Probe
 
 ## 关于调试探针
-<img src="/img/microcontrollers/debug-probe/debug-probe.jpg" alt="调试探针" />
+<img src="/img/microcontrollers/debug-probe/debug-probe.jpg" alt="Debug Probe 电路板以及外壳两半、USB 线和调试线缆" />
 树莓派调试探针（Debug Probe）是一款 USB 设备，提供 UART 串行端口和标准 Arm 串行线调试 (SWD) 接口。该探针专为方便、无焊、即插即用的调试而设计。它具有以下功能：
 - USB 至 ARM [串行线调试](https://support.arm.com/documentation/ihi0031/a/The-Serial-Wire-Debug-Port--SW-DP-/Introduction-to-the-ARM-Serial-Wire-Debug--SWD--protocol) (SWD) 端口
 - USB 至 UART 桥接器
@@ -28,7 +28,7 @@ import Normal from "../_normal.mdx";
 ### 调试探针
 该探针的标称 I/O 电压为 3.3V。
 
-<img src="/img/microcontrollers/debug-probe/the-probe.png" alt="探针" width="70%" />
+<img src="/img/microcontrollers/debug-probe/the-probe.png" alt="Debug Probe 及三根线缆：3 针调试转 3 针调试、3 针调试转 0.1 英寸排母、3 针调试转 0.1 英寸排针" width="70%" />
 
 调试探针随附一条 USB 电源线和三条调试线：
 - 三针 JST-SH 连接器转 3 针 JST-SH 连接器电缆
@@ -54,14 +54,14 @@ import Normal from "../_normal.mdx";
 
 调试探针有五个 LED 灯，其中一个红色 LED 灯指示电源，另外四个指示活动的 LED 灯分别是：
 
-<img src="/img/microcontrollers/debug-probe/debug-leds.png" alt="调试LED" width="70%" />
+<img src="/img/microcontrollers/debug-probe/debug-leds.png" alt="Debug Probe LED：红色电源 LED、UART TX 和 RX 活动 LED，以及 DAP 运行和连接 LED" width="70%" />
 
 :::note[注意]
 OpenOCD 会在目标连接时打开两个 DAP LED 指示灯，并在调用 `DAP_DISCONNECT` 时关闭它们。
 :::
 
 ## 开始
-<img src="/img/microcontrollers/debug-probe/labelled-wiring.jpg" alt="标记接线" />
+<img src="/img/microcontrollers/debug-probe/labelled-wiring.jpg" alt="Debug Probe 连接在面包板上的 Raspberry Pi Pico H，标有 UART 串口和 SWD 调试连接" />
 
 根据您的设置，有几种方法可以将调试探针连接到 [Pico 系列设备](./pico-series.mdx)。下面，我们将调试探针连接到 Raspberry Pi Pico H，它有一个较新的用于 SWD 的三针 JST-SH 连接器。
 
@@ -78,7 +78,7 @@ OpenOCD 会在目标连接时打开两个 DAP LED 指示灯，并在调用 `DAP_
  如果您拥有非 H 型 Pico 或 Pico W（无 JST-SH 连接器），仍可将其连接至调试探针。将一个公连接器焊接到电路板上的 `SWCLK`、`GND` 和 `SWDIO` 针座引脚上。使用调试探针随附的备用 3 针 JST-SH 连接器转 0.1 英寸接头（母头）电缆，连接至调试探针 "D "端口。将 Pico 或 Pico W 上的 `SWCLK`、`GND` 和 `SWDIO` 分别连接至调试探针的 `SC`(橙色)、`GND`(黑色) 和 `SD`(黄色) 引脚。
 :::
 
-<img src="/img/microcontrollers/debug-probe/wiring.png" alt="标记接线" width="70%" />
+<img src="/img/microcontrollers/debug-probe/wiring.png" alt="Debug Probe UART 线缆连接到面包板上 Raspberry Pi Pico H 的 UART 引脚，SWD 线缆连接到其调试连接器" width="70%" />
 
 ## 安装工具
 
@@ -155,9 +155,12 @@ $ gdb blink.elf
 ## 串行连接
 确保调试探针与树莓派Pico的 UART 引脚相连。
 
-<img src="/img/microcontrollers/debug-probe/wiring.png" alt="接线" width="70%" />
+<img src="/img/microcontrollers/debug-probe/wiring.png" alt="Debug Probe UART 线缆连接到面包板上 Raspberry Pi Pico H 的 UART 引脚，SWD 线缆连接到其调试连接器" width="70%" />
 
 树莓派Pico UART0 的默认引脚如下：
+
+*Raspberry Pi Pico 的默认 UART0 引脚*
+
 
 | 默认 UART0 | 物理引脚 | GPIO 引脚 |
 | -- | -- | -- |
@@ -200,7 +203,7 @@ minicom -b 115200 -o -D /dev/ttyACM0
 
 对于支持它的终端程序，USB 串行 UART 的描述会在 USB 设备描述中公布。
 
-<img src="/img/microcontrollers/debug-probe/description.jpg" alt="描述" width="70%" />
+<img src="/img/microcontrollers/debug-probe/description.jpg" alt="串口终端端口列表，显示带有唯一序列号的 Debug Probe" width="70%" />
 
 该描述中的唯一序列号意味着在 Windows 系统中，每个设备的 COM 端口编号都是 "粘性 "的，这将允许您编写 `udev` 规则，将命名的设备节点与特定调试探针关联起来。
 
@@ -310,6 +313,6 @@ lsusb -v -d 2e8a:000c | grep bcdDevice
 
 原理图上显示的测试点 (TP) 位置如下图所示。
 
-<img src="/img/microcontrollers/debug-probe/debug-probe-tps.jpg" alt="调试探针TP" width="70%" />
+<img src="/img/microcontrollers/debug-probe/debug-probe-tps.jpg" alt="Debug Probe 电路板布局，显示元件位置和测试点 TP1 至 TP27" width="70%" />
 
 <Normal />

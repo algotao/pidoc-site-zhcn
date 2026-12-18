@@ -4,7 +4,7 @@ draft: false
 description: Connect for Organisations 是树莓派官方提供的企业级远程设备管理解决方案。支持多用户共享设备访问、屏幕共享、远程 Shell、设备转移、设备标记、双因素认证、审计日志、管理API、设备身份、远程更新等功能。
 keywords: [Raspberry Pi Connect, Connect for Organisations, 远程管理, 设备管理, 企业版, 组织版, 团队协作, 双因素认证, 审计日志, 管理API, 设备身份, 批量配置]
 last_update: 
-  date: 2026-12-05
+  date: 2026-12-18
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -202,6 +202,8 @@ import Normal from "../_normal.mdx";
 要按设备名称或序列号搜索，在搜索栏中输入任意文本。结果会随输入自动更新。
 
 要按特定属性筛选，输入限定符后跟冒号和值。可用的限定符有：
+
+*筛选设备的搜索限定符*
 
 | 限定符 | 说明 |
 |--------|------|
@@ -596,6 +598,8 @@ Content-Type: application/json; charset=utf-8
 * **public_key**：设备身份对应的 PEM 编码公钥。
 
 否则，您会收到以下响应之一：
+
+*创建设备身份的错误响应*
 
 | 响应 | 说明 | 示例 |
 |------|------|------|
@@ -996,6 +1000,8 @@ Content-Type: application/json; charset=utf-8
 
 否则，您将收到以下响应之一：
 
+*显示工件的错误响应*
+
 | 响应 | 说明 |
 | --- | --- |
 | **401 Unauthorized** | 管理 API 访问令牌无效。 |
@@ -1227,6 +1233,8 @@ curl --header 'Authorization: Bearer rporg_accesstokenhere' 'https://api.connect
 `page` 和 `per_page` 查询参数的用法与[列出设备](#列出设备)相同。
 
 否则，您会收到以下响应之一：
+
+*列出部署的错误响应*
 
 | 响应 | 说明 | 示例 |
 |------|------|------|
@@ -1647,6 +1655,8 @@ Content-Type: application/json; charset=utf-8
 
 否则，您会收到以下响应之一：
 
+*显示授权密钥的错误响应*
+
 | 响应 | 说明 |
 |------|------|
 | **401 Unauthorized** | 管理 API 访问令牌无效。 |
@@ -1710,6 +1720,8 @@ Content-Type: application/json; charset=utf-8
 
 否则，您会收到以下响应之一：
 
+*更新授权密钥的错误响应*
+
 | 响应 | 说明 | 示例 |
 |------|------|------|
 | **401 Unauthorized** | 管理 API 访问令牌无效。 | |
@@ -1766,6 +1778,8 @@ Content-Type: application/json; charset=utf-8
 ```
 
 否则，您会收到以下响应之一：
+
+*删除授权密钥的错误响应*
 
 | 响应 | 说明 |
 |------|------|
@@ -1949,6 +1963,8 @@ Content-Type: application/json; charset=utf-8
 
 否则，您会收到以下响应之一：
 
+*显示设备的错误响应*
+
 | 响应 | 说明 |
 |------|------|
 | **401 Unauthorized** | 管理 API 访问令牌无效。 |
@@ -2027,6 +2043,8 @@ Content-Type: application/json; charset=utf-8
 ```
 
 否则，您会收到以下响应之一：
+
+*更新设备的错误响应*
 
 | 响应 | 说明 | 示例 |
 |------|------|------|

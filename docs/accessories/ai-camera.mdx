@@ -4,7 +4,7 @@ draft: false
 description: Raspberry Pi AI 摄像头搭载索尼 IMX500 成像传感器，为各类摄像头应用提供低延迟、高性能的 AI 功能。本文详细介绍了如何在 Raspberry Pi 5 或 4 Model B 上安装和配置 AI 摄像头，包括固件安装、系统更新及运行预装神经网络模型（如 MobileNet SSD 和 PoseNet）的步骤。通过 rpicam-apps 和 Picamera2 等工具，用户可以轻松部署和运行自定义神经网络模型，实现物体检测、姿态估计等功能。文章还深入解析了 AI 摄像头的工作原理、系统架构及模型部署流程，帮助开发者充分利用 AI 加速器，提升图像处理效率。
 keywords: [Raspberry Pi AI 摄像头, 索尼 IMX500, 神经网络模型, rpicam-apps, Picamera2, MobileNet SSD, PoseNet, 物体检测, 姿态估计, AI 加速器, 图像处理, 模型部署, 输入张量, 输出张量, Raspberry Pi 5, Raspberry Pi 4 Model B]
 last_update: 
-  date: 2026-12-05
+  date: 2026-12-18
 ---
 import TabItem from '@theme/TabItem';
 import Tabs from '@theme/Tabs';
@@ -482,6 +482,8 @@ Picamera2 中的 IMX500 集成与 `rpicam-apps` 中的集成非常相似。Picam
 
 `libcamera` 返回以下 IMX500 控制：
 
+*IMX500 `libcamera` 控件*
+
 <table>
   <tr>
     <td>控制</td>
@@ -579,6 +581,8 @@ completed_request->post_process_metadata.Get("object_detect.results", detections
 
 下表列出了 `IMX500PostProcessingStage` 提供的全部辅助函数：
 
+*`IMX500PostProcessingStage` 中的辅助函数*
+
 | 功能 | 说明 |
 | -- | -- |
 | `Read()` | 通常从 `<派生类>::Read()`调用，该函数读取配置参数，用于输入张量解析和保存。此函数还读取神经网络模型文件字符串（`network_file`），并设置固件，以便在摄像头打开时加载。 |
@@ -637,6 +641,8 @@ def parse_detections(request, stream='main'):
 
 #### 模型与传感器信息 {#imx500-picamera2-model-helpers}
 
+*Picamera2 IMX500 模型和传感器信息辅助函数*
+
 | 函数或属性 | 说明 |
 | -- | -- |
 | `IMX500.config`（属性） | 返回神经网络配置字典。 |
@@ -646,12 +652,16 @@ def parse_detections(request, stream='main'):
 
 #### 输出张量 {#imx500-picamera2-tensor-helpers}
 
+*Picamera2 IMX500 输出张量辅助函数*
+
 | 函数 | 说明 |
 | -- | -- |
 | `IMX500.get_outputs(metadata)` | 根据 Picamera2 图像元数据返回输出张量。 |
 | `IMX500.get_output_shapes(metadata)` | 根据 Picamera2 图像元数据返回所用神经网络模型的输出张量形状。 |
 
 #### 感兴趣区域 {#imx500-picamera2-roi-helpers}
+
+*Picamera2 IMX500 感兴趣区域辅助函数*
 
 | 函数 | 说明 |
 | -- | -- |
@@ -661,11 +671,15 @@ def parse_detections(request, stream='main'):
 
 #### 坐标转换 {#imx500-picamera2-coordinate-helpers}
 
+*Picamera2 IMX500 坐标转换辅助函数*
+
 | 函数 | 说明 |
 | -- | -- |
 | `IMX500.convert_inference_coords(coords, metadata, picamera2)` | 将坐标 _coords_ 从输入张量坐标空间转换为最终 ISP 输出图像空间。必须传入该图像的 Picamera2 元数据和 Picamera2 对象。从原始传感器图像到完全处理的 ISP 输出图像之间会发生多次缩放/裁剪/平移，该函数将输出张量提供的坐标转换为执行这些操作后的等效坐标。 |
 
 #### 诊断 {#imx500-picamera2-diagnostic-helpers}
+
+*Picamera2 IMX500 诊断辅助函数*
 
 | 函数 | 说明 |
 | -- | -- |
@@ -675,6 +689,8 @@ def parse_detections(request, stream='main'):
 ### `rpicam-apps` 与 Picamera2 帮助程序对比 {#rpicam-apps-picamera2-comparison}
 
 下表将 `rpicam-apps` 的 `IMX500PostProcessingStage` 基类中的辅助函数映射到 Picamera2 的 `IMX500` 类中的对应函数：
+
+*`rpicam-apps` 与 Picamera2 IMX500 辅助函数对照*
 
 | 用途 | `rpicam-apps`（`IMX500PostProcessingStage`） | Picamera2（`IMX500`） |
 | -- | -- | -- |

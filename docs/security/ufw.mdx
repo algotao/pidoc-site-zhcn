@@ -6,7 +6,7 @@ draft: false
 description: "使用 Uncomplicated Firewall (UFW) 在树莓派上配置防火墙 — 安装、启用、allow/deny 规则、高级规则和规则管理。"
 keywords: [UFW, Uncomplicated Firewall, 防火墙, iptables, netfilter, 网络安全, 端口管理, 速率限制, 树莓派安全]
 last_update:
-  date: 2026-08-09
+  date: 2026-12-18
 ---
 
 # UFW 防火墙
@@ -40,6 +40,9 @@ UFW 是一个用于定义防火墙访问规则的命令行程序。ufw 命令的
 
 如果您通过 SSH 连接，建议的操作流程如下：
 
+*通过 SSH 安装并启用 UFW 的步骤*
+
+
 | 步骤 | 说明 | 命令 |
 |------|------|------|
 | 1 | 更新软件包列表。 | `sudo apt-get update` |
@@ -65,6 +68,9 @@ $ sudo ufw disable
 * 拒绝访问特定端口或服务：`sudo ufw deny [rule]`
 
 下表提供了具体示例。
+
+*UFW `allow` 和 `deny` 命令示例*
+
 
 | 命令 | 说明 |
 |------|------|
@@ -127,6 +133,9 @@ $ sudo ufw allow in on eth0 to any port 80 proto tcp
 ## 规则管理
 
 UFW 按顺序处理规则，因此较早的规则优先于较晚的规则。下表列出了一些有用的命令，帮助您检查当前的防火墙配置并在必要时删除规则。
+
+*管理 UFW 规则命令*
+
 
 | 命令 | 说明 |
 |------|------|

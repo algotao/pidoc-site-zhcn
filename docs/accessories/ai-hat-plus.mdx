@@ -4,7 +4,7 @@ draft: false
 description: Raspberry Pi AI HAT+ 是一款专为 Raspberry Pi 5 设计的人工智能附加板，内置 Hailo-8L 或 Hailo-8 神经网络推理加速器，提供 13 TOPS 和 26 TOPS 两种型号，适用于过程控制、安防、家庭自动化和机器人等应用。通过 PCIe 接口与 Raspberry Pi 5 通信，AI HAT+ 能显著提升人工智能计算任务的性能，自动检测并利用 NPU 执行任务。本文详细介绍了 AI HAT+ 的安装步骤，包括固件更新、硬件连接及与 Raspberry Pi Active Cooler 的搭配使用，确保最佳性能。安装完成后，Raspberry Pi OS 内置的 rpicam-apps 相机应用程序将自动利用 NPU 运行兼容的后处理任务，简化 AI 应用的部署与运行。
 keywords: [Raspberry Pi AI HAT+, Hailo AI 加速器, Raspberry Pi 5, NPU, 人工智能, 机器学习, 神经网络推理, PCIe 接口, 13 TOPS, 26 TOPS, 安装指南, AI 应用, 过程控制, 安防, 家庭自动化, 机器人, rpicam-apps, Raspberry Pi Active Cooler]
 last_update: 
-  date: 2026-01-31
+  date: 2026-12-18
 ---
 import Normal from "../_normal.mdx";
 
@@ -15,10 +15,10 @@ AI HATs是树莓派5的扩展板，内置人工智能加速芯片：Hailo 神经
 
 AI HAT采用新版树莓派HAT规范，标记为加号(**\+**)。目前提供两种型号：**AI HAT+**与**AI HAT+ 2**。更多信息请参阅 [AI HAT 型号](#型号)。这些AI HAT提供不同性能版本，以每秒万亿次运算（TOPS）衡量推理性能。AI HAT+提供**13 TOPS**或**26 TOPS**版本；AI HAT+ 2仅提供**40 TOPS**版本。更多信息请参阅 [AI HAT TOPS](#性能tops版本)。
 
-<img src="/img/accessories/ai-hat-plus/ai-hat-plus-hero.jpg" width="50%" alt="26万亿次操作每秒（TOPS）树莓派AI HAT+" />
+<img src="/img/accessories/ai-hat-plus/ai-hat-plus-hero.jpg" width="50%" alt="26 TOPS AI HAT+ 安装在 Raspberry Pi 5 上，通过垫片固定并连接 PCIe 排线" />
 *26万亿次操作每秒（TOPS）树莓派AI HAT+*
 
-<img src="/img/accessories/ai-hat-plus/ai-hat-plus-2-hero.jpg" width="50%" alt="40万亿次操作每秒（TOPS）树莓派AI HAT+ 2" />
+<img src="/img/accessories/ai-hat-plus/ai-hat-plus-2-hero.jpg" width="50%" alt="AI HAT+ 2 安装在 Raspberry Pi 5 上，展示 Hailo NPU 和内存芯片" />
 *40万亿次操作每秒（TOPS）树莓派AI HAT+ 2*
 
 ## 工作原理
@@ -38,6 +38,9 @@ AI HAT通过集成树莓派5主板，利用板载Hailo神经处理单元（加�
 :::tip
 **AI Kit** 与 AI HAT+ 的 Hailo-8L 型号规格相同且功能等效。但 AI Kit 已停产，建议使用本页所述的 AI HAT 系列产品。
 :::
+
+*AI HAT+ 与 AI HAT+ 2 功能差异*
+
 
 | 特性 | AI HAT+ | AI HAT+ 2 |
 | -- | -- | -- |
@@ -65,19 +68,19 @@ AI HAT通过集成树莓派5主板，利用板载Hailo神经处理单元（加�
 
 下图展示AI HAT+的近似物理尺寸（单位：毫米）。AI HAT+ 约为 66 mm × 56.5 mm。Hailo NPU 周围设有金属外壳，尺寸约为 17 mm × 17 mm。
 
-<img src="/img/accessories/ai-hat-plus/aihat-plus-mechanical.png" width="60%" alt="AI HAT+ 机械结构图；所有尺寸均为毫米单位近似值" />
+<img src="/img/accessories/ai-hat-plus/aihat-plus-mechanical.png" width="60%" alt="AI HAT+ 机械结构图：65 mm × 56.5 mm 电路板，NPU 尺寸 17 mm × 17 mm" />
 *AI HAT+ 机械结构图；所有尺寸均为毫米单位近似值*
 
 ### AI HAT+ 2 及散热器规格
 
 下图展示了AI HAT+ 2的近似物理尺寸（单位：毫米）。AI HAT+ 2尺寸约为66毫米×56.5毫米。Hailo NPU尺寸约为15毫米×15毫米，SDRAM尺寸约为14.5毫米×10毫米。
 
-<img src="/img/accessories/ai-hat-plus/aihat-plus-2-mechanical.png" width="60%" alt="AI HAT+ 机械结构图；所有尺寸均为毫米单位近似值" />
+<img src="/img/accessories/ai-hat-plus/aihat-plus-2-mechanical.png" width="60%" alt="AI HAT+ 2 机械结构图：65 mm × 56.5 mm 电路板，NPU 尺寸 15 mm × 15 mm，内存芯片尺寸 10 mm × 14.6 mm" />
 *AI HAT+ 2 机械结构图；所有尺寸均为近似值且单位为毫米*
 
 下图展示了 AI HAT+ 2 散热器的近似物理尺寸（单位：毫米）。考虑到散热器两端用于固定至AI HAT+ 2的推针孔，散热器整体尺寸约为42.5毫米×64毫米。安装推针时，AI HAT+ 2高度约为14毫米；移除推针后，高度约为3.2毫米。
 
-<img src="/img/accessories/ai-hat-plus/aihat-plus-2-heatsink-mechanical.png" width="60%" alt="AI HAT+ 2散热器机械示意图；所有尺寸均为毫米单位近似值" />
+<img src="/img/accessories/ai-hat-plus/aihat-plus-2-heatsink-mechanical.png" width="60%" alt="AI HAT+ 2 散热器机械结构图：64 mm × 42.5 mm，高 3.2 mm，带推钉时高 14 mm" />
 *AI HAT+ 2散热器机械示意图；所有尺寸均为毫米单位近似值*
 
 ## 硬件组装
@@ -94,7 +97,7 @@ AI HAT+ 和 AI HAT+ 2 均配备以下安装硬件：
 - GPIO堆叠接头。
 - 平面排线。
 
-<img src="/img/accessories/ai-hat-plus/ai-hat-plus-installation-02.png" width="60%" alt="AI HAT安装硬件示意图" />
+<img src="/img/accessories/ai-hat-plus/ai-hat-plus-installation-02.png" width="60%" alt="四个垫片、螺钉、GPIO 堆叠排针和排线安装到 Raspberry Pi 5 的分解图" />
 *AI HAT安装硬件示意图*
 
 此外您还需要：
@@ -111,7 +114,7 @@ AI HAT+ 2 附带额外散热片需安装在扩展板顶部。建议同时安装�
 
 我们建议您为树莓派 5 安装主动散热器。若想跳过此步骤，或您的树莓派 5 已安装主动散热器，请直接进入下一步。
 
-<img src="/img/accessories/ai-hat-plus/ai-hat-plus-installation-01.png" width="60%" alt="AI HAT安装硬件示意图" />
+<img src="/img/accessories/ai-hat-plus/ai-hat-plus-installation-01.png" width="60%" alt="Active Cooler 安装在 Raspberry Pi 5 上，风扇排线已插入风扇插槽" />
 
 首先确保树莓派5已断电，然后：.
 

@@ -5,7 +5,7 @@ title_meta: 在树莓派运行 libcamera 及 rpicam 等系列工具实现拍照�
 description: 全面掌握树莓派摄像头应用！本文详细介绍如何使用rpicam-apps软件套件进行图像捕捉、视频录制、对象检测、图像分割等，支持多种摄像头模块（如HQ、GS、AI摄像头）。提供命令行选项、后处理框架（含TensorFlow Lite集成）、多摄像头同步及网络流媒体传输方法，助您实现高效的树莓派视觉应用开发。
 keywords: [树莓派摄像头应用, rpicam-apps, 图像捕捉, 视频录制, 对象检测, 图像分割, TensorFlow Lite, 多摄像头同步, 网络流媒体, 后处理框架, 树莓派视觉开发]
 last_update:
-  date: 2026-12-05
+  date: 2026-12-18
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -572,6 +572,8 @@ rpicam-detect -t 0 -o cat%04d.jpg --lores-width 400 --lores-height 300 --post-pr
 - 将非标准驱动程序或覆盖层与正式的 Raspberry Pi 摄像头一起使用
 
 Raspberry Pi OS 可在 `/boot/firmware/config.txt` 中识别以下覆盖层。
+
+*`config.txt` 摄像头覆盖层*
 
 | 摄像头模块 | 在 `/boot/firmware/config.txt` 中设置 |
 | -- | -- |
@@ -1198,6 +1200,8 @@ rpicam-hello --config example_configuration.txt
 
 在桌面环境中运行时，将提供的字符串设置为预览窗口的标题。支持以下图像元数据替换：
 
+*`info-text` 元数据指令*
+
 | 指令 | 替换 |
 | -- | -- |
 | `%frame` | 帧的序列号 |
@@ -1424,6 +1428,8 @@ Raspberry Pi 5 及更高版本设备具有板载 HDR 模式。
 #### awb
 
 设置自动白平衡 (AWB) 模式。接受以下值：
+
+*`awb` 模式与色温范围*
 
 | 模式名称 | 色温 |
 | -- | -- |
@@ -2034,6 +2040,8 @@ rpicam-hello --post-process-file negate.json
 
 您可以使用以下参数配置此阶段：
 
+*`hdr` 参数*
+
 |  |  |
 | -- | -- |
 | `num_frames` | 要累积的帧数；对于 DRC，使用 1；对于 HDR，尝试使用 8 |
@@ -2129,6 +2137,8 @@ picam-still -o test.jpg --ev -2 --denoise cdn_off --post-process-file hdr.json
 
 您可以使用以下参数配置此阶段，传递的尺寸占低分辨率图像大小的比例在 0 和 1 之间：
 
+*`motion_detect` 参数*
+
 |  |  |
 | -- | -- |
 | `roi_x` | 用于比较的相关区域的 x 偏移量（比例介于 0 和 1 之间） |
@@ -2179,6 +2189,8 @@ rpicam-hello --lores-width 128 --lores-height 96 --post-process-file motion_dete
 
 您可以使用以下参数配置此阶段：
 
+*`sobel_cv` 参数*
+
 |  |  |
 | -- | -- |
 | `ksize` | Sobel 过滤器的内核大小 |
@@ -2202,6 +2214,8 @@ rpicam-hello --lores-width 128 --lores-height 96 --post-process-file motion_dete
 该阶段使用 OpenCV Haar 分类器检测图像中的人脸。它以 `face_detect.results` 为关键字返回人脸位置元数据，并可选择在图像上绘制人脸位置。
 
 您可以使用以下参数配置此阶段：
+
+*`face_detect_cv` 参数*
 
 |  |  |
 | -- | -- |
@@ -2251,6 +2265,8 @@ rpicam-hello --lores-width 128 --lores-height 96 --post-process-file motion_dete
 
 您可以使用以下参数配置此阶段：
 
+*`annotate_cv` 参数*
+
 |  |  |
 | -- | -- |
 | `text` | 要写入的文本字符串。 |
@@ -2298,6 +2314,8 @@ sudo apt install libtensorflow-lite-dev
 `object_classify_tf` 使用 Google MobileNet v1 模型对摄像头图像中的物体进行分类。该阶段需要一个 [`labels.txt`文件](https://storage.googleapis.com/download.tensorflow.org/models/mobilenet_v1_1.0_224_frozen.tgz)。
 
 您可以使用以下参数配置此阶段：
+
+*`object_classify_tf` 参数*
 
 |  |  |
 | -- | -- |
@@ -2350,6 +2368,8 @@ rpicam-hello --post-process-file object_classify_tf.json --lores-width 224 --lor
 
 您可以使用以下参数配置此阶段：
 
+*`pose_estimation_tf` 参数*
+
 |  |  |
 | -- | -- |
 | `refresh_rate` | 模型运行之间必须间隔的帧数 |
@@ -2359,6 +2379,8 @@ rpicam-hello --post-process-file object_classify_tf.json --lores-width 224 --lor
 使用单独的 `plot_pose_cv` 阶段将检测到的姿势绘制到主图像上。
 
 可以使用以下参数配置 `plot_pose_cv` 阶段：
+
+*`plot_pose_cv` 参数*
 
 |  |  |
 | -- | -- |
@@ -2396,6 +2418,8 @@ rpicam-hello --post-process-file pose_estimation_tf.json --lores-width 258 --lor
 
 您可以使用以下参数配置此阶段：
 
+*`object_detect_tf` 参数*
+
 |  |  |
 | -- | -- |
 | `refresh_rate` | 模型运行之间必须间隔的帧数 |
@@ -2408,6 +2432,8 @@ rpicam-hello --post-process-file pose_estimation_tf.json --lores-width 258 --lor
 使用单独的 `object_detect_draw_cv` 阶段将检测到的对象绘制到主图像上。
 
 您可以使用以下参数配置 `object_detect_draw_cv` 阶段：
+
+*`object_detect_draw_cv` 参数*
 
 |  |  |
 | -- | -- |
@@ -2449,6 +2475,8 @@ rpicam-hello --post-process-file object_detect_tf.json --lores-width 400 --lores
 该阶段在大小为 257×257 的图像上运行。由于 YUV420 图像的尺寸必须均匀，因此低分辨率图像的宽度和高度至少应为 258 像素。该阶段将 257×257 值的向量添加到图像元数据中，其中每个值表示像素所属的类别。您还可以选择在图像右下角绘制分割表示。
 
 您可以使用以下参数配置该阶段：
+
+*`segmentation_tf` 参数*
 
 |  |  |
 | -- | -- |
@@ -3117,6 +3145,8 @@ V4L2 驱动程序为访问摄像头和编解码器功能提供了一个标准的
 
 ### 使用 libcamera 时的设备节点
 
+*使用 `libcamera` 时的 V4L2 设备节点*
+
 | /dev/videoX | 默认操作 |
 | -- | -- |
 | `video0` | 第一个 CSI-2 接收器的 Unicam 驱动程序。 |
@@ -3156,6 +3186,8 @@ Unicam 模块有一个完全开源的内核驱动程序；该内核模块名为 
 *bcm2835-unicam 架构图*
 
 主线 Linux 包含一系列现有驱动程序。Raspberry Pi 内核树中有一些额外的驱动程序和设备树（Device Tree）覆盖层，可以对它们进行配置：
+
+*树莓派内核中的 CSI-2 驱动*
 
 | 设备 | 设备类型 | 备注 |
 | -- | -- | -- |
@@ -3262,6 +3294,8 @@ HDMI 通过接收设备公布其可支持的所有模式的 [EDID](https://en.wi
 该驱动程序使用 `config.txt` dtoverlay `tc358743` 加载。
 
 该芯片还支持通过 I2S 捕捉立体声 HDMI 音频。Auvidea 电路板将相关信号分解到一个针座上，然后连接到树莓派的 40 针座上。所需接线如下
+
+*Auvidea B101 和 40 针排针上的 TC358743 I2S 音频连接*
 
 | 信号 | B101针座 | 40针座 | BCM GPIO |
 | -- | -- | -- | -- |
