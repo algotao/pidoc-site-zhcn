@@ -2,6 +2,8 @@
 
 [项目站点](https://pidoc.cn) · [GitHub 仓库](https://github.com/algotao/pidoc-site-zhcn) · [更新记录](https://pidoc.cn/blog)
 
+> **使用说明**：本仓库开源，可自由使用。如整站引用或镜像，建议按每月一次的频率跟随本仓库更新。项目持续为爱好者提供最新、有用内容。杜绝陈旧落后内容对爱好者造成困扰。
+
 本仓库是 [Raspberry Pi 官方文档](https://www.raspberrypi.com/documentation/) 的中文翻译与本地化站点，同时收录 [GPIO Zero 文档](https://gpiozero.readthedocs.io/) 译文、Pico SDK API 参考，以及本站原创的常用操作、下载页等内容。译文按上游英文文档的 commit 增量同步，每次同步的上游版本与变更摘要记录在 [blog/release.mdx](blog/release.mdx)。
 
 技术栈：Docusaurus 3.10（`@docusaurus/preset-classic`）、React 18、[Typesense](https://typesense.org/) 全文搜索；站点语言固定为 `zh-Hans`。需要 Node.js >= 18（见 [package.json](package.json) 的 `engines`）。
@@ -39,7 +41,7 @@ npm run serve     # 本地预览 build/ 结果
 | [docs/pidoc/](docs/pidoc/) | 中文站原创内容：Docker/镜像源/远程监控安装、本站架构、提问指南等 |
 | [gpiozero/](gpiozero/) | GPIO Zero 译文，作为**第二个文档实例**挂载在 `/gpiozero/` |
 | [blog/](blog/) | `release.mdx` 更新日志、`authors.yml` 作者信息 |
-| [src/pages/](src/pages/) | 首页、`downloads/` 下载页（Imager、Raspberry Pi OS、Ubuntu） |
+| [src/pages/](src/pages/) | 首页、`downloads/` 下载页（Raspberry Pi OS、Ubuntu 与 Imager 下载入口） |
 | [src/components/](src/components/)、[src/css/](src/css/) | 首页卡片组件与全局样式覆盖 |
 | [static/](static/) | 图片（`img/`、`gpiozeroimg/`）、favicon、统计脚本、`robots.txt` |
 | [docusaurus.config.js](docusaurus.config.js) | 站点、导航、插件、Typesense 搜索与统计脚本配置 |
@@ -54,7 +56,7 @@ npm run serve     # 本地预览 build/ 结果
 - **两套文档实例**：主文档由 classic preset 提供，GPIO Zero 由 `docusaurus.config.js` 中额外的 `@docusaurus/plugin-content-docs`（`id: gpiozero`）提供，二者共用 `sidebars.js` 的自动生成侧边栏。
 - **搜索**：站点搜索走 Typesense，前端配置在 `themeConfig.typesense`；请求通过 nginx 的 `/search-api` 同源反代，索引 collection 为 `pidoc`，并针对中文做了权重与容错参数调优。索引抓取和服务端部署不在本仓库内。
 - **下载页**：`src/pages/downloads/` 中的镜像、Imager 链接指向外部 `https://dl.pidoc.cn/`，仓库不包含镜像文件；`pages.exclude` 已排除 `/imager/**`、`**/dl/**` 路径。
-- **统计与 SEO**：`docusaurus.config.js` 注入 51.la、Clarity 脚本与站点验证 meta，并启用 sitemap。
+- **统计与 SEO**：`docusaurus.config.js` 通过 `scripts` 加载 51.la（`/js-sdk-pro.min.js`、`/js/51la.js`）与 Clarity（`/js/bing.js`）脚本，`metadata` 配置神马站点验证 `shenma-site-verification`，并启用 sitemap。
 
 ## 构建与发布
 
@@ -78,7 +80,7 @@ npm run serve     # 本地预览 build/ 结果
 
 ## 许可
 
-站点内容以 [CC BY-SA 4.0](LICENSE) 共享，与英文上游相同（署名-相同方式共享，详见 [LICENSE](LICENSE) 全文及各页页脚声明）；转载请保留出处。`gpiozero/` 译文按其上游的 BSD-3-Clause 发布，Pico SDK 示例代码为 3-Clause BSD，页面页脚均已标注。英文原文档版权归 Raspberry Pi Ltd 所有。
+站点内容以 [CC BY-SA 4.0](LICENSE) 共享，与英文上游相同（署名-相同方式共享，详见 [LICENSE](LICENSE) 全文及各页页脚声明）；转载请保留出处。`gpiozero/` 译文按其上游的 BSD-3-Clause 发布，其页脚有标注；Pico SDK 示例代码为 3-Clause BSD，说明见 [`docs/pico-sdk/_examples.mdx`](docs/pico-sdk/_examples.mdx) 正文（各页统一页脚仍为 CC BY-SA 4.0）。英文原文档版权归 Raspberry Pi Ltd 所有。
 
 ## 联系方式
 
